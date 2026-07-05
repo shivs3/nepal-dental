@@ -1,0 +1,88 @@
+# Core Django
+Django==4.2.16
+djangorestframework==3.15.2
+django-cors-headers==4.4.0
+django-filter==24.3
+django-extensions==3.2.3
+django-storages==1.14.4
+
+# Django Channels (WebSocket)
+channels==4.1.0
+channels-redis==4.2.0
+daphne==4.1.2
+
+# Database
+psycopg2-binary==2.9.9
+django-redis==5.4.0
+
+# Authentication
+djangorestframework-simplejwt==5.3.1
+django-allauth==0.63.6
+dj-rest-auth==6.0.0
+social-auth-app-django==5.4.2
+
+# AI & ML
+langchain==0.3.1
+langchain-openai==0.2.1
+langchain-community==0.3.1
+chromadb==0.5.11
+openai==1.47.0
+tiktoken==0.8.0
+sentence-transformers==3.1.1
+
+# Search
+django-elasticsearch-dsl==8.0
+
+# Task Queue
+celery==5.4.0
+redis==5.1.1
+kombu==5.3.7
+django-celery-beat==2.7.0
+django-celery-results==2.5.1
+
+# API Documentation
+drf-spectacular==0.27.2
+drf-yasg==1.21.8
+
+# File Handling
+Pillow==10.4.0
+python-magic==0.4.27
+boto3==1.35.31
+
+# Security
+django-ratelimit==4.1.0
+cryptography==43.0.1
+
+# Utilities
+python-decouple==3.8
+python-dotenv==1.0.1
+requests==2.32.3
+phonenumbers==8.13.45
+geopy==2.4.1
+pyotp==2.9.0
+qrcode==8.0
+reportlab==4.2.4
+
+# Payment
+stripe==10.11.0
+
+# Email
+django-anymail==11.1
+
+# Testing
+pytest==8.3.3
+pytest-django==4.9.0
+pytest-cov==5.0.0
+factory-boy==3.3.1
+faker==30.3.0
+
+# Development
+black==24.10.0
+isort==5.13.2
+flake8==7.1.1
+django-debug-toolbar==4.4.6
+
+# Production
+gunicorn==23.0.0
+whitenoise==6.7.0
+sentry-sdk==2.16.0
