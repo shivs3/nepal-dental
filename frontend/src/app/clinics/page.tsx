@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -33,7 +33,7 @@ function SkeletonCard() {
   );
 }
 
-export default function ClinicsPage() {
+function ClinicsContent() {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get('q') || '');
   const [city, setCity] = useState(searchParams.get('city') || '');
@@ -221,5 +221,13 @@ export default function ClinicsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function ClinicsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center"><div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>}>
+      <ClinicsContent />
+    </Suspense>
   );
 }

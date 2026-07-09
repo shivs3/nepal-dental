@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, useEffect, ClipboardEvent, KeyboardEvent } from 'react';
+import { Suspense, useRef, useState, useEffect, ClipboardEvent, KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2, Mail, RefreshCw, CheckCircle2 } from 'lucide-react';
@@ -9,7 +9,7 @@ import { authAPI } from '@/lib/api';
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN = 60;
 
-export default function VerifyOTPPage() {
+function VerifyOTPContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get('email') ?? '';
@@ -206,5 +206,13 @@ export default function VerifyOTPPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function VerifyOTPPage() {
+  return (
+    <Suspense fallback={null}>
+      <VerifyOTPContent />
+    </Suspense>
   );
 }
