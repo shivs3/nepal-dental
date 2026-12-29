@@ -72,7 +72,7 @@ jobs:
 
       - name: Run tests
         env:
-          DJANGO_SETTINGS_MODULE: config.settings.development
+          DJANGO_SETTINGS_MODULE: config.settings.test
           DB_NAME: nepaldental_test
           DB_USER: postgres
           DB_PASSWORD: postgres
@@ -81,6 +81,7 @@ jobs:
           DJANGO_SECRET_KEY: test-secret-key-for-ci-only
         working-directory: backend
         run: |
+          python manage.py collectstatic --noinput
           pytest --cov=apps --cov-report=xml --cov-report=term-missing -v
 
       - name: Upload coverage

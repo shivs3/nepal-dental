@@ -1,5 +1,7 @@
 # Deployment guide
 
+> On a server whose nginx also serves other sites, use [deployment-shared.md](deployment-shared.md) instead.
+
 For the person who runs the server. Read it through once before starting. The first release needs the database steps below. Later releases are short (see the end).
 
 ## What has and has not been tested
