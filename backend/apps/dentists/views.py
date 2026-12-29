@@ -1,6 +1,8 @@
 import logging
+import uuid
 
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from rest_framework import status, viewsets, mixins
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -18,6 +20,10 @@ from .serializers import (
 )
 
 logger = logging.getLogger(__name__)
+
+CHECKED_FIELDS = {
+    'full_name', 'bio', 'profile_photo', 'clinic', 'specializations', 'qualifications', 'experience_years', 'nmcn_number',
+}
 
 
 class DentistViewSet(viewsets.ModelViewSet):
@@ -42,10 +48,15 @@ class DentistViewSet(viewsets.ModelViewSet):
         return DentistListSerializer
 
     def get_queryset(self):
-        qs = Dentist.objects.filter(
-            is_active=True,
-            deleted_at__isnull=True,
-        ).select_related('user', 'clinic')
+        qs = Dentist.objects.filter(is_active=True, deleted_at__isnull=True)
+        user = self.request.user
+        if user.is_authenticated and user.is_platform_admin:
+            pass
+        elif user.is_authenticated and self.action != 'list':
+            qs = qs.filter(Q(is_published=True) | Q(user=user))
+        else:
+            qs = qs.public()
+        qs = qs.select_related('user', 'clinic')
 
         # Search
         search = self.request.query_params.get('search')
@@ -86,13 +97,28 @@ class DentistViewSet(viewsets.ModelViewSet):
         if specialization:
             qs = qs.filter(specializations__contains=[specialization])
 
+        city = self.request.query_params.get('city')
+        if city:
+            qs = qs.filter(Q(clinic__city__icontains=city) | Q(clinic__location__slug=city))
+
         # Ordering
         ordering = self.request.query_params.get('ordering', '-average_rating')
         allowed = ['average_rating', '-average_rating', 'experience_years', '-experience_years', 'full_name', '-full_name']
         if ordering in allowed:
-            qs = qs.order_by(ordering)
+            qs = qs.order_by(ordering, 'full_name', 'pk')
 
         return qs
+
+    def get_object(self):
+        """Profiles can be fetched by ID or by slug."""
+        value = self.kwargs['pk']
+        try:
+            lookup = {'pk': uuid.UUID(value)}
+        except ValueError:
+            lookup = {'slug': value}
+        dentist = get_object_or_404(self.get_queryset(), **lookup)
+        self.check_object_permissions(self.request, dentist)
+        return dentist
 
     def list(self, request, *args, **kwargs):
         qs = self.get_queryset()
@@ -136,6 +162,10 @@ class DentistViewSet(viewsets.ModelViewSet):
         if not serializer.is_valid():
             return Response({'success': False, 'errors': serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
         dentist = serializer.save()
+        if not request.user.is_platform_admin and CHECKED_FIELDS & set(serializer.validated_data):
+            # Professional claims are checked again before they are shown.
+            dentist.is_published = dentist.is_verified = False
+            dentist.save(update_fields=['is_published', 'is_verified', 'updated_at'])
         return Response({
             'success': True,
             'data': DentistDetailSerializer(dentist, context={'request': request}).data,

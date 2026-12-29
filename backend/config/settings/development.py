@@ -16,6 +16,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = {
     'anon': '1000/hour',
+    'public_read': '30000/hour',
+    'submission': '200/hour',
     'user': '10000/hour',
     'auth': '200/hour',
     'ai_assistant': '300/hour',

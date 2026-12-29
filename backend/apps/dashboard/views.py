@@ -1,12 +1,16 @@
 from django.db.models import Count, Sum, Avg, Q
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
-from datetime import timedelta
+from datetime import datetime, timedelta
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from apps.accounts.models import User
 from utils.permissions import IsPatient, IsClinicOwner, IsAdminUser
+
+
+def _starts_at(appt):
+    return timezone.make_aware(datetime.combine(appt.appointment_date, appt.appointment_time))
 
 
 def _serialize_appointment(appt):
@@ -16,14 +20,14 @@ def _serialize_appointment(appt):
     service = getattr(appt, 'service', None)
 
     clinic_name = clinic.name if clinic else None
-    dentist_name = dentist.user.full_name if (dentist and hasattr(dentist, 'user')) else None
+    dentist_name = dentist.full_name if dentist else None
     service_name = service.name if service else None
 
     return {
         'id': appt.id,
         'clinic_name': clinic_name,
         'dentist_name': dentist_name,
-        'scheduled_at': getattr(appt, 'scheduled_at', None),
+        'scheduled_at': _starts_at(appt),
         'status': getattr(appt, 'status', ''),
         'service_name': service_name,
     }
@@ -34,7 +38,8 @@ class PatientDashboardView(APIView):
 
     def get(self, request):
         user = request.user
-        now = timezone.now()
+        now = timezone.localtime()
+        started = Q(appointment_date__lt=now.date()) | Q(appointment_date=now.date(), appointment_time__lt=now.time())
 
         data = {
             'upcoming_appointments': [],
@@ -51,14 +56,10 @@ class PatientDashboardView(APIView):
                 'clinic', 'dentist__user', 'service'
             )
 
-            upcoming = appt_qs.filter(
-                scheduled_at__gte=now,
-                status__in=['confirmed', 'pending'],
-            ).order_by('scheduled_at')[:3]
+            upcoming = appt_qs.filter(status__in=['confirmed', 'pending']).exclude(started).order_by(
+                'appointment_date', 'appointment_time')[:3]
 
-            recent = appt_qs.filter(
-                scheduled_at__lt=now,
-            ).order_by('-scheduled_at')[:5]
+            recent = appt_qs.filter(started).order_by('-appointment_date', '-appointment_time')[:5]
 
             data['upcoming_appointments'] = [_serialize_appointment(a) for a in upcoming]
             data['recent_appointments'] = [_serialize_appointment(a) for a in recent]
@@ -91,23 +92,25 @@ class ClinicDashboardView(APIView):
     def get(self, request):
         user = request.user
 
-        # Resolve clinic from owner relationship
-        clinic = None
-        try:
-            from apps.clinics.models import Clinic
-            clinic = Clinic.objects.get(owner=user, is_active=True)
-        except Exception:
+        # An owner may have several clinics: ?clinic=<slug> picks one, otherwise the first.
+        from apps.clinics.models import Clinic
+        clinics = Clinic.objects.filter(owner=user, is_active=True, deleted_at__isnull=True).order_by('created_at')
+        if request.query_params.get('clinic'):
+            clinics = clinics.filter(slug=request.query_params['clinic'])
+        clinic = clinics.first()
+        if clinic is None:
             return Response(
                 {'success': False, 'error': 'No clinic associated with this account.'},
                 status=403,
             )
 
-        now = timezone.now()
+        now = timezone.localtime()
         today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
         month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
         thirty_days_ago = now - timedelta(days=30)
 
         data = {
+            'clinic': {'name': clinic.name, 'slug': clinic.slug},
             'today_appointments': 0,
             'pending_appointments': 0,
             'this_month_revenue': None,
@@ -124,8 +127,7 @@ class ClinicDashboardView(APIView):
             clinic_appts = Appointment.objects.filter(clinic=clinic)
 
             data['today_appointments'] = clinic_appts.filter(
-                scheduled_at__gte=today_start,
-                scheduled_at__lt=today_start + timedelta(days=1),
+                appointment_date=timezone.localdate(),
             ).count()
 
             data['pending_appointments'] = clinic_appts.filter(status='pending').count()
@@ -142,8 +144,10 @@ class ClinicDashboardView(APIView):
             # Recent appointments
             recent = clinic_appts.select_related(
                 'patient', 'dentist__user', 'service'
-            ).order_by('-scheduled_at')[:10]
-            data['recent_appointments'] = [_serialize_appointment(a) for a in recent]
+            ).order_by('-appointment_date', '-appointment_time')[:10]
+            data['recent_appointments'] = [
+                {**_serialize_appointment(a), 'patient_name': a.patient.full_name} for a in recent
+            ]
         except Exception:
             pass
 
@@ -151,7 +155,7 @@ class ClinicDashboardView(APIView):
             from apps.payments.models import Payment
             month_revenue = Payment.objects.filter(
                 clinic=clinic,
-                status='completed',
+                payment_status='completed',
                 created_at__gte=month_start,
             ).aggregate(total=Sum('amount'))['total']
             data['this_month_revenue'] = month_revenue
@@ -160,7 +164,7 @@ class ClinicDashboardView(APIView):
             daily = (
                 Payment.objects.filter(
                     clinic=clinic,
-                    status='completed',
+                    payment_status='completed',
                     created_at__gte=thirty_days_ago,
                 )
                 .annotate(date=TruncDate('created_at'))
@@ -196,10 +200,10 @@ class AdminDashboardView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        if not (request.user.is_staff or getattr(request.user, 'role', '') == 'admin'):
+        if not request.user.is_platform_admin:
             return Response({'success': False, 'error': 'Admin access required.'}, status=403)
 
-        now = timezone.now()
+        now = timezone.localtime()
         today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
         six_months_ago = now - timedelta(days=180)
 
@@ -237,7 +241,7 @@ class AdminDashboardView(APIView):
 
         try:
             from apps.payments.models import Payment
-            revenue_agg = Payment.objects.filter(status='completed').aggregate(
+            revenue_agg = Payment.objects.filter(payment_status='completed').aggregate(
                 total=Sum('amount')
             )
             data['total_revenue'] = revenue_agg['total']
@@ -245,7 +249,7 @@ class AdminDashboardView(APIView):
             # Monthly growth - last 6 months
             monthly_revenue = (
                 Payment.objects.filter(
-                    status='completed',
+                    payment_status='completed',
                     created_at__gte=six_months_ago,
                 )
                 .annotate(month=TruncMonth('created_at'))
@@ -290,7 +294,7 @@ class AdminDashboardView(APIView):
             # Top clinics by revenue
             from apps.clinics.models import Clinic
             top_clinic_ids = (
-                Payment.objects.filter(status='completed')
+                Payment.objects.filter(payment_status='completed')
                 .values('clinic')
                 .annotate(total_revenue=Sum('amount'))
                 .order_by('-total_revenue')[:10]

@@ -132,7 +132,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         try {
           const response = await authAPI.getProfile();
-          set({ user: response.data, isLoading: false });
+          set({ user: response.data?.data ?? response.data, isLoading: false });
         } catch {
           set({ isLoading: false });
         }

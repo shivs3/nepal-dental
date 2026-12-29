@@ -5,6 +5,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
+from apps.clinics.models import Clinic
 from .models import EmergencyRequest, EmergencyClinic
 from .serializers import (
     EmergencyRequestSerializer, EmergencyRequestUpdateSerializer,
@@ -59,7 +60,7 @@ class EmergencyClinicListView(APIView):
         lng = request.query_params.get('lng')
 
         clinics = EmergencyClinic.objects.select_related('clinic').filter(
-            clinic__is_active=True
+            clinic__in=Clinic.objects.public()
         ).order_by('-is_24_hours', 'response_time_minutes')
 
         data = []
@@ -90,8 +91,7 @@ class EmergencyStatusView(APIView):
         # Only allow owner or admin to view
         if (request.user.is_authenticated and
                 (request.user == emergency.patient or
-                 request.user.is_staff or
-                 getattr(request.user, 'role', '') == 'admin')):
+                 request.user.is_platform_admin)):
             serializer = EmergencyRequestSerializer(emergency)
             return Response({'success': True, 'data': serializer.data})
         elif not request.user.is_authenticated and emergency.patient is None:
@@ -102,7 +102,7 @@ class EmergencyStatusView(APIView):
 
     def patch(self, request, pk):
         if not (request.user.is_authenticated and
-                (request.user.is_staff or getattr(request.user, 'role', '') == 'admin')):
+                request.user.is_platform_admin):
             return Response({'success': False, 'error': 'Admin access required.'}, status=403)
 
         emergency = get_object_or_404(EmergencyRequest, pk=pk)
@@ -127,7 +127,7 @@ def _haversine(lat1, lon1, lat2, lon2):
 
 def _get_nearest_emergency_clinics(lat, lng, limit=3):
     """Return nearest EmergencyClinic instances sorted by distance."""
-    qs = EmergencyClinic.objects.select_related('clinic').filter(clinic__is_active=True)
+    qs = EmergencyClinic.objects.select_related('clinic').filter(clinic__in=Clinic.objects.public())
 
     if lat is not None and lng is not None:
         results = []

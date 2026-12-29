@@ -2,6 +2,7 @@ import uuid
 from django.db import models
 from django.conf import settings
 from utils.models import TimestampedModel
+from utils.private_files import private_storage
 
 
 NEPAL_CITIES = [
@@ -84,7 +85,7 @@ class MedicalHistory(TimestampedModel):
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
     date = models.DateField()
-    document = models.FileField(upload_to='medical_history/', null=True, blank=True)
+    document = models.FileField(upload_to='medical_history/', storage=private_storage, null=True, blank=True)
     doctor_name = models.CharField(max_length=150, blank=True)
     clinic_name = models.CharField(max_length=255, blank=True)
     is_active = models.BooleanField(default=True)
@@ -122,7 +123,7 @@ class PatientDocument(TimestampedModel):
         related_name='documents',
     )
     document_type = models.CharField(max_length=20, choices=DOCUMENT_TYPE_CHOICES, default='other')
-    file = models.FileField(upload_to='patient_documents/%Y/%m/')
+    file = models.FileField(upload_to='patient_documents/%Y/%m/', storage=private_storage)
     title = models.CharField(max_length=255)
     notes = models.TextField(blank=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)

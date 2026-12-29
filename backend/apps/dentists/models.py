@@ -1,6 +1,7 @@
 import uuid
 from django.db import models
 from django.conf import settings
+from django.utils.text import slugify
 from utils.models import TimestampedModel
 
 
@@ -34,11 +35,17 @@ DENTIST_SPECIALIZATION_CHOICES = [
 ]
 
 
+class DentistQuerySet(models.QuerySet):
+    def public(self):
+        return self.filter(is_active=True, is_published=True, deleted_at__isnull=True)
+
+
 class Dentist(TimestampedModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
         related_name='dentist_profile',
         limit_choices_to={'role': 'dentist'},
     )
@@ -51,6 +58,7 @@ class Dentist(TimestampedModel):
 
     # Profile
     full_name = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True, null=True, blank=True)
     bio = models.TextField(blank=True)
     profile_photo = models.ImageField(upload_to='dentists/photos/', null=True, blank=True)
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES, blank=True)
@@ -67,6 +75,9 @@ class Dentist(TimestampedModel):
         help_text='List of {degree, institution, year} dicts.',
     )
     experience_years = models.PositiveSmallIntegerField(default=0)
+    source_url = models.URLField(
+        max_length=500, blank=True, help_text='Where the qualifications were published.',
+    )
     nmcn_number = models.CharField(
         max_length=50, blank=True,
         help_text='Nepal Medical Council Registration Number',
@@ -86,11 +97,14 @@ class Dentist(TimestampedModel):
     is_available = models.BooleanField(default=True)
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+    is_published = models.BooleanField(default=False, help_text='Approved for public display.')
     deleted_at = models.DateTimeField(null=True, blank=True)
 
     # Ratings (denormalized)
     average_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0.00)
     total_reviews = models.PositiveIntegerField(default=0)
+
+    objects = DentistQuerySet.as_manager()
 
     class Meta:
         db_table = 'dentists_dentists'
@@ -102,6 +116,18 @@ class Dentist(TimestampedModel):
 
     def __str__(self):
         return f'Dr. {self.full_name}'
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.full_name) or 'dentist'
+            slug, n = base, 1
+            while Dentist.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                n += 1
+                slug = f'{base}-{n}'
+            self.slug = slug
+            if kwargs.get('update_fields'):
+                kwargs['update_fields'] = {*kwargs['update_fields'], 'slug'}
+        super().save(*args, **kwargs)
 
     def soft_delete(self):
         from django.utils import timezone

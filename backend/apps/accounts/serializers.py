@@ -24,6 +24,21 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         return User.objects.create_user(**validated_data)
 
 
+def signed_in_user(user):
+    """What the website keeps about the person who signed in. The settings form starts from it."""
+    return {
+        'id': str(user.id),
+        'email': user.email,
+        'phone': user.phone,
+        'first_name': user.first_name,
+        'last_name': user.last_name,
+        'full_name': user.full_name,
+        'role': user.role,
+        'is_verified': user.is_verified,
+        'avatar': user.avatar.url if user.avatar else None,
+    }
+
+
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
     def get_token(cls, user):
@@ -35,14 +50,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
     def validate(self, attrs):
         data = super().validate(attrs)
-        data['user'] = {
-            'id': str(self.user.id),
-            'email': self.user.email,
-            'full_name': self.user.full_name,
-            'role': self.user.role,
-            'is_verified': self.user.is_verified,
-            'avatar': self.user.avatar.url if self.user.avatar else None,
-        }
+        data['user'] = signed_in_user(self.user)
         return data
 
 

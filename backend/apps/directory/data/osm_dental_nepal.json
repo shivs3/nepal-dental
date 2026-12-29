@@ -1,0 +1,6331 @@
+{
+"source": "OpenStreetMap contributors",
+"licence": "ODbL 1.0",
+"licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+"records": [
+{
+"id": "node/994330312",
+"lat": 27.7087386,
+"lon": 85.3184116,
+"tags": {
+"amenity": "dentist",
+"name": "Dent Inn - The Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/1892720772",
+"lat": 27.6908926,
+"lon": 85.3370413,
+"tags": {
+"amenity": "dentist",
+"name": "Samaj Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "node/1904498930",
+"lat": 27.6821809,
+"lon": 84.4363371,
+"tags": {
+"amenity": "hospital",
+"emergency": "yes",
+"healthcare": "hospital",
+"healthcare:speciality": "general;orthopaedics;dental_oral_maxillo_facial_surgery;gynaecology;cardiology;paediatrics;psychiatry",
+"name": "Bharatpur District Hospital",
+"name:ne": "जिल्ला अस्पताल"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "10"
+},
+{
+"id": "node/1905155355",
+"lat": 27.7393672,
+"lon": 85.3390181,
+"tags": {
+"amenity": "dentist",
+"name": "Medident Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/1911303396",
+"lat": 27.7426071,
+"lon": 85.3396856,
+"tags": {
+"amenity": "dentist",
+"name": "Fresh Mint Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/1911303399",
+"lat": 27.7423491,
+"lon": 85.3394067,
+"tags": {
+"amenity": "dentist",
+"name": "Globel Dental Care Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/1918582154",
+"lat": 27.7389961,
+"lon": 85.3355846,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Practice"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/1923848930",
+"lat": 27.6812146,
+"lon": 85.344298,
+"tags": {
+"amenity": "dentist",
+"name": "Nepal German Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/1924761266",
+"lat": 27.6855813,
+"lon": 85.3020105,
+"tags": {
+"amenity": "dentist",
+"name": "खुशी परिवार दन्त क्लिनिक",
+"name:en": "Khushi Family Dental Clinic",
+"name:ne": "खुशी परिवार दन्त क्लिनिक"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/1937660006",
+"lat": 27.6614466,
+"lon": 85.3059229,
+"tags": {
+"amenity": "dentist",
+"name": "नाखु डेंटल",
+"name:en": "Nakhu Dental",
+"name:ne": "नाखु डेंटल"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "25"
+},
+{
+"id": "node/1937718549",
+"lat": 27.6756459,
+"lon": 85.3160237,
+"tags": {
+"amenity": "dentist",
+"name": "Udaya Dental Service",
+"name:en": "Udaya Dental Service",
+"name:ne": ""
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/1957221726",
+"lat": 27.7161322,
+"lon": 85.3247229,
+"tags": {
+"amenity": "dentist",
+"name": "Bright Smile Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "1"
+},
+{
+"id": "node/2002392576",
+"lat": 27.7345892,
+"lon": 85.314647,
+"tags": {
+"amenity": "dentist",
+"name": "Samaz Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "26"
+},
+{
+"id": "node/2027887378",
+"lat": 27.6923541,
+"lon": 85.3299048,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "अम्वि डेन्टल क्लिनिक",
+"name:en": "Amvi Dental Clinic",
+"name:ne": "अम्वि डेन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "10"
+},
+{
+"id": "node/2082046848",
+"lat": 27.7119569,
+"lon": 85.328456,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Advanced Ortho-Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "1"
+},
+{
+"id": "node/2089552910",
+"lat": 27.7204323,
+"lon": 85.3242836,
+"tags": {
+"amenity": "dentist",
+"name": "Namaste Dental Health Care Center",
+"phone": "9751008617"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/2090620854",
+"lat": 27.7180338,
+"lon": 85.3210126,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/2090623546",
+"lat": 27.717985,
+"lon": 85.321571,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Advanced Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/2090626817",
+"lat": 27.7176987,
+"lon": 85.3307397,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dental Spa",
+"phone": "+977 01 2082840"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "5"
+},
+{
+"id": "node/2108676790",
+"lat": 27.7087215,
+"lon": 85.3274999,
+"tags": {
+"addr:housenumber": "44600",
+"addr:street": "Charkhaal Road",
+"amenity": "dentist",
+"name": "Healthy Ortho Dental Clinic",
+"name:en": "Healthy Ortho Dental Clinic",
+"name:ne": "",
+"phone": "014434611"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "30"
+},
+{
+"id": "node/2132038903",
+"lat": 27.73496,
+"lon": 85.331426,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Kathmandu Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/2134476787",
+"lat": 27.7057153,
+"lon": 85.3129128,
+"tags": {
+"amenity": "dentist",
+"name": "मोडेल दन्त चिकित्सा",
+"name:en": "Model Dental",
+"name:ne": "मोडेल दन्त चिकित्सा"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "27"
+},
+{
+"id": "node/2143500486",
+"lat": 27.6946626,
+"lon": 84.4223989,
+"tags": {
+"amenity": "dentist",
+"name": "हिमाल डेन्टल प्रा. लि.",
+"name:en": "Chitwan Himal Dental Pvt. Ltd.",
+"name:ne": "हिमाल डेन्टल प्रा. लि."
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "3"
+},
+{
+"id": "node/2143500487",
+"lat": 27.6958452,
+"lon": 84.4220883,
+"tags": {
+"amenity": "dentist",
+"name": "Himal Dental Hostipal"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/2143500491",
+"lat": 27.6959017,
+"lon": 84.4220353,
+"tags": {
+"amenity": "dentist",
+"name": "Laliguras Dental Care Centre"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/2164874380",
+"lat": 27.6851305,
+"lon": 85.3013735,
+"tags": {
+"amenity": "dentist",
+"name": "Khushi Family Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/2245139224",
+"lat": 27.6741981,
+"lon": 85.3737393,
+"tags": {
+"amenity": "dentist",
+"emergency": "no",
+"name": "S.S Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/2274830395",
+"lat": 27.736695,
+"lon": 85.3242921,
+"tags": {
+"amenity": "dentist",
+"name": "Kantipur Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/2282086116",
+"lat": 27.701029,
+"lon": 85.3116341,
+"tags": {
+"amenity": "dentist",
+"name": "Sundhara Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "22"
+},
+{
+"id": "node/2285565910",
+"lat": 27.7184174,
+"lon": 85.3472256,
+"tags": {
+"amenity": "dentist",
+"name": "बुद्ध दन्त अस्पताल",
+"name:en": "Buddha Dental Hospital",
+"name:ne": "बुद्ध दन्त अस्पताल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/2287631187",
+"lat": 27.7188826,
+"lon": 85.3496422,
+"tags": {
+"amenity": "dentist",
+"name": "नवा बुद्ध दन्त उपचार",
+"name:en": "Nawa Buddha Dental Care",
+"name:ne": "नवा बुद्ध दन्त उपचार"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/2308013115",
+"lat": 27.7102514,
+"lon": 85.3129531,
+"tags": {
+"amenity": "dentist",
+"name": "Kathmandu Dental Home"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "27"
+},
+{
+"id": "node/2308109268",
+"lat": 27.6652782,
+"lon": 85.3665411,
+"tags": {
+"amenity": "dentist",
+"name": "Balkot Dental Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Suryabinayak Municipality",
+"ward": "2"
+},
+{
+"id": "node/2337121007",
+"lat": 27.7157793,
+"lon": 85.3040466,
+"tags": {
+"amenity": "dentist",
+"name": "Swastik Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "16"
+},
+{
+"id": "node/2352485018",
+"lat": 27.6664931,
+"lon": 85.3240827,
+"tags": {
+"amenity": "clinic",
+"name": "Lagankhel Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "12"
+},
+{
+"id": "node/2352517834",
+"lat": 27.6834189,
+"lon": 85.3186079,
+"tags": {
+"amenity": "dentist",
+"name": "ललितपुर दन्त सेवा केन्द्र",
+"name:en": "Lalitpur Dental Service Center",
+"name:ne": "ललितपुर दन्त सेवा केन्द्र"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "10"
+},
+{
+"id": "node/2355629165",
+"lat": 27.6749699,
+"lon": 85.3144352,
+"tags": {
+"amenity": "dentist",
+"name": "Ortho Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "4"
+},
+{
+"id": "node/2355652816",
+"lat": 27.6755158,
+"lon": 85.3157718,
+"tags": {
+"amenity": "dentist",
+"name": "OroPlus Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/2359710619",
+"lat": 27.689915,
+"lon": 85.3286846,
+"tags": {
+"amenity": "dentist",
+"name": "LKS Dental Solution"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "10"
+},
+{
+"id": "node/2399736746",
+"lat": 27.7002129,
+"lon": 85.3119907,
+"tags": {
+"amenity": "dentist",
+"name": "Brighter Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "22"
+},
+{
+"id": "node/2400031583",
+"lat": 27.71573,
+"lon": 85.2839485,
+"tags": {
+"amenity": "dentist",
+"name": "कल्याण डेंटल",
+"name:en": "Kalyan Dental",
+"name:ne": "कल्याण डेंटल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/2400031584",
+"lat": 27.7156934,
+"lon": 85.2841015,
+"tags": {
+"amenity": "dentist",
+"name": "स्वयाम्भु डेंटल",
+"name:en": "Swoyambhu Dental",
+"name:ne": "स्वयाम्भु डेंटल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/2684764541",
+"lat": 27.6718975,
+"lon": 85.3163699,
+"tags": {
+"amenity": "dentist",
+"name": "oral dental home"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "5"
+},
+{
+"id": "node/3074566723",
+"lat": 27.7170356,
+"lon": 85.3453806,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/3074569176",
+"lat": 27.7169743,
+"lon": 85.3458926,
+"tags": {
+"amenity": "dentist",
+"name": "Siddhartha Buddha Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/3121926166",
+"lat": 28.2323475,
+"lon": 84.3770002,
+"tags": {
+"addr:city": "Besishahar",
+"amenity": "dentist",
+"name": "Om Gorkha Dental Care Pvt. Ltd",
+"opening_hours": "24/7"
+},
+"province": "gandaki",
+"district": "Lamjung",
+"municipality": "Besishahar",
+"ward": "7"
+},
+{
+"id": "node/3121926182",
+"lat": 28.2312401,
+"lon": 84.3773895,
+"tags": {
+"amenity": "dentist",
+"name": "Taal Barahi Dental Care Centre"
+},
+"province": "gandaki",
+"district": "Lamjung",
+"municipality": "Besishahar",
+"ward": "7"
+},
+{
+"id": "node/3125993107",
+"lat": 27.6495322,
+"lon": 85.3588114,
+"tags": {
+"amenity": "dentist",
+"name": "Sanjay Dental Clinic Pvt. Ltd."
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Mahalaxmi Municipality",
+"ward": "6"
+},
+{
+"id": "node/3137937212",
+"lat": 27.6837811,
+"lon": 85.307838,
+"tags": {
+"amenity": "dentist",
+"name": "Smileweavers"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/3152041952",
+"lat": 28.7049004,
+"lon": 80.5856132,
+"tags": {
+"amenity": "dentist",
+"name": "kantipur dental clinic"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Dhangadhi",
+"ward": "1"
+},
+{
+"id": "node/3156329581",
+"lat": 27.6292701,
+"lon": 85.5284279,
+"tags": {
+"healthcare": "dentist",
+"name": "Satya Sai Dental Hospital",
+"phone": "011661574"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/3341389583",
+"lat": 27.6985283,
+"lon": 84.4220568,
+"tags": {
+"amenity": "dentist",
+"name": "purna ganesh"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/3341406286",
+"lat": 27.7003925,
+"lon": 84.427492,
+"tags": {
+"amenity": "dentist",
+"name": "padam"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/3392283797",
+"lat": 27.6839367,
+"lon": 84.4349223,
+"tags": {
+"amenity": "dentist",
+"name": "kalika dental",
+"phone": "056522948"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "10"
+},
+{
+"id": "node/3392401437",
+"lat": 27.6958052,
+"lon": 84.4221364,
+"tags": {
+"amenity": "dentist",
+"name": "lali guras",
+"phone": "056527008"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/3392408845",
+"lat": 27.6962801,
+"lon": 84.422115,
+"tags": {
+"amenity": "hospital",
+"name": "kantipur dental",
+"phone": "056528538"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "1"
+},
+{
+"id": "node/3396502777",
+"lat": 27.6771978,
+"lon": 85.2808494,
+"tags": {
+"amenity": "dentist",
+"name": "Care Dental Clininc"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kirtipur Municipality",
+"ward": "10"
+},
+{
+"id": "node/3479503199",
+"lat": 27.7100662,
+"lon": 85.3149062,
+"tags": {
+"amenity": "dentist",
+"contact:email": "ctmsdent@gmail.com",
+"contact:phone": "4-222441",
+"name": "सिटी डेन्टल क्लिनिक",
+"name:en": "City Dental Clinic",
+"name:ne": "सिटी डेन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "27"
+},
+{
+"id": "node/3508971313",
+"lat": 27.7088305,
+"lon": 85.3102205,
+"tags": {
+"amenity": "dentist",
+"name": "G Dental Care & Lab"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "17"
+},
+{
+"id": "node/3508971317",
+"lat": 27.7083129,
+"lon": 85.3104727,
+"tags": {
+"amenity": "dentist",
+"name": "Raj Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": ""
+},
+{
+"id": "node/3774437958",
+"lat": 27.7009054,
+"lon": 85.3398692,
+"tags": {
+"amenity": "clinic",
+"name": "Elite Pathology Clinic & dental House",
+"name:en": "Elite Pathology Clinic & dental House",
+"name:ne": "",
+"opening_hours": "24/7"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "10"
+},
+{
+"id": "node/4131891293",
+"lat": 28.1958455,
+"lon": 81.6896769,
+"tags": {
+"addr:housenumber": "081-541845",
+"amenity": "dentist",
+"name": "Om Bheri Dental Hospital"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "Kohalpur",
+"ward": "11"
+},
+{
+"id": "node/4131891294",
+"lat": 28.1970394,
+"lon": 81.6902566,
+"tags": {
+"addr:housenumber": "081-540678",
+"amenity": "dentist",
+"name": "Mai Dental Hospital Pvt Ltd"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "Kohalpur",
+"ward": "11"
+},
+{
+"id": "node/4131892289",
+"lat": 28.196246,
+"lon": 81.6890142,
+"tags": {
+"amenity": "dentist",
+"name": "Kohalpur Dental Hospital"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "Kohalpur",
+"ward": "11"
+},
+{
+"id": "node/4183083746",
+"lat": 28.2244947,
+"lon": 83.9813485,
+"tags": {
+"amenity": "dentist",
+"name": "Madhavi Dental Care",
+"name:en": "Madhavi Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "5"
+},
+{
+"id": "node/4191244513",
+"lat": 28.2120516,
+"lon": 83.9848158,
+"tags": {
+"addr:street": "Sabhagriha Chowk-8, Pokhara",
+"amenity": "dentist",
+"name": "Dolphin Dental Care Center",
+"name:ne": "दोल्फिन डेन्टल सेन्टर",
+"phone": "061-533742"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/4270082183",
+"lat": 27.7245817,
+"lon": 85.2980835,
+"tags": {
+"amenity": "dentist",
+"name": "Kasthamandap Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "16"
+},
+{
+"id": "node/4281293194",
+"lat": 27.6741763,
+"lon": 85.3741665,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Art Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/4287522929",
+"lat": 28.2181893,
+"lon": 83.9867026,
+"tags": {
+"amenity": "dentist",
+"name": "Mata Mankamana Dental",
+"name:ne": "माता मनकामना डेन्टल"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138313",
+"lat": 28.2232981,
+"lon": 83.9905203,
+"tags": {
+"amenity": "dentist",
+"name": "BB Dental Clinic",
+"name:ne": "बि.बि. डेण्टल क्लिनिक"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138318",
+"lat": 28.2233355,
+"lon": 83.990384,
+"tags": {
+"amenity": "dentist",
+"name": "Gandaki Dental Clinic",
+"name:ne": "गण्डकी डेन्टल क्लिनिक"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138319",
+"lat": 28.2234123,
+"lon": 83.9903038,
+"tags": {
+"amenity": "dentist",
+"name": "New Gandaki Dental Clinic",
+"name:ne": "गण्डकी डेन्टल क्लिनीक",
+"phone": "+977061525660"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138321",
+"lat": 28.2233016,
+"lon": 83.9904991,
+"tags": {
+"amenity": "dentist",
+"name": "Himal Dental Clinic",
+"name:ne": "हिमाल डेण्टल क्लिनिक"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138322",
+"lat": 28.2233447,
+"lon": 83.9903296,
+"tags": {
+"amenity": "dentist",
+"name": "Machhapuchre Dental",
+"name:ne": "माछापुच्छ्रे डेन्टल"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138323",
+"lat": 28.2232189,
+"lon": 83.990104,
+"tags": {
+"amenity": "dentist",
+"name": "Nice Dental Care",
+"name:ne": "नाइस डेन्टल केएर"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138327",
+"lat": 28.2233821,
+"lon": 83.9901482,
+"tags": {
+"amenity": "dentist",
+"name": "Paropakar Dental Care Center",
+"name:ne": "परोपकार डेन्टल क्लिनिक",
+"phone": "061-522267"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4296138332",
+"lat": 28.2232443,
+"lon": 83.9907113,
+"tags": {
+"amenity": "dentist",
+"name": "The Dental Care",
+"name:ne": "डेण्टल कियर"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/4361366697",
+"lat": 28.2240161,
+"lon": 83.9873774,
+"tags": {
+"amenity": "dentist",
+"name": "Fewa Dental Clinic",
+"name:ne": "फेवा डेन्टल क्लिनिक",
+"phone": "061-22933, 9856029059"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/4367674790",
+"lat": 27.9218403,
+"lon": 85.1404348,
+"tags": {
+"amenity": "dentist",
+"name:en": "lions dental hospital"
+},
+"province": "bagmati",
+"district": "Nuwakot",
+"municipality": "Bidur",
+"ward": "9"
+},
+{
+"id": "node/4419889492",
+"lat": 28.2113635,
+"lon": 83.9867251,
+"tags": {
+"amenity": "dentist",
+"name": "Paschimanchal Dental Home",
+"opening_hours": "09:00-16:00"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/4423915089",
+"lat": 27.6446164,
+"lon": 84.1283021,
+"tags": {
+"amenity": "dentist",
+"name:en": "phokerli dentist"
+},
+"province": "gandaki",
+"district": "Nawalpur",
+"municipality": "Kawasoti",
+"ward": "8"
+},
+{
+"id": "node/4425253610",
+"lat": 27.6619276,
+"lon": 83.039829,
+"tags": {
+"addr:postcode": "32809",
+"addr:street": "महेन्द्र राज्मार्ग्",
+"amenity": "dentist",
+"emergency": "no",
+"healthcare": "dentist",
+"name": "Saljhandi Malmala Dental Care pvt.Ltd",
+"opening_hours": "Mo-Su 09:00-19:00"
+},
+"province": "lumbini",
+"district": "Kapilvastu",
+"municipality": "Buddhabhumi",
+"ward": "2"
+},
+{
+"id": "node/4449389891",
+"lat": 27.7172901,
+"lon": 85.3643172,
+"tags": {
+"addr:street": "Patitar, Boudha-6",
+"amenity": "dentist",
+"email": "dentalsmile@hotmail.com",
+"opening_hours": "Su-Fr 23:00-06:00",
+"phone": "+97714910091",
+"website": "http://smiledental.com.np"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/4458669289",
+"lat": 27.6739529,
+"lon": 85.3515354,
+"tags": {
+"amenity": "dentist",
+"name": "एआईएमएस डन्टल क्लिनिक",
+"name:en": "Aims Dental Clinic",
+"name:ne": "एआईएमएस डन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/4497769889",
+"lat": 27.8036876,
+"lon": 86.711019,
+"tags": {
+"amenity": "dentist"
+},
+"province": "koshi",
+"district": "Solukhumbu",
+"municipality": "Khumbu Pasang Lhamu",
+"ward": "5"
+},
+{
+"id": "node/4498123192",
+"lat": 27.7179995,
+"lon": 85.321219,
+"tags": {
+"amenity": "dentist",
+"name:en": "Dental Imaging Centre"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/4511683041",
+"lat": 28.239716,
+"lon": 83.9877172,
+"tags": {
+"amenity": "dentist",
+"name": "Brighter Dental",
+"name:ne": "ब्राईटर डेण्टल"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "1"
+},
+{
+"id": "node/4511683042",
+"lat": 28.2433666,
+"lon": 83.9841123,
+"tags": {
+"amenity": "dentist",
+"name": "Global Dental Care",
+"name:ne": "ग्लोबल डेन्टल कियर"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "1"
+},
+{
+"id": "node/4520677990",
+"lat": 27.6834191,
+"lon": 84.436049,
+"tags": {
+"amenity": "dentist",
+"name:en": "Dental block"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "10"
+},
+{
+"id": "node/4537064591",
+"lat": 27.6155542,
+"lon": 85.5473797,
+"tags": {
+"amenity": "dentist",
+"name:en": "KU Hospital Department of Dentistry"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Dhulikhel",
+"ward": "6"
+},
+{
+"id": "node/4571467981",
+"lat": 28.2047375,
+"lon": 84.0007321,
+"tags": {
+"amenity": "dentist",
+"name": "Garima Dental Clinic",
+"phone": "9846113613, 9805812677"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "10"
+},
+{
+"id": "node/4586787608",
+"lat": 28.2172837,
+"lon": 83.9865104,
+"tags": {
+"amenity": "dentist",
+"name": "Namaste Dental Care Centre"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/4597652681",
+"lat": 28.1924925,
+"lon": 83.9711226,
+"tags": {
+"amenity": "dentist",
+"name": "Birauta Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "17"
+},
+{
+"id": "node/4599587146",
+"lat": 28.2420038,
+"lon": 83.9881523,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Shyam Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "1"
+},
+{
+"id": "node/4601383671",
+"lat": 28.224263,
+"lon": 83.9860616,
+"tags": {
+"amenity": "dentist",
+"name": "Perfect Dental Care",
+"phone": "061 522760"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/4603811691",
+"lat": 26.8960661,
+"lon": 88.0627857,
+"tags": {
+"addr:street": "मेची राजमार्ग",
+"amenity": "dentist",
+"name": "Manav dental clinic",
+"name:en": "Manav dental clinic",
+"opening_hours": "24/7",
+"phone": "977-27-540389"
+},
+"province": "koshi",
+"district": "Ilam",
+"municipality": "Suryodaya",
+"ward": "10"
+},
+{
+"id": "node/4659087194",
+"lat": 27.740478,
+"lon": 85.3376915,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name:en": "Kanti Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/4674651332",
+"lat": 28.261074,
+"lon": 83.9715489,
+"tags": {
+"amenity": "dentist",
+"name": "Dhaulagiri Dental Home",
+"phone": "9819128147"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "19"
+},
+{
+"id": "node/4686383769",
+"lat": 28.2052446,
+"lon": 84.000609,
+"tags": {
+"amenity": "dentist",
+"name": "Amarsingh Dental Clinic",
+"name:ne": "अमरसिंह डेंटल क्लिनिक"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "10"
+},
+{
+"id": "node/4711638797",
+"lat": 28.4237114,
+"lon": 83.6934088,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Medical Dental Lab"
+},
+"province": "gandaki",
+"district": "Myagdi",
+"municipality": "Annapurna",
+"ward": "5"
+},
+{
+"id": "node/4755933323",
+"lat": 27.7409258,
+"lon": 85.3361084,
+"tags": {
+"amenity": "dentist",
+"name:en": "Shivapuri Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/4755940026",
+"lat": 27.74064,
+"lon": 85.3363876,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Smile Kraft Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/4756396723",
+"lat": 27.7215755,
+"lon": 85.3461265,
+"tags": {
+"amenity": "dentist",
+"name:en": "Bibekananda Dental Pvt. Ltd.",
+"phone": "014823704"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/4790245521",
+"lat": 28.2139653,
+"lon": 83.9589115,
+"tags": {
+"amenity": "dentist",
+"name": "Asta Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "6"
+},
+{
+"id": "node/4798610256",
+"lat": 28.2260926,
+"lon": 83.9896381,
+"tags": {
+"addr:city": "Pokhara",
+"addr:postcode": "33700",
+"addr:street": "Gairapatan",
+"amenity": "dentist",
+"healthcare": "dentist",
+"healthcare:speciality": "orthodontics;dental_oral_maxillo_facial_surgery",
+"name": "Smile Care and Dential Care",
+"phone": "061540606"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/4807395857",
+"lat": 28.1845465,
+"lon": 84.0361941,
+"tags": {
+"amenity": "dentist",
+"name": "Yepolo Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "26"
+},
+{
+"id": "node/4912025610",
+"lat": 28.2434484,
+"lon": 83.98331,
+"tags": {
+"amenity": "dentist",
+"name": "Pokhara Shining Health and Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "2"
+},
+{
+"id": "node/4912048174",
+"lat": 28.2443301,
+"lon": 83.9890828,
+"tags": {
+"amenity": "dentist",
+"name": "Ghandruk Dental Care",
+"phone": "9846023634"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "1"
+},
+{
+"id": "node/4912099623",
+"lat": 28.2262324,
+"lon": 83.9902884,
+"tags": {
+"amenity": "dentist",
+"name": "Poineer Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/4912174118",
+"lat": 28.2050653,
+"lon": 83.9994277,
+"tags": {
+"amenity": "dentist",
+"name": "Machhapuchchre Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "10"
+},
+{
+"id": "node/4931985906",
+"lat": 27.7366965,
+"lon": 85.3022554,
+"tags": {
+"amenity": "dentist",
+"name": "Alka Dental Home Pvt. Ltd"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "16"
+},
+{
+"id": "node/4933675024",
+"lat": 28.2117631,
+"lon": 83.9816359,
+"tags": {
+"amenity": "dentist",
+"name": "Metrocity Dental Clinic"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5024161180",
+"lat": 27.6960775,
+"lon": 85.307095,
+"tags": {
+"addr:street": "Tripureshwor Marg",
+"amenity": "dentist",
+"name": "Valley Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "12"
+},
+{
+"id": "node/5027636822",
+"lat": 28.2115133,
+"lon": 83.9668056,
+"tags": {
+"amenity": "dentist",
+"name": "Star Dental Clinic",
+"name:en": "Star Dental Clinic",
+"phone": "+977-061-465036"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "6"
+},
+{
+"id": "node/5067983821",
+"lat": 27.6767205,
+"lon": 85.317242,
+"tags": {
+"addr:street": "pulchowk to mangalbazar road",
+"amenity": "dentist",
+"name": "Doctor Smile",
+"name:en": "Doctor Smile",
+"opening_hours": "Su-Fr 08:30-19:30; Sa 08:30-13:30",
+"phone": "015550944"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/5100170787",
+"lat": 28.1627722,
+"lon": 84.0568323,
+"tags": {
+"amenity": "dentist",
+"name": "32 Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "27"
+},
+{
+"id": "node/5157241890",
+"lat": 28.2262877,
+"lon": 83.9900333,
+"tags": {
+"amenity": "dentist",
+"name": "Nice Dental Care Centre"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/5174596822",
+"lat": 27.7205449,
+"lon": 85.3647425,
+"tags": {
+"amenity": "dentist",
+"name:en": "Nice smile dental care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/5240720822",
+"lat": 28.1636815,
+"lon": 84.0683891,
+"tags": {
+"amenity": "dentist",
+"name": "Amrit Dental Clinic",
+"name:en": "Amrit Dental Clinic",
+"phone": "9846044312, 9846044313"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "27"
+},
+{
+"id": "node/5245742424",
+"lat": 27.7396669,
+"lon": 85.3369943,
+"tags": {
+"amenity": "dentist",
+"name:en": "Shree Samaj Dental clinic",
+"phone": "014721321"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/5358724784",
+"lat": 28.061144,
+"lon": 81.6201957,
+"tags": {
+"amenity": "dentist",
+"name": "Banke Dental Clinic"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "11"
+},
+{
+"id": "node/5360368338",
+"lat": 28.0613209,
+"lon": 81.6204223,
+"tags": {
+"amenity": "dentist",
+"name": "Sardar Dental Art"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "11"
+},
+{
+"id": "node/5360405784",
+"lat": 28.0612659,
+"lon": 81.6197236,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "081-521843",
+"name": "Himal Dental Clinic"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "12"
+},
+{
+"id": "node/5382547522",
+"lat": 28.072501,
+"lon": 81.6217553,
+"tags": {
+"amenity": "dentist",
+"name": "Lions Dental Hospital"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "Janki",
+"ward": "3"
+},
+{
+"id": "node/5405523547",
+"lat": 28.0582239,
+"lon": 81.623618,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9804597986",
+"name": "Pustauli Dwental"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "11"
+},
+{
+"id": "node/5409580322",
+"lat": 28.0586007,
+"lon": 81.6179171,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9801227324",
+"name": "Gadapati Dental Clinic And Medicals"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "10"
+},
+{
+"id": "node/5409641019",
+"lat": 28.0522464,
+"lon": 81.621573,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "081-526134",
+"name": "Nepalgunj Dental Lab",
+"opening_hours": "8:00-20:00"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "13"
+},
+{
+"id": "node/5416641483",
+"lat": 28.0549307,
+"lon": 81.6217393,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9848054656",
+"name": "Chinse Dental Shop"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "10"
+},
+{
+"id": "node/5456766170",
+"lat": 28.1919605,
+"lon": 83.9703117,
+"tags": {
+"amenity": "dentist",
+"name": "Bindabasini Dental Care",
+"name:ne": "बिन्दबासिनी डेन्टल केर",
+"opening_hours": "Su-Fr 10:00-17:00",
+"phone": "061-461976"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "17"
+},
+{
+"id": "node/5462506989",
+"lat": 28.2240743,
+"lon": 83.9900518,
+"tags": {
+"addr:city": "Pokhara",
+"addr:housenumber": "14",
+"addr:street": "Mahendrapool",
+"amenity": "dentist",
+"email": "doctortoothdentalcare@gmail.com",
+"name": "Doctor Tooth Dental Care",
+"phone": "061-551106"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/5463724243",
+"lat": 28.2262448,
+"lon": 83.9883746,
+"tags": {
+"amenity": "dentist",
+"name": "Buddha Dental Care",
+"phone": "061-528494"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/5465937315",
+"lat": 28.0584705,
+"lon": 81.6183895,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9858028808",
+"name": "Namaste Dental and Surgerical Suppliers",
+"opening_hours": "9:00-18:00"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "10"
+},
+{
+"id": "node/5470524936",
+"lat": 28.1924129,
+"lon": 83.9711881,
+"tags": {
+"amenity": "dentist",
+"name": "Birauta Dental Clinic",
+"phone": "98460482199, 9846285830"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "17"
+},
+{
+"id": "node/5472541740",
+"lat": 28.1516565,
+"lon": 84.0639013,
+"tags": {
+"amenity": "dentist",
+"name": "Mata Manakamana Dental",
+"opening_hours": "7:00-15:00"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "29"
+},
+{
+"id": "node/5491329775",
+"lat": 28.2194362,
+"lon": 83.9866103,
+"tags": {
+"amenity": "dentist",
+"name": "Padmashree Dental Home",
+"phone": "061-622191"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/5491329780",
+"lat": 28.220777,
+"lon": 83.9869456,
+"tags": {
+"amenity": "dentist",
+"name": "Doctors Dental & Implant Centre",
+"phone": "061-696687, 9857622234"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/5510027511",
+"lat": 28.2260667,
+"lon": 83.9904638,
+"tags": {
+"addr:street": "Gairapatan",
+"amenity": "dentist",
+"name": "Prime Dental Care Centre",
+"phone": "06140797"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "4"
+},
+{
+"id": "node/5520102854",
+"lat": 28.2272743,
+"lon": 83.9971793,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Pokhara Care Centre",
+"phone": "061-539855"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "11"
+},
+{
+"id": "node/5543180999",
+"lat": 28.2106308,
+"lon": 83.9861953,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9856035154",
+"name": "Lotus Dental Home"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5544172887",
+"lat": 28.2225911,
+"lon": 83.9910493,
+"tags": {
+"amenity": "dentist",
+"name": "Smile Dental Care",
+"phone": "061-531493, 9846083969, 9846482022"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/5544259256",
+"lat": 28.2092372,
+"lon": 83.9851079,
+"tags": {
+"amenity": "dentist",
+"name": "Subidha Dental Clinic",
+"phone": "9846198664"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5544259260",
+"lat": 28.2078799,
+"lon": 83.9836855,
+"tags": {
+"amenity": "dentist",
+"name": "Prithvi Dental Care",
+"phone": "061-551851, 9856084428"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5544259277",
+"lat": 28.2069422,
+"lon": 83.9838291,
+"tags": {
+"amenity": "dentist",
+"name": "Brighter Dental House",
+"phone": "061-534496, 061-522036"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/5544259293",
+"lat": 28.2098315,
+"lon": 83.9855375,
+"tags": {
+"amenity": "dentist",
+"name": "Dyanamic Dental Clinic",
+"phone": "061-550123"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5556007793",
+"lat": 28.1754549,
+"lon": 84.0494978,
+"tags": {
+"amenity": "dentist",
+"name": "Himal Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "26"
+},
+{
+"id": "node/5578045430",
+"lat": 28.2116302,
+"lon": 83.9846573,
+"tags": {
+"amenity": "clinic",
+"contact:phone": "061-533742",
+"name": "Dolphin Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/5598345161",
+"lat": 28.2128221,
+"lon": 84.0097958,
+"tags": {
+"amenity": "dentist",
+"name": "Advance Medicine service And Dental",
+"opening_hours": "sunrise-sunset",
+"phone": "98560379119"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "13"
+},
+{
+"id": "node/5611346921",
+"lat": 28.2170032,
+"lon": 83.9897937,
+"tags": {
+"addr:housenumber": "129",
+"addr:street": "नयाँ बजार",
+"amenity": "dentist",
+"name": "Medha Dental House",
+"name:en": "Medha Dental House",
+"name:ne": "मेधा डेन्टल हाउस",
+"opening_hours": "Mo-Su 09:00-19:00",
+"phone": "06-1526700"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "node/5617038291",
+"lat": 28.8117721,
+"lon": 80.5532026,
+"tags": {
+"addr:city": "Attariya",
+"addr:street": "Mahakali Highway",
+"amenity": "hospital",
+"healthcare": "hospital",
+"healthcare:speciality": "dentistry",
+"name": "Shikhar Dental Hospital"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Godawari",
+"ward": "1"
+},
+{
+"id": "node/5625464801",
+"lat": 28.2228313,
+"lon": 83.9920865,
+"tags": {
+"amenity": "dentist",
+"name": "Smile Dental Care Center"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "11"
+},
+{
+"id": "node/5649299518",
+"lat": 28.2005274,
+"lon": 83.9958027,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Bhadrakali Dental Clinic",
+"name:ne": "भद्रकाली डेन्टल क्लिनिक",
+"phone": "+977 61 480143"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "15"
+},
+{
+"id": "node/5649299519",
+"lat": 28.2008016,
+"lon": 83.9958845,
+"tags": {
+"amenity": "dentist",
+"name": "Safal Dental Clinic",
+"name:ne": "सफल डेन्टल क्लिनिक"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "15"
+},
+{
+"id": "node/5661000922",
+"lat": 27.6312664,
+"lon": 85.5195717,
+"tags": {
+"addr:street": "Araniko Highway",
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "New Royal Dental Clinic",
+"name:en": "New Royal Dental Clinic",
+"phone": "011661849"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "8"
+},
+{
+"id": "node/5670259321",
+"lat": 27.7026572,
+"lon": 85.303522,
+"tags": {
+"amenity": "dentist",
+"phone": "014269919"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "20"
+},
+{
+"id": "node/5681221824",
+"lat": 27.7217301,
+"lon": 85.3460776,
+"tags": {
+"addr:postcode": "00977",
+"addr:street": "Chabahil Chowk",
+"amenity": "dentist",
+"email": "dimcchabahil@gmail.com",
+"name:en": "Dental Imaging And Milling Centre Pvt. Ltd.",
+"opening_hours": "24/7",
+"phone": "014813023"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/5823228416",
+"lat": 28.1294604,
+"lon": 82.2972061,
+"tags": {
+"amenity": "hospital",
+"healthcare": "hospital",
+"name": "रौनियार अस्पताल र दन्त चिकित्सा क्लिनिक",
+"name:en": "Rauniyaar Hospital and Dental Clinic",
+"name:ne": "रौनियार अस्पताल र दन्त चिकित्सा क्लिनिक",
+"phone": "+977-9857825181"
+},
+"province": "lumbini",
+"district": "Dang",
+"municipality": "Tulsipur",
+"ward": "5"
+},
+{
+"id": "node/5823502859",
+"lat": 28.1321069,
+"lon": 82.2954534,
+"tags": {
+"amenity": "clinic",
+"healthcare": "dentist",
+"name": "RB Dental Clinic",
+"name:en": "Br dental clinic",
+"phone": "00977082522704"
+},
+"province": "lumbini",
+"district": "Dang",
+"municipality": "Tulsipur",
+"ward": "5"
+},
+{
+"id": "node/5961692313",
+"lat": 27.7344509,
+"lon": 85.309376,
+"tags": {
+"amenity": "dentist",
+"name": "Manakamana Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "26"
+},
+{
+"id": "node/5968011511",
+"lat": 27.7591622,
+"lon": 85.3510359,
+"tags": {
+"amenity": "dentist",
+"name": "Icon Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Budhanilkantha Municipality",
+"ward": "8"
+},
+{
+"id": "node/6011508785",
+"lat": 27.721513,
+"lon": 85.346459,
+"tags": {
+"amenity": "dentist",
+"name:en": "Samaj Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/6046114553",
+"lat": 27.7047972,
+"lon": 85.3332553,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Kathmandu Dental Pvt. Limited"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "30"
+},
+{
+"id": "node/6052881688",
+"lat": 27.6989985,
+"lon": 85.2800669,
+"tags": {
+"amenity": "dentist",
+"name": "युनिभर्सल डेन्टल अस्पताल",
+"name:en": "Universal Dental Hospital",
+"name:ne": "युनिभर्सल डेन्टल अस्पताल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": "9"
+},
+{
+"id": "node/6056855117",
+"lat": 27.7173854,
+"lon": 85.3248337,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "दन्त चिकित्सा केन्द्र",
+"name:en": "Dental Hub",
+"name:ne": "दन्त चिकित्सा केन्द्र"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/6064240613",
+"lat": 27.6743784,
+"lon": 85.3721221,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Biraj Dental Pvt ltd"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/6066400161",
+"lat": 27.7250042,
+"lon": 85.3439399,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Himal Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "4"
+},
+{
+"id": "node/6105626019",
+"lat": 27.6909051,
+"lon": 85.3373451,
+"tags": {
+"amenity": "dentist",
+"name:en": "Sai Shankar Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "node/6202567285",
+"lat": 27.6990867,
+"lon": 85.2813127,
+"tags": {
+"addr:housenumber": "Nagarjun_ 9",
+"addr:postcode": "44600",
+"addr:street": "Ring Road",
+"amenity": "dentist",
+"name:en": "Safal Dental Home",
+"opening_hours": "Mo-Su 09:00-16:00",
+"phone": "9841073832"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "14"
+},
+{
+"id": "node/6283738385",
+"lat": 28.0415153,
+"lon": 82.4844935,
+"tags": {
+"addr:street": "Br dental road",
+"amenity": "dentist",
+"email": "drbhubaneshor@gmail.com",
+"name:en": "Br dental Hospital",
+"opening_hours": "24/7",
+"phone": "0977 82561164"
+},
+"province": "lumbini",
+"district": "Dang",
+"municipality": "Ghorahi",
+"ward": "15"
+},
+{
+"id": "node/6307621122",
+"lat": 27.6999891,
+"lon": 85.3117307,
+"tags": {
+"amenity": "dentist",
+"name": "D.B brighter Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "22"
+},
+{
+"id": "node/6488345310",
+"lat": 27.722579,
+"lon": 85.2794114,
+"tags": {
+"amenity": "dentist",
+"contact:facebook": "https://www.facebook.com/phendeycare/",
+"name": "Phendey Dental Care Center",
+"opening_hours": "Mo-Sa 09:00-19:00",
+"phone": "+977 9860814278"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": "2"
+},
+{
+"id": "node/6532004685",
+"lat": 27.729288,
+"lon": 85.3307058,
+"tags": {
+"addr:street": "Thirbam Sadak",
+"amenity": "dentist",
+"name": "Sparkle Dental Care",
+"phone": "014427443"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "4"
+},
+{
+"id": "node/6665216159",
+"lat": 27.2100604,
+"lon": 85.912638,
+"tags": {
+"amenity": "dentist"
+},
+"province": "bagmati",
+"district": "Sindhuli",
+"municipality": "Kamalamai",
+"ward": "6"
+},
+{
+"id": "node/6665216161",
+"lat": 27.2098302,
+"lon": 85.9125482,
+"tags": {
+"amenity": "dentist"
+},
+"province": "bagmati",
+"district": "Sindhuli",
+"municipality": "Kamalamai",
+"ward": "6"
+},
+{
+"id": "node/6665216167",
+"lat": 27.2102715,
+"lon": 85.9127359,
+"tags": {
+"amenity": "dentist"
+},
+"province": "bagmati",
+"district": "Sindhuli",
+"municipality": "Kamalamai",
+"ward": "6"
+},
+{
+"id": "node/6784468725",
+"lat": 28.2658155,
+"lon": 83.5994475,
+"tags": {
+"amenity": "clinic",
+"healthcare": "clinic",
+"name": "dental clinic"
+},
+"province": "gandaki",
+"district": "Baglung",
+"municipality": "Baglung",
+"ward": "2"
+},
+{
+"id": "node/7081615786",
+"lat": 27.6574842,
+"lon": 85.323292,
+"tags": {
+"amenity": "dentist",
+"name": "म्याक्स मिसन डन्टल केयर",
+"name:en": "Max Mission Dental Care",
+"name:ne": "म्याक्स मिसन डन्टल केयर"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/7081853985",
+"lat": 27.6908882,
+"lon": 85.3374044,
+"tags": {
+"amenity": "dentist",
+"name:en": "Puja Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "node/7797021958",
+"lat": 28.2110252,
+"lon": 83.9819866,
+"tags": {
+"amenity": "dentist",
+"name": "Pokhara Ciy Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/7878929009",
+"lat": 26.6650251,
+"lon": 87.6383617,
+"tags": {
+"addr:city": "Urlabari",
+"addr:street": "Urlabari-Madhumalla Road",
+"amenity": "dentist",
+"email": "dr_pranesh@hotmail.com",
+"emergency": "yes",
+"healthcare": "dentist",
+"healthcare:speciality": "orthodontics",
+"name": "Family Dental Care"
+},
+"province": "koshi",
+"district": "Morang",
+"municipality": "Urlabari",
+"ward": "6"
+},
+{
+"id": "node/8189198822",
+"lat": 27.9839081,
+"lon": 83.7603259,
+"tags": {
+"healthcare": "dentist",
+"healthcare:speciality": "stomatology",
+"name": "Kantipur Dental Care"
+},
+"province": "gandaki",
+"district": "Syangja",
+"municipality": "Waling",
+"ward": "9"
+},
+{
+"id": "node/8398735317",
+"lat": 26.6469104,
+"lon": 88.1548036,
+"tags": {
+"amenity": "dentist",
+"name:en": "Apollo Dental Clinic"
+},
+"province": "koshi",
+"district": "Jhapa",
+"municipality": "Mechinagar",
+"ward": "6"
+},
+{
+"id": "node/9213713419",
+"lat": 27.6910912,
+"lon": 85.3369386,
+"tags": {
+"addr:city": "Kathmandu",
+"addr:street": "Bibhuti Janak Marg",
+"amenity": "hospital",
+"emergency": "yes",
+"healthcare": "hospital",
+"healthcare:speciality": "dental_oral_maxillo_facial_surgery",
+"name": "समाज डेन्टल",
+"name:en": "Samaj Dental",
+"name:ne": "समाज डेन्टल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "node/9260531800",
+"lat": 28.6073308,
+"lon": 81.5818777,
+"tags": {
+"addr:city": "Birendranagar",
+"addr:place": "Bangesimal -02",
+"amenity": "clinic",
+"contact:phone": "985806969952",
+"healthcare": "clinic",
+"name": "Namaste Dental Care"
+},
+"province": "karnali",
+"district": "Surkhet",
+"municipality": "Birendranagar",
+"ward": "2"
+},
+{
+"id": "node/9265488908",
+"lat": 28.5978964,
+"lon": 81.6142449,
+"tags": {
+"addr:city": "Birendranagar",
+"addr:place": "Hulak chock-06",
+"amenity": "dentist",
+"contact:phone": "9858064000",
+"healthcare": "dentist",
+"name": "Panchakoshi Dental Hospital"
+},
+"province": "karnali",
+"district": "Surkhet",
+"municipality": "Birendranagar",
+"ward": "6"
+},
+{
+"id": "node/9265527633",
+"lat": 28.5968031,
+"lon": 81.6168362,
+"tags": {
+"addr:city": "Birendranagar",
+"amenity": "dentist",
+"contact:phone": "9858050320",
+"healthcare": "dentist",
+"name": "Himal Dental Care Homesh"
+},
+"province": "karnali",
+"district": "Surkhet",
+"municipality": "Birendranagar",
+"ward": "6"
+},
+{
+"id": "node/9288081803",
+"lat": 27.8412445,
+"lon": 82.758904,
+"tags": {
+"addr:city": "राप्ती गाउँपालिका दाङ",
+"addr:housenumber": "राप्ती गाउँपालिका ०१",
+"addr:street": "भालुवाङ-प्यूठान रोड",
+"amenity": "dentist",
+"contact:phone": "9847829386",
+"healthcare": "dentist",
+"name": "Smile Dental Clinic"
+},
+"province": "lumbini",
+"district": "Dang",
+"municipality": "Rapti",
+"ward": "1"
+},
+{
+"id": "node/9401668331",
+"lat": 27.7172433,
+"lon": 85.3493728,
+"tags": {
+"amenity": "dentist",
+"name:en": "Khumbila Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/9518553217",
+"lat": 28.0550868,
+"lon": 84.0725959,
+"tags": {
+"addr:city": "Shuklagandaki Municipality",
+"addr:street": "Prithvi Highway",
+"amenity": "dentist",
+"email": "Sagarmathadental48@gmail.com",
+"healthcare:speciality": "dentist",
+"name": "Sagarmatha Dental Clinic",
+"opening_hours": "Mo-Su 07:00-19:00"
+},
+"province": "gandaki",
+"district": "Tanahun",
+"municipality": "Shuklagandaki",
+"ward": "4"
+},
+{
+"id": "node/9524309817",
+"lat": 27.7280338,
+"lon": 85.3243165,
+"tags": {
+"amenity": "dentist",
+"name:en": "Apple Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/9526032017",
+"lat": 27.7182097,
+"lon": 85.3484852,
+"tags": {
+"amenity": "dentist",
+"name": "Unique dental clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/9526033418",
+"lat": 27.7326379,
+"lon": 85.3449446,
+"tags": {
+"amenity": "dentist",
+"name": "Sunrise Dental care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Budhanilkantha Municipality",
+"ward": "9"
+},
+{
+"id": "node/9526102417",
+"lat": 27.737322,
+"lon": 85.3244872,
+"tags": {
+"amenity": "dentist",
+"name": "Samaj Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/9526105820",
+"lat": 27.7182642,
+"lon": 85.347112,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "ओम चाबहिल डेन्टल",
+"name:en": "Om Chabahil dental",
+"name:ne": "ओम चाबहिल डेन्टल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/9526801823",
+"lat": 27.7116985,
+"lon": 85.2959677,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "एकर डन्टल क्लिनिक",
+"name:en": "AAkar Dental Clinic",
+"name:ne": "एकर डन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/9528660619",
+"lat": 27.7353486,
+"lon": 85.3173724,
+"tags": {
+"amenity": "dentist",
+"name": "Ojal dental clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/9528661122",
+"lat": 27.7180664,
+"lon": 85.3465156,
+"tags": {
+"amenity": "dentist",
+"name": "बुद्ध दन्त अस्पताल",
+"name:en": "Buddha Dental Hospital",
+"name:ne": "बुद्ध दन्त अस्पताल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/9528662617",
+"lat": 27.718257,
+"lon": 85.3464891,
+"tags": {
+"amenity": "dentist",
+"name": "ट्राइसिटी डन्टल क्लिनिक",
+"name:en": "Tricity dental clinic",
+"name:ne": "ट्राइसिटी डन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/9528662619",
+"lat": 27.7173785,
+"lon": 85.346268,
+"tags": {
+"amenity": "dentist",
+"name": "Omkar Dental home"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "node/9529645921",
+"lat": 27.7265476,
+"lon": 85.3304505,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Avenue"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "4"
+},
+{
+"id": "node/9529757252",
+"lat": 27.7040369,
+"lon": 85.3227579,
+"tags": {
+"amenity": "dentist",
+"name": "एस बी समाज",
+"name:en": "SB Samaj",
+"name:ne": "एस बी समाज",
+"phone": "014010554"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "29"
+},
+{
+"id": "node/9530830145",
+"lat": 28.8357513,
+"lon": 80.4872406,
+"tags": {
+"amenity": "dentist",
+"name": "Star dental clinic",
+"phone": "9865911822"
+},
+"province": "sudurpashchim",
+"district": "Kanchanpur",
+"municipality": "Krishnapur",
+"ward": "5"
+},
+{
+"id": "node/9530830150",
+"lat": 28.8360767,
+"lon": 80.4853309,
+"tags": {
+"amenity": "dentist",
+"name": "Shahi Panchakoshi Dental Hospital Pvt Ltd",
+"phone": "977-9869782819"
+},
+"province": "sudurpashchim",
+"district": "Kanchanpur",
+"municipality": "Krishnapur",
+"ward": "5"
+},
+{
+"id": "node/9530830152",
+"lat": 28.8356064,
+"lon": 80.4880209,
+"tags": {
+"amenity": "dentist",
+"name": "Godawari Dental Clinic",
+"phone": "9804483741"
+},
+"province": "sudurpashchim",
+"district": "Kanchanpur",
+"municipality": "Krishnapur",
+"ward": "5"
+},
+{
+"id": "node/9553648117",
+"lat": 27.7158659,
+"lon": 85.3140895,
+"tags": {
+"amenity": "dentist",
+"email": "info@dentalclinic.com.np",
+"healthcare": "dentist",
+"name:en": "Thamel Dental Clinic",
+"phone": "+977 14510004",
+"website": "https://dentalclinic.com.np/locationmap.php"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "26"
+},
+{
+"id": "node/9587849083",
+"lat": 28.8110125,
+"lon": 80.5531501,
+"tags": {
+"amenity": "dentist",
+"name": "Buddha Dental Hospital",
+"phone": "9848425520"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Godawari",
+"ward": "1"
+},
+{
+"id": "node/9597497426",
+"lat": 28.6268641,
+"lon": 81.1515898,
+"tags": {
+"amenity": "dentist",
+"name": "Aarati Dental"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Lamkichuha",
+"ward": "1"
+},
+{
+"id": "node/9599388350",
+"lat": 28.2129575,
+"lon": 83.9977439,
+"tags": {
+"amenity": "dentist",
+"name": "15 Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "11"
+},
+{
+"id": "node/9599925170",
+"lat": 27.6206575,
+"lon": 84.3567419,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"opening_hours": "saturday"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "14"
+},
+{
+"id": "node/9610128307",
+"lat": 27.6435586,
+"lon": 85.3725381,
+"tags": {
+"addr:city": "Lubhu",
+"addr:housenumber": "8",
+"addr:postcode": "44708",
+"addr:street": "Gwarko-Lamatar",
+"amenity": "clinic",
+"healthcare": "clinic",
+"healthcare:speciality": "dentist",
+"name": "Dental service"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Mahalaxmi Municipality",
+"ward": "8"
+},
+{
+"id": "node/9619726104",
+"lat": 27.9846411,
+"lon": 83.7635558,
+"tags": {
+"amenity": "dentist",
+"name": "Safely Dental Clinic"
+},
+"province": "gandaki",
+"district": "Syangja",
+"municipality": "Waling",
+"ward": "9"
+},
+{
+"id": "node/9619726110",
+"lat": 27.9839979,
+"lon": 83.7603194,
+"tags": {
+"amenity": "dentist",
+"name": "Kantipur Dental Care"
+},
+"province": "gandaki",
+"district": "Syangja",
+"municipality": "Waling",
+"ward": "9"
+},
+{
+"id": "node/9619748648",
+"lat": 28.267983,
+"lon": 83.6005685,
+"tags": {
+"amenity": "dentist",
+"name": "Dhaulagiri Dental Home",
+"phone": "068-521393"
+},
+"province": "gandaki",
+"district": "Baglung",
+"municipality": "Baglung",
+"ward": "2"
+},
+{
+"id": "node/9648147414",
+"lat": 27.6747542,
+"lon": 85.2776067,
+"tags": {
+"amenity": "dentist",
+"name": "Maya Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kirtipur Municipality",
+"ward": "9"
+},
+{
+"id": "node/9648148795",
+"lat": 27.6748417,
+"lon": 85.280175,
+"tags": {
+"amenity": "dentist",
+"name": "Kipu Samaj Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kirtipur Municipality",
+"ward": "9"
+},
+{
+"id": "node/9648173341",
+"lat": 27.6748918,
+"lon": 85.2805257,
+"tags": {
+"amenity": "dentist",
+"name": "Kirtipur Oral Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kirtipur Municipality",
+"ward": "9"
+},
+{
+"id": "node/9688966416",
+"lat": 27.6004309,
+"lon": 83.473582,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"opening_hours": "10:00-8:00"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Tilottama",
+"ward": ""
+},
+{
+"id": "node/9692011069",
+"lat": 27.629242,
+"lon": 83.4723133,
+"tags": {
+"amenity": "dentist"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Tilottama",
+"ward": "5"
+},
+{
+"id": "node/9703105269",
+"lat": 27.6288178,
+"lon": 83.4741037,
+"tags": {
+"amenity": "dentist"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Tilottama",
+"ward": "5"
+},
+{
+"id": "node/9768423684",
+"lat": 26.6602943,
+"lon": 87.6978341,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Om Santi Dental Hospital",
+"phone": "023-585906"
+},
+"province": "koshi",
+"district": "Jhapa",
+"municipality": "Damak",
+"ward": "6"
+},
+{
+"id": "node/9768423715",
+"lat": 26.6607379,
+"lon": 87.7016112,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Sagar Dental",
+"phone": "9817070379"
+},
+"province": "koshi",
+"district": "Jhapa",
+"municipality": "Damak",
+"ward": "6"
+},
+{
+"id": "node/9772752842",
+"lat": 27.829607,
+"lon": 85.5762773,
+"tags": {
+"amenity": "dentist",
+"name": "Indrawati Dental Clinic",
+"phone": "9851120020"
+},
+"province": "bagmati",
+"district": "Sindhupalchowk",
+"municipality": "Melamchi",
+"ward": "11"
+},
+{
+"id": "node/9776134728",
+"lat": 26.6469255,
+"lon": 85.799489,
+"tags": {
+"amenity": "dentist",
+"name": "Bishwa Dental Clinic",
+"phone": "9844030121"
+},
+"province": "madhesh",
+"district": "Mahottari",
+"municipality": "Jaleswar",
+"ward": "2"
+},
+{
+"id": "node/9780391597",
+"lat": 26.9698483,
+"lon": 87.3437772,
+"tags": {
+"amenity": "dentist",
+"name": "Halesi Dental Clinic",
+"phone": "026-523428"
+},
+"province": "koshi",
+"district": "Dhankuta",
+"municipality": "Dhankuta",
+"ward": "7"
+},
+{
+"id": "node/9783640036",
+"lat": 27.7725276,
+"lon": 85.7187351,
+"tags": {
+"amenity": "dentist",
+"name": "Biraj Dental Care",
+"phone": "011-620204, 9844699733"
+},
+"province": "bagmati",
+"district": "Sindhupalchowk",
+"municipality": "Chautara Sangachok Gadhi",
+"ward": "5"
+},
+{
+"id": "node/9783640037",
+"lat": 27.7759397,
+"lon": 85.712791,
+"tags": {
+"amenity": "dentist",
+"name": "Samuhik Dental Care Pvt. Ltd",
+"phone": "9851012600"
+},
+"province": "bagmati",
+"district": "Sindhupalchowk",
+"municipality": "Chautara Sangachok Gadhi",
+"ward": "5"
+},
+{
+"id": "node/9784655251",
+"lat": 27.6304764,
+"lon": 85.5229944,
+"tags": {
+"amenity": "dentist",
+"contact:email": "artisticdentosphere@gmail.com",
+"contact:phone": "1166577",
+"email": "artisticdentosphere@gmail.com",
+"healthcare": "dentist",
+"name": "Artistic Dentosphere",
+"name:en": "Artistic Dentosphere",
+"phone": "1166577"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/9784655252",
+"lat": 27.6313865,
+"lon": 85.5244108,
+"tags": {
+"amenity": "dentist",
+"contact:email": "supremedentalnepal@gmail.com",
+"contact:phone": "11665492",
+"name:en": "Supreme Dental Care",
+"website": "https://supremedental.com.np/"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/9784655261",
+"lat": 27.6297264,
+"lon": 85.5239796,
+"tags": {
+"addr:street": "Araniko Highway",
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "सेवा डेन्टल क्लिनिक",
+"name:en": "Sewa Dental Clinic",
+"name:ne": "सेवा डेन्टल क्लिनिक",
+"opening_hours": "Su-Fr 09:00-17:00",
+"phone": "9841621039"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/9784655262",
+"lat": 27.6284631,
+"lon": 85.5215486,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "9841007017",
+"name:en": "Tom dental Care"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/9785316600",
+"lat": 27.0153247,
+"lon": 84.8780569,
+"tags": {
+"amenity": "dentist",
+"name": "Subh Dental House"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785316603",
+"lat": 27.0153679,
+"lon": 84.8779932,
+"tags": {
+"amenity": "dentist",
+"name": "Hi-Tech Oral Dental"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785316605",
+"lat": 27.0152244,
+"lon": 84.8785696,
+"tags": {
+"amenity": "dentist",
+"name": "Iksha Dental"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785316606",
+"lat": 27.0151838,
+"lon": 84.8786521,
+"tags": {
+"amenity": "dentist",
+"name": "Crystal Dental"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785316609",
+"lat": 27.0150943,
+"lon": 84.8785565,
+"tags": {
+"amenity": "dentist",
+"name": "Nepal Dental House"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785316611",
+"lat": 27.0152404,
+"lon": 84.8783037,
+"tags": {
+"amenity": "dentist",
+"name": "Manokamna Dental"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "9"
+},
+{
+"id": "node/9785318630",
+"lat": 26.9953251,
+"lon": 84.8625336,
+"tags": {
+"amenity": "hospital",
+"name": "M.B Media Dental College And Teaching Hospital Pvt. Ltd"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "2"
+},
+{
+"id": "node/9789414534",
+"lat": 27.0003452,
+"lon": 85.0256577,
+"tags": {
+"amenity": "dentist",
+"name": "Shree Krishna Dental Clinic"
+},
+"province": "madhesh",
+"district": "Bara",
+"municipality": "Kalaiya",
+"ward": "14"
+},
+{
+"id": "node/9789414550",
+"lat": 27.029232,
+"lon": 85.0019302,
+"tags": {
+"amenity": "dentist",
+"name": "New Jeewan Jyoti Dental Clininic"
+},
+"province": "madhesh",
+"district": "Bara",
+"municipality": "Kalaiya",
+"ward": "5"
+},
+{
+"id": "node/9789414558",
+"lat": 27.0281143,
+"lon": 85.0013885,
+"tags": {
+"amenity": "clinic",
+"name": "Om Shanti Dental Clininic"
+},
+"province": "madhesh",
+"district": "Bara",
+"municipality": "Kalaiya",
+"ward": "5"
+},
+{
+"id": "node/9789414559",
+"lat": 27.0304585,
+"lon": 85.0022659,
+"tags": {
+"amenity": "dentist",
+"name": "Terai Dental Clininic"
+},
+"province": "madhesh",
+"district": "Bara",
+"municipality": "Kalaiya",
+"ward": "5"
+},
+{
+"id": "node/9791970481",
+"lat": 26.9978065,
+"lon": 85.9024963,
+"tags": {
+"amenity": "dentist",
+"name": "Gauridanda Dental Hospital"
+},
+"province": "madhesh",
+"district": "Mahottari",
+"municipality": "Bardibas",
+"ward": "3"
+},
+{
+"id": "node/9794546495",
+"lat": 28.0641501,
+"lon": 81.6235235,
+"tags": {
+"amenity": "dentist",
+"name": "कोहलपुर डेन्टल हस्पिटल"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "2"
+},
+{
+"id": "node/9794575428",
+"lat": 28.0735591,
+"lon": 81.6227529,
+"tags": {
+"amenity": "dentist",
+"name": "लायन्स डेन्टल अस्पताल"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "",
+"ward": "1"
+},
+{
+"id": "node/9800575586",
+"lat": 27.0539112,
+"lon": 85.629982,
+"tags": {
+"amenity": "dentist",
+"name": "Oham Dental Clinic P.V.T 7 Lalbandhi MP"
+},
+"province": "madhesh",
+"district": "Sarlahi",
+"municipality": "Lalbandi",
+"ward": "7"
+},
+{
+"id": "node/9800575590",
+"lat": 27.0540714,
+"lon": 85.6292572,
+"tags": {
+"amenity": "dentist",
+"name": "Ravi Dental Clinic 7 Lalbandhi MP"
+},
+"province": "madhesh",
+"district": "Sarlahi",
+"municipality": "Lalbandi",
+"ward": "7"
+},
+{
+"id": "node/9805555341",
+"lat": 27.5160672,
+"lon": 83.4529794,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Muskan Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "8"
+},
+{
+"id": "node/9805555342",
+"lat": 27.5160836,
+"lon": 83.4529832,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Bhairawaha Dental Care Centre"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "8"
+},
+{
+"id": "node/9805555346",
+"lat": 27.5163138,
+"lon": 83.4529758,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Omkar Dental Home"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "8"
+},
+{
+"id": "node/9805555366",
+"lat": 27.5170873,
+"lon": 83.4531659,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Tansen Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "8"
+},
+{
+"id": "node/9806016324",
+"lat": 27.5158431,
+"lon": 83.453527,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Star Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806016342",
+"lat": 27.514163,
+"lon": 83.4539843,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Hamro Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806441798",
+"lat": 27.5142772,
+"lon": 83.4533471,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Everest Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806441806",
+"lat": 27.514613,
+"lon": 83.4532228,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Buddha Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806441812",
+"lat": 27.5148784,
+"lon": 83.453163,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Satya Omkar Dental Home"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806442954",
+"lat": 27.5120966,
+"lon": 83.4524568,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Pristine Dental"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "7"
+},
+{
+"id": "node/9806629733",
+"lat": 27.5065892,
+"lon": 83.4503121,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Oral View Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "6"
+},
+{
+"id": "node/9808041680",
+"lat": 27.5056787,
+"lon": 83.4527653,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dental and Physiotherapy"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "5"
+},
+{
+"id": "node/9808041691",
+"lat": 27.5060144,
+"lon": 83.4535401,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Lumbini Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "13"
+},
+{
+"id": "node/9808552884",
+"lat": 27.5061094,
+"lon": 83.4548185,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Sunshine Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "13"
+},
+{
+"id": "node/9809299225",
+"lat": 27.5062133,
+"lon": 83.4538701,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Lumbini Dental Clinic"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "13"
+},
+{
+"id": "node/9812687393",
+"lat": 27.5120187,
+"lon": 83.4569112,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dental Home"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Siddharthanagar",
+"ward": "12"
+},
+{
+"id": "node/9899002317",
+"lat": 27.6914731,
+"lon": 85.2819362,
+"tags": {
+"addr:city": "Kathmandu Municipality",
+"addr:housenumber": "14",
+"addr:postcode": "+977",
+"addr:street": "Ring Road, Malpot Road",
+"amenity": "clinic",
+"healthcare": "clinic",
+"healthcare:speciality": "general;dentist;gynaecology;paediatrics;dermatology;urology;vaccination;covid19",
+"name": "Prime Health Hub",
+"opening_hours": "Su-Sa 07:00-20:00",
+"phone": "+977015219735"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": "10"
+},
+{
+"id": "node/9901579880",
+"lat": 27.6830305,
+"lon": 85.3053148,
+"tags": {
+"amenity": "dentist",
+"name": "शाइन डेंटल क्लिनिक",
+"name:en": "Shine Dental Clinic",
+"name:ne": "शाइन डेंटल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "2"
+},
+{
+"id": "node/9916683310",
+"lat": 27.706757,
+"lon": 85.322773,
+"tags": {
+"amenity": "clinic",
+"name": "Oral And Dental Clinic",
+"phone": "014245945"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/9926053083",
+"lat": 27.7081455,
+"lon": 85.3177231,
+"tags": {
+"amenity": "dentist",
+"name": "ओरल सोलुसन - दन्त क्लिनिक",
+"name:en": "Oral Solution - The Dental Clinic",
+"name:ne": "ओरल सोलुसन - दन्त क्लिनिक",
+"phone": "4241356"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/9928590072",
+"lat": 27.6945316,
+"lon": 85.3139109,
+"tags": {
+"amenity": "dentist",
+"mobile": "9851331264",
+"name": "Lokhit Dental Hospital Pvt.Ltd",
+"phone": "014101041,4101042",
+"website": "https://www.lokhitdental.com.np/"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "11"
+},
+{
+"id": "node/9942197917",
+"lat": 27.6725254,
+"lon": 85.3273528,
+"tags": {
+"amenity": "dentist",
+"name": "बोधि दन्त क्लिनिक",
+"name:en": "Bodhi Dental Clinic",
+"name:ne": "बोधि दन्त क्लिनिक"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "12"
+},
+{
+"id": "node/9951154318",
+"lat": 27.7203538,
+"lon": 85.3583781,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Park"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/9956141406",
+"lat": 27.6747594,
+"lon": 85.3648037,
+"tags": {
+"amenity": "clinic",
+"mobile": "9843034353,9823051553",
+"name": "Dental Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "2"
+},
+{
+"id": "node/9956153323",
+"lat": 27.6748105,
+"lon": 85.3639746,
+"tags": {
+"amenity": "clinic",
+"mobile": "9848676717",
+"name": "Kausaltar Dental Clinic",
+"phone": "016631633"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "2"
+},
+{
+"id": "node/9956466013",
+"lat": 27.6738522,
+"lon": 85.3648887,
+"tags": {
+"amenity": "dentist",
+"name": "ChandraGiri Dental Home and Implant Center Pvt.Ltd"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/9956485527",
+"lat": 27.6742352,
+"lon": 85.3649252,
+"tags": {
+"amenity": "dentist",
+"name": "Buddha Dental Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/9956485540",
+"lat": 27.6742682,
+"lon": 85.3645768,
+"tags": {
+"amenity": "dentist",
+"name": "Samudaik Dental",
+"phone": "016638024"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "2"
+},
+{
+"id": "node/9956485590",
+"lat": 27.67444,
+"lon": 85.3607321,
+"tags": {
+"amenity": "dentist",
+"email": "arsdental@hotmail.com",
+"mobile": "9860269666,9803100455",
+"name": "A.R.S Dental Clinic",
+"phone": "016205762"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/9956485696",
+"lat": 27.6789573,
+"lon": 85.3492169,
+"tags": {
+"amenity": "dentist",
+"name": "Creative Medical and Technical College"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9956505749",
+"lat": 27.7059618,
+"lon": 85.3179835,
+"tags": {
+"amenity": "dentist",
+"name": "Kathmandu Model Hospital Dental Department",
+"phone": "014242469"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/9956505926",
+"lat": 27.7017566,
+"lon": 85.3218907,
+"tags": {
+"amenity": "dentist",
+"email": "smilelinekathamandu@gmail.com",
+"mobile": "9840001626,9813560620",
+"name": "Smile Line Specialist Dental Care Pvt.Ltd",
+"website": "https://smileline.com.np/"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/9967102429",
+"lat": 27.6790696,
+"lon": 85.3492684,
+"tags": {
+"amenity": "dentist",
+"name": "Creative Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9967102442",
+"lat": 27.6788729,
+"lon": 85.3490096,
+"tags": {
+"amenity": "dentist",
+"mobile": "9851145889",
+"name": "एस डेंटल प्रा. लि",
+"name:en": "S Dental Pvt.Ltd",
+"name:ne": "एस डेंटल प्रा. लि",
+"phone": "015910935"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9967126937",
+"lat": 27.6785236,
+"lon": 85.3483656,
+"tags": {
+"amenity": "dentist",
+"name": "Sagotteri Dental Care",
+"name:en": "Sagotteri Dental Care",
+"name:ne": "",
+"phone": "016922857"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9967126996",
+"lat": 27.6777629,
+"lon": 85.347226,
+"tags": {
+"amenity": "dentist",
+"mobile": "9744234685,9812167806",
+"name": "स्पार्किङ स्माइल डन्टल केयर प्रा. लि",
+"name:en": "Sparking Smile Dental Care Pvt.Ltd",
+"name:ne": "स्पार्किङ स्माइल डन्टल केयर प्रा. लि"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9969194281",
+"lat": 27.6754432,
+"lon": 85.344886,
+"tags": {
+"amenity": "dentist",
+"mobile": "9813680560,9823517876",
+"name": "एभरेस्ट दन्त क्लिनिक",
+"name:en": "Everest Dental Clinic",
+"name:ne": "एभरेस्ट दन्त क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9969484840",
+"lat": 27.7032863,
+"lon": 85.319475,
+"tags": {
+"amenity": "clinic",
+"mobile": "9851146737",
+"name": "Civil Dental Home"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "node/9993356539",
+"lat": 27.6740045,
+"lon": 85.3647529,
+"tags": {
+"amenity": "dentist",
+"mobile": "9841144663",
+"name": "Chandragiri Dental Home and Implant Center Pvt.Ltd"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/9999286871",
+"lat": 27.6704203,
+"lon": 85.3528334,
+"tags": {
+"amenity": "dentist",
+"mobile": "9843496025,9808623045,9841004608",
+"name": "Dynamic Dental Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "1"
+},
+{
+"id": "node/9999375361",
+"lat": 27.6739844,
+"lon": 85.3514917,
+"tags": {
+"amenity": "dentist",
+"mobile": "9841217666",
+"name": "एआईएमएस डन्टल क्लिनिक",
+"name:en": "Aims Dental Clinic",
+"name:ne": "एआईएमएस डन्टल क्लिनिक",
+"phone": "0151449579"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/9999376965",
+"lat": 27.6730125,
+"lon": 85.3548762,
+"tags": {
+"amenity": "dentist",
+"email": "familydentalwellbeing2022@gmail.com",
+"mobile": "9823619605",
+"name": "Family Dental Wellbeing"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "1"
+},
+{
+"id": "node/10004786521",
+"lat": 27.6710672,
+"lon": 85.3517057,
+"tags": {
+"amenity": "dentist",
+"name": "प्रेरणा दयाग्नोस्टिक एण्ड डेन्टल क्लिनिक प्रा. लि",
+"name:en": "Prerana Daiagnostic and Dental Clinic Pvt.Ltd",
+"name:ne": "प्रेरणा दयाग्नोस्टिक एण्ड डेन्टल क्लिनिक प्रा. लि"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10007016634",
+"lat": 27.7622426,
+"lon": 85.319066,
+"tags": {
+"addr:city": "bhatkekopul,Tokha,kathmandu",
+"amenity": "clinic",
+"healthcare": "clinic",
+"name": "Aashirbad Dental clinic",
+"opening_hours": "Mo-Sa 08:00-18:00"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "3"
+},
+{
+"id": "node/10009513141",
+"lat": 27.7657755,
+"lon": 85.3304635,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Tokha Dental Care Pvt Ltd"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "3"
+},
+{
+"id": "node/10009889051",
+"lat": 27.7496128,
+"lon": 85.3252984,
+"tags": {
+"amenity": "clinic",
+"healthcare": "clinic",
+"name": "Tokha Horizon Dental and health care",
+"phone": "+97715110032"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "6"
+},
+{
+"id": "node/10010524522",
+"lat": 27.7464632,
+"lon": 85.3245697,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "PG clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "6"
+},
+{
+"id": "node/10011219671",
+"lat": 27.735535,
+"lon": 85.3075832,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Prakritik Daath Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10013020923",
+"lat": 27.7375264,
+"lon": 85.30913,
+"tags": {
+"amenity": "clinic",
+"healthcare": "clinic",
+"name": "MAhalaxmi Eye and dental clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10013791165",
+"lat": 27.7524769,
+"lon": 85.3269346,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Hamro Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "6"
+},
+{
+"id": "node/10015144355",
+"lat": 27.7390847,
+"lon": 85.3167734,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Rebirth Smile Care",
+"name:en": "Rebirth Smile Care",
+"phone": "9808493035"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "10"
+},
+{
+"id": "node/10015176124",
+"lat": 27.7395716,
+"lon": 85.3138433,
+"tags": {
+"amenity": "clinic",
+"healthcare": "clinic",
+"healthcare:speciality": "dentist",
+"name": "रत्ना डेन्टल क्लिनिक",
+"name:en": "Ratna Dental clinic",
+"name:ne": "रत्ना डेन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "11"
+},
+{
+"id": "node/10015176129",
+"lat": 27.7399032,
+"lon": 85.3139178,
+"tags": {
+"amenity": "clinic",
+"healthcare": "clinic",
+"healthcare:speciality": "dentist",
+"name": "Aayan Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "11"
+},
+{
+"id": "node/10015341385",
+"lat": 27.7427041,
+"lon": 85.3313682,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "PRAPTI DENTAL CLINIC",
+"opening_hours": "014350690"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "7"
+},
+{
+"id": "node/10015524906",
+"lat": 27.746929,
+"lon": 85.3177863,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Jalpa Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "8"
+},
+{
+"id": "node/10015534426",
+"lat": 27.7473349,
+"lon": 85.3176301,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Lamjung Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "8"
+},
+{
+"id": "node/10015534434",
+"lat": 27.747456,
+"lon": 85.3176486,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Lamjung Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "8"
+},
+{
+"id": "node/10015712755",
+"lat": 27.7536089,
+"lon": 85.3186973,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "3"
+},
+{
+"id": "node/10015719028",
+"lat": 27.7531356,
+"lon": 85.3180269,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Aagaman Dental Clinic",
+"phone": "9861644160"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "3"
+},
+{
+"id": "node/10017313475",
+"lat": 27.7423786,
+"lon": 85.3320327,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Popular Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "5"
+},
+{
+"id": "node/10017313496",
+"lat": 27.7424568,
+"lon": 85.3326888,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Universal Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "5"
+},
+{
+"id": "node/10017342620",
+"lat": 27.7423004,
+"lon": 85.3333203,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dental Smile"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "5"
+},
+{
+"id": "node/10033096008",
+"lat": 27.7466596,
+"lon": 85.3242753,
+"tags": {
+"amenity": "dentist",
+"name": "Jalpa Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "7"
+},
+{
+"id": "node/10035511135",
+"lat": 27.7354502,
+"lon": 85.3187623,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "सर्वश्रेष्ठ दन्त क्लिनिक",
+"name:en": "Best Dental Clinic",
+"name:ne": "सर्वश्रेष्ठ दन्त क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10036366853",
+"lat": 27.7442279,
+"lon": 85.333781,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/10036515850",
+"lat": 27.7351095,
+"lon": 85.3116226,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Subha Bihani Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10036515856",
+"lat": 27.7350723,
+"lon": 85.3113644,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "संजीवनी डेंटल होम",
+"name:en": "Sanjeevani Dental Home",
+"name:ne": "संजीवनी डेंटल होम"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10036515888",
+"lat": 27.7350863,
+"lon": 85.3106642,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10036516733",
+"lat": 27.735263,
+"lon": 85.3091994,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Gongabu Dental Care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "node/10050457844",
+"lat": 27.676375,
+"lon": 85.397961,
+"tags": {
+"amenity": "dentist",
+"name": "Wellness Dental Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "5"
+},
+{
+"id": "node/10050716153",
+"lat": 27.6649907,
+"lon": 85.3671156,
+"tags": {
+"amenity": "dentist",
+"name": "Medisity Dental Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Suryabinayak Municipality",
+"ward": "2"
+},
+{
+"id": "node/10052781402",
+"lat": 27.6742717,
+"lon": 85.391466,
+"tags": {
+"amenity": "dentist",
+"check_date": "2026-10-18",
+"name": "The Dental City Hospital"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "4"
+},
+{
+"id": "node/10053065304",
+"lat": 27.6781553,
+"lon": 85.407283,
+"tags": {
+"amenity": "dentist",
+"name": "Alfa Dental Home"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Changunarayan Municipality",
+"ward": "2"
+},
+{
+"id": "node/10076152728",
+"lat": 27.6737173,
+"lon": 85.3728005,
+"tags": {
+"amenity": "dentist",
+"name": "sarvanga dental care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/10081932199",
+"lat": 27.6837807,
+"lon": 85.3873901,
+"tags": {
+"amenity": "dentist",
+"name": "Aaryanshu Oral Dental Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "7"
+},
+{
+"id": "node/10108212236",
+"lat": 27.6665942,
+"lon": 85.3659287,
+"tags": {
+"amenity": "dentist",
+"name": "Community Dentall"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Suryabinayak Municipality",
+"ward": "2"
+},
+{
+"id": "node/10110407242",
+"lat": 27.6844734,
+"lon": 85.3876774,
+"tags": {
+"amenity": "dentist",
+"name": "Dental Plus"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "7"
+},
+{
+"id": "node/10110630360",
+"lat": 27.6828037,
+"lon": 85.3894912,
+"tags": {
+"amenity": "clinic",
+"name": "Bahakha Pharmacy and Dental Optical"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "6"
+},
+{
+"id": "node/10110783815",
+"lat": 27.6777931,
+"lon": 85.3985631,
+"tags": {
+"amenity": "dentist",
+"name": "Nilbarahi Dental Home"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "9"
+},
+{
+"id": "node/10121388522",
+"lat": 27.6805722,
+"lon": 85.349242,
+"tags": {
+"amenity": "dentist",
+"mobile": "9851099210",
+"name": "Subha Sudha Dental",
+"phone": "014612178"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10121400950",
+"lat": 27.6791705,
+"lon": 85.339681,
+"tags": {
+"amenity": "dentist",
+"mobile": "9807581677,9851070150",
+"name": "Aavya Dental House"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10121408460",
+"lat": 27.679738,
+"lon": 85.3398525,
+"tags": {
+"amenity": "dentist",
+"mobile": "9823859954,9749340622",
+"name": "राधे दन्त चिकित्सा",
+"name:en": "Radhe Dental Care",
+"name:ne": "राधे दन्त चिकित्सा"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10121412586",
+"lat": 27.678174,
+"lon": 85.3461549,
+"tags": {
+"amenity": "clinic",
+"name": "Advance Oral Dental Hospital",
+"name:en": "Advance Oral Dental Hospital",
+"name:ne": "",
+"phone": "014600723"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10121542488",
+"lat": 27.6850222,
+"lon": 85.3455948,
+"tags": {
+"amenity": "clinic",
+"mobile": "9841276750",
+"name": "Novo Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "node/10230034959",
+"lat": 27.6302992,
+"lon": 85.5239038,
+"tags": {
+"addr:street": "Araniko Highway",
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dr. Dentocare",
+"phone": "9745941941"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10230034960",
+"lat": 27.630339,
+"lon": 85.5236915,
+"tags": {
+"healthcare": "dentist",
+"name": "Premier Dental",
+"phone": "011-691280"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10230034961",
+"lat": 27.6313109,
+"lon": 85.5191421,
+"tags": {
+"addr:street": "Araniko Highway",
+"healthcare": "dentist",
+"name": "New Road Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "8"
+},
+{
+"id": "node/10230034962",
+"lat": 27.6313132,
+"lon": 85.5191406,
+"tags": {
+"addr:street": "Araniko Highway",
+"healthcare": "dentist"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "8"
+},
+{
+"id": "node/10230034963",
+"lat": 27.6305345,
+"lon": 85.5224692,
+"tags": {
+"healthcare": "dentist",
+"name": "Biraj Dental Pvt Ltd",
+"phone": "11662201"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10230034964",
+"lat": 27.6299183,
+"lon": 85.5233009,
+"tags": {
+"addr:street": "Araniko Highway",
+"healthcare": "dentist",
+"name": "Doctor'S Care Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10230034965",
+"lat": 27.6301623,
+"lon": 85.5242112,
+"tags": {
+"addr:street": "Chardobato",
+"healthcare": "dentist",
+"name": "Himal Dental Care",
+"phone": "9841102371"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10272677009",
+"lat": 28.7056982,
+"lon": 80.5834765,
+"tags": {
+"addr:street": "L.N. Chowk",
+"amenity": "dentist",
+"email": "Kdhdental69@gmail.com",
+"name:en": "Kantipur Dental Home & Institute Pvt. Ltd.",
+"opening_hours": "Sa,Su-Fr 8:00 AM-7:00 PM",
+"phone": "091526699",
+"website": "https://www.facebook.com/profile.php?id=100078050176336"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Dhangadhi",
+"ward": "1"
+},
+{
+"id": "node/10290586310",
+"lat": 27.6301921,
+"lon": 85.5241489,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Himalaya Dental Care",
+"name:en": "Himalaya Dental Care"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/10567471315",
+"lat": 27.0324109,
+"lon": 87.3131903,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Hile Dental"
+},
+"province": "koshi",
+"district": "Dhankuta",
+"municipality": "Dhankuta",
+"ward": "1"
+},
+{
+"id": "node/10572221979",
+"lat": 27.0338887,
+"lon": 87.3136029,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Dharan Oral Care Centre Pvt. ltd.",
+"name:ne": "धरान ओरल क्येर सेन्टर"
+},
+"province": "koshi",
+"district": "Dhankuta",
+"municipality": "Dhankuta",
+"ward": "1"
+},
+{
+"id": "node/10572917839",
+"lat": 28.2413696,
+"lon": 83.9872448,
+"tags": {
+"amenity": "dentist",
+"name": "Annapurna Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "1"
+},
+{
+"id": "node/10703731161",
+"lat": 27.6474616,
+"lon": 85.6199175,
+"tags": {
+"addr:street": "Tamaghat",
+"amenity": "dentist",
+"name": "Palanchowk Dental Clinic",
+"phone": "011499460"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Panchkhal",
+"ward": "4"
+},
+{
+"id": "node/10704592442",
+"lat": 27.6475593,
+"lon": 85.6201594,
+"tags": {
+"addr:street": "Tamaghat",
+"amenity": "dentist",
+"name": "Palanchowk Dental Clinic",
+"phone": "011499460"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Panchkhal",
+"ward": "4"
+},
+{
+"id": "node/10977992317",
+"lat": 28.0553414,
+"lon": 84.0724567,
+"tags": {
+"amenity": "dentist",
+"check_date": "2024-02-13",
+"healthcare": "dentist",
+"name": "City Annapurna Dental",
+"opening_hours": "PH,Tu-Su 08:00-20:00"
+},
+"province": "gandaki",
+"district": "Tanahun",
+"municipality": "Shuklagandaki",
+"ward": "4"
+},
+{
+"id": "node/11158530211",
+"lat": 27.7237877,
+"lon": 85.2936108,
+"tags": {
+"amenity": "dentist",
+"name:en": "Natural Smile Dental Clinic Pvt. Ltd."
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": "2"
+},
+{
+"id": "node/11158532305",
+"lat": 27.6583767,
+"lon": 85.3252552,
+"tags": {
+"amenity": "dentist",
+"name:en": "Metro Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/11158532408",
+"lat": 27.7237871,
+"lon": 85.2937219,
+"tags": {
+"amenity": "dentist",
+"name:en": "Gorakha Daraudi Dental Clinic Pvt. Ltd.",
+"phone": "9851042301"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": "2"
+},
+{
+"id": "node/11164227605",
+"lat": 27.7153049,
+"lon": 85.2838422,
+"tags": {
+"amenity": "dentist",
+"name": "राम डेण्टल क्लिनिक",
+"name:en": "Ram Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "15"
+},
+{
+"id": "node/11179393639",
+"lat": 27.7110494,
+"lon": 85.3264166,
+"tags": {
+"amenity": "dentist",
+"name:en": "Oracare",
+"website": "https://oracare.com.np/"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "1"
+},
+{
+"id": "node/11269066569",
+"lat": 27.6669126,
+"lon": 85.3085156,
+"tags": {
+"amenity": "dentist",
+"name:en": "Ekantakuna Dental Care Home"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "4"
+},
+{
+"id": "node/11348633769",
+"lat": 27.9844977,
+"lon": 83.7619667,
+"tags": {
+"addr:street": "vip tole",
+"amenity": "dentist",
+"name:en": "UPAKAR DENTAL CLINIC",
+"phone": "9846548622"
+},
+"province": "gandaki",
+"district": "Syangja",
+"municipality": "Waling",
+"ward": "9"
+},
+{
+"id": "node/11353483809",
+"lat": 27.6868391,
+"lon": 85.3136087,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Yala"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "1"
+},
+{
+"id": "node/11637333520",
+"lat": 28.0549292,
+"lon": 84.0715769,
+"tags": {
+"amenity": "dentist",
+"check_date": "2024-02-18",
+"healthcare": "dentist",
+"healthcare:speciality": "orthodontics",
+"name": "Dirghayu Swatha and Comfort dental Clinic",
+"opening_hours": "07:00-19:30",
+"phone": "+977 65414313"
+},
+"province": "gandaki",
+"district": "Tanahun",
+"municipality": "Shuklagandaki",
+"ward": "4"
+},
+{
+"id": "node/11730331969",
+"lat": 27.6766861,
+"lon": 85.3173393,
+"tags": {
+"amenity": "dentist",
+"name:en": "Oro Plus Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/11869551104",
+"lat": 28.2079444,
+"lon": 83.9841375,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Prithivi Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/11869551126",
+"lat": 28.2088201,
+"lon": 83.9848886,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Prithivi Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "8"
+},
+{
+"id": "node/11932319473",
+"lat": 27.6744142,
+"lon": 85.3718524,
+"tags": {
+"amenity": "dentist",
+"name": "Siddhi Dental Care Pvt.Ltd"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/11933191879",
+"lat": 27.6675601,
+"lon": 85.3228068,
+"tags": {
+"amenity": "dentist",
+"name": "Subhalav Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "12"
+},
+{
+"id": "node/11934282034",
+"lat": 28.7918945,
+"lon": 81.3890999,
+"tags": {
+"amenity": "dentist",
+"name": "Kakrebihar Dental Clinic"
+},
+"province": "karnali",
+"district": "Surkhet",
+"municipality": "Panchpuri",
+"ward": "5"
+},
+{
+"id": "node/11934405095",
+"lat": 27.671765,
+"lon": 85.4301495,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Bhaktapur Dental Home"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Bhaktapur Municipality",
+"ward": "5"
+},
+{
+"id": "node/11935958117",
+"lat": 27.6659932,
+"lon": 85.4233756,
+"tags": {
+"amenity": "dentist",
+"name": "Family Dental Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Bhaktapur Municipality",
+"ward": "4"
+},
+{
+"id": "node/11938932766",
+"lat": 27.6778382,
+"lon": 85.4379433,
+"tags": {
+"amenity": "dentist",
+"name": "Creative Oral Dental Care Pvt.Ltd"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Bhaktapur Municipality",
+"ward": "10"
+},
+{
+"id": "node/11939814729",
+"lat": 27.6789908,
+"lon": 85.4421645,
+"tags": {
+"amenity": "dentist",
+"name": "Anmol Dental Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Bhaktapur Municipality",
+"ward": "10"
+},
+{
+"id": "node/11949411272",
+"lat": 27.6977243,
+"lon": 83.4656313,
+"tags": {
+"amenity": "dentist",
+"name": "ECHS"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Butwal",
+"ward": ""
+},
+{
+"id": "node/11949716921",
+"lat": 27.6324904,
+"lon": 85.518366,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Nala Bhagawati Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "8"
+},
+{
+"id": "node/11949815576",
+"lat": 27.6736659,
+"lon": 85.3735938,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Smile Care"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "3"
+},
+{
+"id": "node/11950475217",
+"lat": 27.6704508,
+"lon": 85.4104202,
+"tags": {
+"amenity": "dentist",
+"name": "Bhaktapur Medicity Dental & Medical Clinic"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Bhaktapur Municipality",
+"ward": "1"
+},
+{
+"id": "node/11969315159",
+"lat": 26.6593631,
+"lon": 86.2103552,
+"tags": {
+"amenity": "dentist",
+"name": "Janasewa Dental Clinic"
+},
+"province": "madhesh",
+"district": "Siraha",
+"municipality": "Siraha",
+"ward": "1"
+},
+{
+"id": "node/11969315540",
+"lat": 26.6604981,
+"lon": 86.2140982,
+"tags": {
+"amenity": "dentist",
+"name": "Sahlesh Dental Care"
+},
+"province": "madhesh",
+"district": "Siraha",
+"municipality": "Siraha",
+"ward": "8"
+},
+{
+"id": "node/11977572319",
+"lat": 27.6804724,
+"lon": 84.4342808,
+"tags": {
+"amenity": "dentist",
+"name": "Bharatpur Dental & Oral Care Center Pvt.Ltd."
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "10"
+},
+{
+"id": "node/11982309985",
+"lat": 27.6703772,
+"lon": 84.4377449,
+"tags": {
+"amenity": "dentist",
+"name": "Saligram Dental Center"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "9"
+},
+{
+"id": "node/11982329200",
+"lat": 27.6706447,
+"lon": 84.4362878,
+"tags": {
+"amenity": "dentist",
+"name": "Ashirbad Dental Clinic Pvt.Ltd"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "9"
+},
+{
+"id": "node/11985134259",
+"lat": 27.6806018,
+"lon": 84.4396453,
+"tags": {
+"amenity": "dentist",
+"name": "Smile Dental & Oral Health Care Center Pvt,Ltd"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "12"
+},
+{
+"id": "node/11992018430",
+"lat": 26.7943552,
+"lon": 86.32624,
+"tags": {
+"amenity": "dentist",
+"name": "Ashana Dental Clinic"
+},
+"province": "madhesh",
+"district": "Siraha",
+"municipality": "Golbazar",
+"ward": "4"
+},
+{
+"id": "node/11993559759",
+"lat": 27.6712733,
+"lon": 84.4358949,
+"tags": {
+"amenity": "dentist",
+"name": "Nameste Bharatpur Dental Home"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "12"
+},
+{
+"id": "node/11993619085",
+"lat": 27.6960481,
+"lon": 84.4212292,
+"tags": {
+"amenity": "dentist",
+"name": "City Dental Care"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "3"
+},
+{
+"id": "node/11993678219",
+"lat": 27.6945222,
+"lon": 84.4224141,
+"tags": {
+"amenity": "dentist",
+"name": "Sky Dental"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "3"
+},
+{
+"id": "node/12149727970",
+"lat": 29.5610049,
+"lon": 80.4191409,
+"tags": {
+"addr:city": "Gothalapani",
+"amenity": "dentist",
+"healthcare": "dentist",
+"healthcare:speciality": "dentist",
+"name": "Gothalapani Dental"
+},
+"province": "sudurpashchim",
+"district": "Baitadi",
+"municipality": "Dasharathchanda",
+"ward": "5"
+},
+{
+"id": "node/12270897743",
+"lat": 28.1034248,
+"lon": 82.8543175,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Bharat Dental Service"
+},
+"province": "lumbini",
+"district": "Pyuthan",
+"municipality": "",
+"ward": "4"
+},
+{
+"id": "node/12369694651",
+"lat": 28.3900991,
+"lon": 82.5088947,
+"tags": {
+"amenity": "dentist",
+"name": "स्मृती डेन्टल क्लिनिक",
+"name:en": "Smriti Dental Clinic",
+"name:ne": "स्मृती डेन्टल क्लिनिक"
+},
+"province": "lumbini",
+"district": "Rolpa",
+"municipality": "Madi",
+"ward": "2"
+},
+{
+"id": "node/12395093101",
+"lat": 26.7386176,
+"lon": 85.9222879,
+"tags": {
+"amenity": "dentist",
+"name": "dhanusha dental care"
+},
+"province": "madhesh",
+"district": "Dhanusha",
+"municipality": "Janakpur",
+"ward": "9"
+},
+{
+"id": "node/12724854929",
+"lat": 27.7261125,
+"lon": 85.3635679,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Stupa dental care"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "node/12750345708",
+"lat": 27.3875155,
+"lon": 85.0664124,
+"tags": {
+"addr:city": "Hetauda",
+"addr:housenumber": "Sallaghari",
+"addr:place": "Hetauda-06",
+"addr:postcode": "8108",
+"amenity": "hospital",
+"contact:facebook": "https://www.siddhasthalihospital.org/",
+"emergency": "yes",
+"healthcare": "hospital",
+"healthcare:speciality": "general;emergency;dental_oral_maxillo_facial_surgery;cardiology;internal;endocrinology;gastroenterology;orthopaedics;paediatrics",
+"name": "Siddhasthali Rural Community Hospital"
+},
+"province": "bagmati",
+"district": "Makwanpur",
+"municipality": "Hetauda",
+"ward": "6"
+},
+{
+"id": "node/13394350760",
+"lat": 27.6912907,
+"lon": 83.4682771,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist"
+},
+"province": "lumbini",
+"district": "Rupandehi",
+"municipality": "Butwal",
+"ward": "8"
+},
+{
+"id": "node/13694667401",
+"lat": 27.1180391,
+"lon": 85.3565568,
+"tags": {
+"amenity": "dentist",
+"name": "Pranami Dental Service"
+},
+"province": "madhesh",
+"district": "Rautahat",
+"municipality": "Chandrapur",
+"ward": "4"
+},
+{
+"id": "node/13788943601",
+"lat": 28.6292952,
+"lon": 82.4562103,
+"tags": {
+"addr:street": "मुसिकोट सडक",
+"amenity": "dentist",
+"name": "Perfect Smile Dental Clinic",
+"phone": "9860661996"
+},
+"province": "karnali",
+"district": "Western Rukum",
+"municipality": "Musikot",
+"ward": "1"
+},
+{
+"id": "node/13952699701",
+"lat": 27.5417338,
+"lon": 83.0531463,
+"tags": {
+"amenity": "dentist",
+"name": "Sarthak Dental Clinic"
+},
+"province": "lumbini",
+"district": "Kapilvastu",
+"municipality": "Kapilbastu",
+"ward": "2"
+},
+{
+"id": "node/13994322664",
+"lat": 27.6302928,
+"lon": 85.5240885,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "chandeshwori dental care"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": "7"
+},
+{
+"id": "node/14081637984",
+"lat": 27.6762067,
+"lon": 85.3012549,
+"tags": {
+"addr:city": "Lalitpur",
+"addr:housenumber": "60",
+"addr:postcode": "44600",
+"addr:street": "Gangato Kulo Marg",
+"amenity": "hospital",
+"healthcare": "hospital",
+"healthcare:speciality": "dental_oral_maxillo_facial_surgery;orthodontics;root_canal_therapy;cosmetic_dentistry;check-ups_&_cleaning",
+"name": "Millennium Aesthetics",
+"opening_hours": "Mo-Fr 09:00-17:00",
+"website": "https://milleniumaestheticsnepal.netlify.app/"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "3"
+},
+{
+"id": "node/14227758580",
+"lat": 27.6672107,
+"lon": 85.3162909,
+"tags": {
+"addr:city": "Lalitpur",
+"amenity": "clinic",
+"check_date": "2026-09-28",
+"contact:facebook": "https://www.facebook.com/tulsimultispecialityclinic",
+"contact:whatsapp": "+977 9767925191",
+"email": "tulsi.msc123@gmail.com",
+"healthcare": "clinic",
+"healthcare:speciality": "rheumatology;dermatology;dentistry",
+"name": "Tulsi Multi Speciality Clinic",
+"name:en": "Tulsi Multi Speciality Clinic",
+"opening_hours": "Mo-Fr,Su 08:00-19:00; Sa off",
+"phone": "+977 1 5914294",
+"website": "https://tulsimultispecialityclinic.com.np"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "5"
+},
+{
+"id": "node/14465003801",
+"lat": 28.2052576,
+"lon": 83.9974171,
+"tags": {
+"addr:postcode": "33700",
+"addr:street": "Uttam Marg",
+"amenity": "dentist",
+"email": "fusiondental017@gmail.com",
+"name": "Fusion Dental Care",
+"opening_hours": "Mo-Su 08:00-18:00",
+"website": "http://fdc.com.np"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "10"
+},
+{
+"id": "node/14465757701",
+"lat": 27.7382916,
+"lon": 85.3395349,
+"tags": {
+"addr:street": "Kathmandu Ringroad",
+"amenity": "dentist",
+"email": "maharajgunjdic@gmail.com",
+"name": "महाराजगञ्ज डेन्टल इमेजिङ सेन्टर (महाराजगञ्ज)",
+"name:en": "Maharajgunj Dental Imaging Center (Maharajgunj)",
+"opening_hours": "Mo-Su 08:00-20:00",
+"phone": "01 4548111;+977 9802374210"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "4"
+},
+{
+"id": "way/181032115",
+"lat": 27.6798378,
+"lon": 85.3488205,
+"tags": {
+"amenity": "dentist",
+"name": "Biraj Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "32"
+},
+{
+"id": "way/197486701",
+"lat": 27.7426053,
+"lon": 85.3321541,
+"tags": {
+"amenity": "dentist",
+"name": "Universal Dental Clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "5"
+},
+{
+"id": "way/204342774",
+"lat": 27.7178372,
+"lon": 85.3465254,
+"tags": {
+"amenity": "dentist",
+"name": "Himal Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "way/206067460",
+"lat": 27.7567138,
+"lon": 85.3494248,
+"tags": {
+"amenity": "clinic",
+"name": "Happydent Dental Service Center Pvt. Ltd."
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Budhanilkantha Municipality",
+"ward": "7"
+},
+{
+"id": "way/206816619",
+"lat": 27.6907586,
+"lon": 85.3385294,
+"tags": {
+"amenity": "dentist",
+"name": "Samaj Dental Care & clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "way/209488771",
+"lat": 27.7204832,
+"lon": 85.3616252,
+"tags": {
+"amenity": "clinic",
+"name": "Smile Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "way/209530057",
+"lat": 27.7201824,
+"lon": 85.3594955,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Nilgiri Dental (p)Ltd"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "way/210562223",
+"lat": 27.7421619,
+"lon": 85.3337263,
+"tags": {
+"amenity": "dentist",
+"name": "Chartered Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "way/211851297",
+"lat": 27.7008461,
+"lon": 85.3398567,
+"tags": {
+"amenity": "clinic",
+"name": "Elite Pathology Clinic & dental House"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "10"
+},
+{
+"id": "way/211903388",
+"lat": 27.7012187,
+"lon": 85.3410102,
+"tags": {
+"amenity": "dentist",
+"name": "Sindu Dental clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "9"
+},
+{
+"id": "way/219395680",
+"lat": 27.7175972,
+"lon": 85.3462729,
+"tags": {
+"amenity": "dentist",
+"name": "Om Samaj Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "way/220212853",
+"lat": 27.7257097,
+"lon": 85.3576071,
+"tags": {
+"amenity": "hospital",
+"healthcare": "hospital",
+"name": "Samaj Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "6"
+},
+{
+"id": "way/220987130",
+"lat": 27.7167758,
+"lon": 85.3458055,
+"tags": {
+"amenity": "dentist",
+"name": "Biraj Dental Hospital & Research Centre"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "way/221353887",
+"lat": 27.6951482,
+"lon": 85.3106304,
+"tags": {
+"amenity": "dentist",
+"name": "The Dental Venue"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "11"
+},
+{
+"id": "way/221727449",
+"lat": 27.7065103,
+"lon": 85.3181652,
+"tags": {
+"amenity": "hospital",
+"name": "Kathmandu Model Hospital Dental Department",
+"name:en": "Kathmandu Model Hospital Dental Department"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "way/222872129",
+"lat": 27.685279,
+"lon": 85.2971438,
+"tags": {
+"amenity": "dentist",
+"name": "Swastik Dental Hospital Pvt. Ltd."
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "14"
+},
+{
+"id": "way/226397159",
+"lat": 27.687064,
+"lon": 85.3425864,
+"tags": {
+"amenity": "dentist",
+"name": "Asha Dental clinic"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "way/226397160",
+"lat": 27.6869226,
+"lon": 85.3426859,
+"tags": {
+"amenity": "dentist",
+"name": "Jagaran Dental Home"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "31"
+},
+{
+"id": "way/226429179",
+"lat": 27.6975486,
+"lon": 85.2968927,
+"tags": {
+"amenity": "dentist",
+"name": "Aaram Dental Care Home"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "13"
+},
+{
+"id": "way/226852864",
+"lat": 27.6583902,
+"lon": 85.3235871,
+"tags": {
+"amenity": "dentist",
+"name": "Omkar Dental"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "15"
+},
+{
+"id": "way/226935925",
+"lat": 27.7372995,
+"lon": 85.3090215,
+"tags": {
+"amenity": "dentist",
+"name": "Aadarsha Dental Hosptial"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Tokha Municipality",
+"ward": "9"
+},
+{
+"id": "way/226974433",
+"lat": 27.6995124,
+"lon": 85.3378422,
+"tags": {
+"amenity": "clinic",
+"name": "Dental Temple"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "10"
+},
+{
+"id": "way/229128706",
+"lat": 27.7289267,
+"lon": 85.326022,
+"tags": {
+"amenity": "dentist",
+"email": "ndh@mail.com.np",
+"healthcare": "dentist",
+"name": "National Dental Hosptial",
+"phone": "01-4437252-4433697-4436311"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "3"
+},
+{
+"id": "way/229128707",
+"lat": 27.7244571,
+"lon": 85.3066029,
+"tags": {
+"amenity": "hospital",
+"name": "People's Dental College & Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "16"
+},
+{
+"id": "way/231049689",
+"lat": 27.7338138,
+"lon": 85.3802709,
+"tags": {
+"amenity": "hospital",
+"name": "College of Dental Science and Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Gokarneshwar Municipality",
+"ward": "9"
+},
+{
+"id": "way/288143411",
+"lat": 28.9637866,
+"lon": 80.1853603,
+"tags": {
+"amenity": "hospital",
+"emergency": "yes",
+"healthcare": "hospital",
+"healthcare:speciality": "paediatrics;gynaecology;general_medicine;general_surgery;dental_services;eye_care;throat_care;nose_care;ear_care",
+"name": "महाकाली अञ्चल अस्पताल",
+"name:en": "Mahakali Zonal Hospital",
+"name:ne": "महाकाली अञ्चल अस्पताल"
+},
+"province": "sudurpashchim",
+"district": "Kanchanpur",
+"municipality": "Bhimdatta",
+"ward": "18"
+},
+{
+"id": "way/305050136",
+"lat": 27.706704,
+"lon": 85.3179811,
+"tags": {
+"amenity": "hospital",
+"contact:phone": "01-4240384",
+"name": "UNIVERSAL COLLEGE OF MEDICAL SCIENCES & UCMS COLLEGE OF DENTAL SURGERY"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "28"
+},
+{
+"id": "way/327966961",
+"lat": 27.6854796,
+"lon": 84.4292117,
+"tags": {
+"amenity": "hospital",
+"name": "Mary Healthcare Center cum Dental Home & Research Center"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "10"
+},
+{
+"id": "way/341566458",
+"lat": 27.7239158,
+"lon": 85.2979917,
+"tags": {
+"amenity": "dentist",
+"name": "Kastamandap Dental"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "16"
+},
+{
+"id": "way/342344898",
+"lat": 27.6618234,
+"lon": 85.3153178,
+"tags": {
+"addr:street": "Damodar Marg",
+"amenity": "dentist",
+"healthcare": "dentist",
+"healthcare:speciality": "dentistry",
+"name": "Dentcraft Multispecialty Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "14"
+},
+{
+"id": "way/343742363",
+"lat": 27.6690018,
+"lon": 84.4347882,
+"tags": {
+"amenity": "dentist",
+"name": "Malika Dental Care"
+},
+"province": "bagmati",
+"district": "Chitwan",
+"municipality": "Bharatpur",
+"ward": "9"
+},
+{
+"id": "way/345096626",
+"lat": 28.2035645,
+"lon": 83.6872421,
+"tags": {
+"addr:street": "gaydi",
+"amenity": "dentist",
+"name:en": "Sikalchokdentist"
+},
+"province": "gandaki",
+"district": "Parbat",
+"municipality": "Kushma",
+"ward": "9"
+},
+{
+"id": "way/345725462",
+"lat": 27.6398743,
+"lon": 84.1198202,
+"tags": {
+"addr:city": "Nawalpur",
+"addr:place": "Kaligandaki chowk, Kawasoti-08",
+"addr:postcode": "33000",
+"amenity": "hospital",
+"contact:facebook": "https://facebook.com/kalikadental.kawasoti",
+"contact:instagram": "https://instagram.com/kalikadental.kawasoti",
+"email": "kalikadentalkawasoti@gmail.com",
+"emergency": "yes",
+"healthcare": "hospital",
+"healthcare:speciality": "dental_oral_maxillo_facial_surgery;dentistry",
+"name": "Kalika Dental Care",
+"name:ne": "कालिका डेन्टल केयेर",
+"opening_hours": "Su-Sa 09:00-18:00",
+"website": "https://kalikadental.com/"
+},
+"province": "gandaki",
+"district": "Nawalpur",
+"municipality": "Kawasoti",
+"ward": "8"
+},
+{
+"id": "way/414297818",
+"lat": 28.2249991,
+"lon": 83.9911001,
+"tags": {
+"amenity": "dentist",
+"name": "Family Dental Care",
+"name:ne": "फ्यामेली डेण्टल कियर"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+},
+{
+"id": "way/414313935",
+"lat": 28.2229972,
+"lon": 83.9922631,
+"tags": {
+"amenity": "dentist",
+"name": "Orchid Dental and Orthodontic Centre",
+"name:ne": "ओरकिड डेन्टल एंड ओर्थोदेंटिक सेन्टर"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "11"
+},
+{
+"id": "way/422034695",
+"lat": 28.1939471,
+"lon": 83.9711003,
+"tags": {
+"amenity": "dentist",
+"contact:phone": "061-46654",
+"name": "Paschimanchal Dental"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "17"
+},
+{
+"id": "way/498739903",
+"lat": 27.6691779,
+"lon": 85.3102745,
+"tags": {
+"addr:city": "ekantakuna sadak",
+"addr:postcode": "40000",
+"addr:street": "Ekantakuna kharibot",
+"amenity": "dentist",
+"emergency": "no",
+"healthcare": "dentist",
+"healthcare:speciality": "dentistry;orthodontics",
+"name": "Ikeba Dental Clinic"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "13"
+},
+{
+"id": "way/499041760",
+"lat": 27.6699855,
+"lon": 85.3192471,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"healthcare:speciality": "dentistry",
+"name": "A Dente Home"
+},
+"province": "bagmati",
+"district": "Lalitpur",
+"municipality": "Lalitpur Metropolitan City",
+"ward": "5"
+},
+{
+"id": "way/502268354",
+"lat": 27.7083327,
+"lon": 85.3100538,
+"tags": {
+"addr:place": "Bange Muda Nagal",
+"addr:street": "Bange Muda Chwok",
+"amenity": "dentist",
+"name": "Raj Dental Hospital"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": ""
+},
+{
+"id": "way/545713827",
+"lat": 28.7733459,
+"lon": 80.7393924,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Saina Dental Clinic"
+},
+"province": "sudurpashchim",
+"district": "Kailali",
+"municipality": "Gauriganga",
+"ward": "1"
+},
+{
+"id": "way/568051022",
+"lat": 28.1980767,
+"lon": 81.6815084,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Kohalpur Dental Hospital"
+},
+"province": "lumbini",
+"district": "Banke",
+"municipality": "Kohalpur",
+"ward": "11"
+},
+{
+"id": "way/656877403",
+"lat": 28.0390673,
+"lon": 82.4880017,
+"tags": {
+"addr:city": "Ghorahi Sub Metropolitan City 15",
+"addr:postcode": "22415",
+"addr:street": "BP Chowk",
+"amenity": "dentist",
+"contact:facebook": "https://www.facebook.com/profile.php?id=61560415724597",
+"healthcare": "dentist",
+"healthcare:speciality": "dental_oral_maxillo_facial_surgery;orthodontics;general",
+"mobile": "9826427707",
+"name": "Sanjivani Dental Clinic",
+"opening_hours": "24/7",
+"phone": "082590731"
+},
+"province": "lumbini",
+"district": "Dang",
+"municipality": "Ghorahi",
+"ward": "15"
+},
+{
+"id": "way/837384425",
+"lat": 26.6617936,
+"lon": 87.2774352,
+"tags": {
+"amenity": "clinic",
+"name": "Samudayik Dental Clinic"
+},
+"province": "koshi",
+"district": "Sunsari",
+"municipality": "Itahari",
+"ward": "6"
+},
+{
+"id": "way/841612814",
+"lat": 27.0111094,
+"lon": 84.8983642,
+"tags": {
+"addr:city": "Birgunj Sub Metro",
+"addr:postcode": "44300",
+"amenity": "hospital",
+"healthcare": "hospital",
+"healthcare:speciality": "general;psychiatry;intensive;dentistry;orthopaedics;ophthalmology;gynaecology;surgery;dialysis;maternity;cardiology;internal",
+"name": "National Medical College and Teaching Hospital"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "15"
+},
+{
+"id": "way/850026708",
+"lat": 27.0143902,
+"lon": 84.881318,
+"tags": {
+"amenity": "dentist",
+"name": "Birgunj Aankha Tatha Daant Aspatal Pvt. Ltd"
+},
+"province": "madhesh",
+"district": "Parsa",
+"municipality": "Birgunj",
+"ward": "8"
+},
+{
+"id": "way/1324696259",
+"lat": 28.1476297,
+"lon": 84.0810589,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "Smile Solution Dental Care"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "30"
+},
+{
+"id": "way/1377036168",
+"lat": 27.387789,
+"lon": 85.0666206,
+"tags": {
+"addr:city": "Hetauda",
+"addr:housenumber": "Sallaghari",
+"addr:place": "Hetauda-06",
+"addr:postcode": "8108",
+"contact:facebook": "https://www.siddhasthalihospital.org/",
+"email": "siddhasthali.hospital@gmail.com",
+"healthcare:speciality": "general;emergency;cardiology;pulmonology;endocrinology;internal;dental_oral_maxillo_facial_surgery;paediatrics;gastroenterology",
+"name": "Siddhasthali Rural Community Hospital"
+},
+"province": "bagmati",
+"district": "Makwanpur",
+"municipality": "Hetauda",
+"ward": "6"
+},
+{
+"id": "way/1472577653",
+"lat": 27.675339,
+"lon": 85.3686862,
+"tags": {
+"amenity": "dentist",
+"healthcare": "dentist",
+"name": "स्मार्ट डेन्टल होम",
+"name:en": "Smart Dental Home",
+"name:ne": "स्मार्ट डेन्टल होम"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": "2"
+},
+{
+"id": "way/1501684799",
+"lat": 27.7176129,
+"lon": 85.3456335,
+"tags": {
+"addr:city": "Kathmandu",
+"addr:housenumber": "104",
+"addr:postcode": "977 01",
+"addr:street": "Hospital Marg-1",
+"amenity": "clinic",
+"emergency": "no",
+"healthcare": "clinic",
+"healthcare:speciality": "orthodontics;orthopaedics;general",
+"name": "Batazoo Clinic",
+"opening_hours": "Mo-Su 17:00-19:00"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": "7"
+},
+{
+"id": "relation/10953406",
+"lat": 28.2110226,
+"lon": 83.9875024,
+"tags": {
+"addr:city": "Pokhara Lekhanath Municipality",
+"addr:street": "Prithivichowk",
+"amenity": "hospital",
+"email": "ceo@gmc.edu.np",
+"emergency": "yes",
+"healthcare:speciality": "Cardiology;dental;meternal;operation threater;dermatologist",
+"name": "Gandaki Medical College and Teaching Hospital",
+"name:ne": "गण्डकी मेडिकल कलेज एंड टिचिंग हस्पिटल",
+"opening_hours": "8:00-16:00",
+"phone": "061 538595, 538598",
+"website": "https://www.gmc.edu.np/"
+},
+"province": "gandaki",
+"district": "Kaski",
+"municipality": "Pokhara",
+"ward": "9"
+}
+]
+}

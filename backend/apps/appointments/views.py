@@ -1,4 +1,8 @@
+import logging
 from datetime import datetime, timedelta
+from uuid import UUID
+
+from django.db import transaction
 from django.utils import timezone
 from django.db.models import Q
 from rest_framework import viewsets, status, permissions
@@ -6,6 +10,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from utils.permissions import IsPatient, IsClinicOwner, IsAdminUser, IsDentist
+from apps.dentists.models import Dentist
 from .models import Appointment, AppointmentSlot, WaitlistEntry
 from .serializers import (
     AppointmentCreateSerializer,
@@ -19,6 +24,15 @@ from .serializers import (
     SlotAvailabilitySerializer,
 )
 
+logger = logging.getLogger(__name__)
+
+
+def is_uuid(value):
+    try:
+        return bool(UUID(value))
+    except ValueError:
+        return False
+
 
 class AppointmentViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
@@ -29,7 +43,7 @@ class AppointmentViewSet(viewsets.ModelViewSet):
         qs = Appointment.objects.select_related(
             'patient', 'dentist', 'dentist__user', 'clinic', 'service', 'cancelled_by'
         )
-        if user.role == 'admin' or user.is_staff:
+        if user.is_platform_admin:
             return qs.all()
         if user.role == 'clinic_owner':
             return qs.filter(clinic__owner=user)
@@ -55,20 +69,21 @@ class AppointmentViewSet(viewsets.ModelViewSet):
         return [IsAuthenticated()]
 
     def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data, context={'request': request})
-        serializer.is_valid(raise_exception=True)
-        appointment = serializer.save()
+        with transaction.atomic():
+            # One booking per dentist at a time, so two people cannot take the same slot.
+            dentist = request.data.get('dentist')
+            if isinstance(dentist, str) and is_uuid(dentist):
+                Dentist.objects.select_for_update().filter(pk=dentist).first()
+            serializer = self.get_serializer(data=request.data, context={'request': request})
+            serializer.is_valid(raise_exception=True)
+            appointment = serializer.save()
 
         # Trigger confirmation task asynchronously
-        try:
-            from .tasks import send_appointment_confirmation
-            send_appointment_confirmation.delay(str(appointment.id))
-        except Exception:
-            pass
+        self.email_patient(appointment)
 
         detail = AppointmentDetailSerializer(appointment, context={'request': request})
         return Response(
-            {'success': True, 'data': detail.data, 'message': 'Appointment booked successfully.'},
+            {'success': True, 'data': detail.data, 'message': 'Request sent. It is not confirmed until the clinic accepts it.'},
             status=status.HTTP_201_CREATED,
         )
 
@@ -107,9 +122,20 @@ class AppointmentViewSet(viewsets.ModelViewSet):
             instance, data=request.data, partial=True, context={'request': request}
         )
         serializer.is_valid(raise_exception=True)
+        was_confirmed = instance.status == 'confirmed'
         appointment = serializer.save()
+        if appointment.status == 'confirmed' and not was_confirmed:
+            self.email_patient(appointment)
         detail = AppointmentDetailSerializer(appointment, context={'request': request})
         return Response({'success': True, 'data': detail.data})
+
+    @staticmethod
+    def email_patient(appointment):
+        try:
+            from .tasks import send_appointment_confirmation
+            send_appointment_confirmation.delay(str(appointment.id))
+        except Exception:  # The booking stands even when the job queue is down.
+            logger.exception('Could not queue the booking email')
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
@@ -119,6 +145,7 @@ class AppointmentViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         instance.cancel(cancelled_by=request.user, reason='Cancelled by user')
+        AppointmentSlot.objects.filter(appointment=instance).update(is_booked=False, appointment=None)
         return Response({'success': True, 'message': 'Appointment cancelled successfully.'})
 
     @action(detail=False, methods=['get'], url_path='available-slots')
@@ -220,10 +247,14 @@ class AppointmentViewSet(viewsets.ModelViewSet):
         appointment.appointment_time = new_time
         appointment.end_time = end_dt.time()
         appointment.duration_minutes = duration
-        appointment.status = 'confirmed'
+        # A new time chosen by the patient still needs the clinic's agreement.
+        appointment.status = 'pending' if request.user == appointment.patient else 'confirmed'
+        appointment.reminder_sent_24h = appointment.reminder_sent_1h = False
         appointment.save(update_fields=[
-            'appointment_date', 'appointment_time', 'end_time', 'duration_minutes', 'status'
+            'appointment_date', 'appointment_time', 'end_time', 'duration_minutes', 'status',
+            'reminder_sent_24h', 'reminder_sent_1h',
         ])
+        self.email_patient(appointment)
 
         # Reserve new slot if it exists
         new_slot = AppointmentSlot.objects.filter(
@@ -249,12 +280,13 @@ class AppointmentViewSet(viewsets.ModelViewSet):
             )
         queryset = Appointment.objects.filter(patient=request.user).select_related(
             'dentist', 'dentist__user', 'clinic', 'service'
-        ).order_by('-appointment_date')
+        ).order_by('-appointment_date', '-appointment_time', 'pk')
         appt_status = request.query_params.get('status')
         if appt_status:
             queryset = queryset.filter(status=appt_status)
-        serializer = AppointmentListSerializer(queryset, many=True, context={'request': request})
-        return Response({'success': True, 'data': serializer.data, 'count': queryset.count()})
+        page = self.paginate_queryset(queryset)
+        return self.get_paginated_response(
+            AppointmentListSerializer(page, many=True, context={'request': request}).data)
 
     @action(detail=False, methods=['get'], url_path='clinic-appointments')
     def clinic_appointments(self, request):
@@ -284,7 +316,7 @@ class WaitlistViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
-        if user.role in ('admin',) or user.is_staff:
+        if user.is_platform_admin:
             return WaitlistEntry.objects.select_related('patient', 'clinic', 'dentist').all()
         if user.role == 'clinic_owner':
             return WaitlistEntry.objects.filter(clinic__owner=user).select_related(

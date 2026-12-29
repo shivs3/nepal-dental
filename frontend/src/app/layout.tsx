@@ -3,50 +3,50 @@ import { Inter } from 'next/font/google';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Providers from '@/components/layout/Providers';
+import Banners from '@/components/layout/Banners';
+import Analytics from '@/components/analytics/Analytics';
+import JsonLd from '@/components/seo/JsonLd';
+import { SITE_NAME, SITE_URL } from '@/lib/config';
+import { organizationLd } from '@/lib/seo';
+import { getSite } from '@/lib/server';
 import '@/styles/globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
-export const metadata: Metadata = {
-  title: {
-    default: 'NepalDental — Find & Book Top Dental Clinics in Nepal',
-    template: '%s | NepalDental',
-  },
-  description:
-    "Nepal's #1 AI-powered dental appointment booking platform. Find verified dentists, compare clinics, book online and pay via Khalti or eSewa. Serving Kathmandu, Pokhara, Biratnagar and 50+ cities.",
-  keywords: [
-    'dental clinic Nepal', 'dentist Kathmandu', 'book dental appointment',
-    'teeth cleaning Nepal', 'root canal Nepal', 'dental implants Nepal',
-    'orthodontist Nepal', 'emergency dentist Nepal', 'NepalDental',
-  ],
-  metadataBase: new URL('https://nepaldental.com'),
-  openGraph: {
-    title: 'NepalDental — Find & Book Top Dental Clinics in Nepal',
-    description: 'Book verified dental appointments online. 500+ clinics, 50+ cities, AI dental assistant.',
-    url: 'https://nepaldental.com',
-    siteName: 'NepalDental',
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NepalDental — Find & Book Top Dental Clinics in Nepal',
-  },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { config } = await getSite();
+  return {
+    metadataBase: new URL(SITE_URL),
+    icons: { icon: '/icon.svg' },
+    title: {
+      default: config.default_meta_title || 'Dental Clinics in Nepal: Compare and Request an Appointment',
+      template: `%s | ${SITE_NAME}`,
+    },
+    description: config.default_meta_description
+      || 'Find dental clinics across Nepal, compare the prices they publish, read plain treatment guides and send an appointment request.',
+    openGraph: {
+      siteName: SITE_NAME, locale: 'en_US', type: 'website',
+      images: config.og_image ? [config.og_image] : undefined,
+    },
+    verification: config.google_site_verification ? { google: config.google_site_verification } : undefined,
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { config, banners } = await getSite();
   return (
     <html lang="en" suppressHydrationWarning className={inter.variable}>
       <body className={`${inter.className} bg-background min-h-screen antialiased`}>
+        <JsonLd data={organizationLd(config)} />
         <Providers>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
           <Navbar />
-          <main className="pt-16">{children}</main>
-          <Footer />
+          <main id="main" className="pt-16">
+            <Banners banners={banners} />
+            {children}
+          </main>
+          <Footer config={config} />
+          <Analytics ga4={config.ga4_measurement_id} gtm={config.gtm_container_id} />
         </Providers>
       </body>
     </html>

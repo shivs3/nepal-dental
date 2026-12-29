@@ -16,7 +16,7 @@ app.conf.beat_schedule = {
     },
     'send-appointment-reminders-24h': {
         'task': 'apps.appointments.tasks.send_appointment_reminders',
-        'schedule': crontab(hour=8, minute=0),
+        'schedule': crontab(minute='*/30'),
         'args': (1440,),
     },
     'cleanup-expired-otps': {

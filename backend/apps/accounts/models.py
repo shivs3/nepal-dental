@@ -71,6 +71,11 @@ class User(AbstractBaseUser, PermissionsMixin, TimestampedModel):
         return self.role == 'patient'
 
     @property
+    def is_platform_admin(self):
+        """Full access through the API. Staff with a narrower role only get what the Django admin allows them."""
+        return self.is_superuser or self.role == 'admin'
+
+    @property
     def is_clinic_owner(self):
         return self.role == 'clinic_owner'
 

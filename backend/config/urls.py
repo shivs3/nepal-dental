@@ -4,6 +4,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
+from utils.private_files import PrivateFileView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -17,6 +19,7 @@ urlpatterns = [
     path('api/v1/reviews/', include('apps.reviews.urls')),
     path('api/v1/ai/', include('apps.ai_assistant.urls')),
     path('api/v1/notifications/', include('apps.notifications.urls')),
+    path('api/v1/directory/', include('apps.directory.urls')),
     path('api/v1/search/', include('apps.search.urls')),
     path('api/v1/emergency/', include('apps.emergency.urls')),
     path('api/v1/blog/', include('apps.blog.urls')),
@@ -24,6 +27,7 @@ urlpatterns = [
     path('api/v1/uploads/', include('apps.uploads.urls')),
     path('api/v1/dashboard/', include('apps.dashboard.urls')),
     path('api/v1/admin-panel/', include('apps.admin_panel.urls')),
+    path('api/v1/files/<str:token>/', PrivateFileView.as_view(), name='private-file'),
 
     # API Docs
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

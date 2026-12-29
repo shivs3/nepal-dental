@@ -33,7 +33,7 @@ class EmergencyRequestSerializer(serializers.ModelSerializer):
 
     def get_assigned_dentist_name(self, obj):
         if obj.assigned_dentist and hasattr(obj.assigned_dentist, 'user'):
-            return obj.assigned_dentist.user.full_name
+            return obj.assigned_dentist.full_name
         return None
 
 
@@ -46,6 +46,7 @@ class EmergencyRequestUpdateSerializer(serializers.ModelSerializer):
 class EmergencyClinicSerializer(serializers.ModelSerializer):
     clinic_name = serializers.CharField(source='clinic.name', read_only=True)
     clinic_id = serializers.UUIDField(source='clinic.id', read_only=True)
+    clinic_slug = serializers.CharField(source='clinic.slug', read_only=True)
     clinic_city = serializers.CharField(source='clinic.city', read_only=True)
     clinic_address = serializers.CharField(source='clinic.address', read_only=True)
     clinic_phone = serializers.CharField(source='clinic.phone', read_only=True)
@@ -55,7 +56,7 @@ class EmergencyClinicSerializer(serializers.ModelSerializer):
     class Meta:
         model = EmergencyClinic
         fields = [
-            'id', 'clinic_id', 'clinic_name', 'clinic_city', 'clinic_address', 'clinic_phone',
+            'id', 'clinic_id', 'clinic_slug', 'clinic_name', 'clinic_city', 'clinic_address', 'clinic_phone',
             'clinic_average_rating',
             'emergency_phone', 'is_24_hours', 'emergency_services',
             'response_time_minutes', 'distance_km',

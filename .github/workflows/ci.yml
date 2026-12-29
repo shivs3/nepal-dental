@@ -5,6 +5,7 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -123,7 +124,7 @@ jobs:
     name: Build & Push Docker Images
     runs-on: ubuntu-latest
     needs: [backend-tests, frontend-checks]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: read
       packages: write
@@ -159,6 +160,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.nepaldental.com
             NEXT_PUBLIC_WS_URL=wss://api.nepaldental.com
+            NEXT_PUBLIC_SITE_URL=https://nepaldental.com
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -166,7 +168,9 @@ jobs:
     name: Deploy to Production VPS
     runs-on: ubuntu-latest
     needs: build-and-push
-    if: github.ref == 'refs/heads/main'
+    # Started by hand (Actions > CI/CD Pipeline > Run workflow). The first release needs the
+    # database steps in docs/deployment.md before any migration runs.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     environment: production
 
     steps:
@@ -181,9 +185,9 @@ jobs:
           script: |
             cd /opt/nepaldental
             git pull origin main
-            docker compose pull
-            docker compose up -d --no-deps --build backend frontend
+            docker compose build backend daphne celery_worker celery_beat frontend
             docker compose run --rm backend python manage.py migrate --noinput
+            docker compose up -d --no-deps backend daphne celery_worker celery_beat frontend
             docker compose run --rm backend python manage.py collectstatic --noinput
             docker system prune -f
             echo "Deployment complete!"

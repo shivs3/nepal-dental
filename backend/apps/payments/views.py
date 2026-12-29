@@ -30,7 +30,7 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         user = self.request.user
         qs = Payment.objects.select_related('appointment', 'patient', 'clinic')
-        if user.role in ('admin',) or user.is_staff:
+        if user.is_platform_admin:
             return qs.all()
         if user.role == 'clinic_owner':
             return qs.filter(clinic__owner=user)
@@ -307,7 +307,7 @@ class InvoiceViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         user = self.request.user
         qs = Invoice.objects.select_related('payment', 'payment__patient', 'payment__clinic')
-        if user.role in ('admin',) or user.is_staff:
+        if user.is_platform_admin:
             return qs.all()
         if user.role == 'clinic_owner':
             return qs.filter(payment__clinic__owner=user)
