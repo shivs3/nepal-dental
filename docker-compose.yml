@@ -61,7 +61,7 @@ services:
     command: >
       sh -c "python manage.py migrate --noinput &&
              python manage.py collectstatic --noinput &&
-             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4 --worker-class gthread --threads 2 --timeout 120 --keep-alive 5 --max-requests 1000 --max-requests-jitter 100 --log-level info --access-logfile - --error-logfile -"
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4 --worker-class gthread --threads 2 --timeout 120 --keep-alive 5 --max-requests 1000 --max-requests-jitter 100 --log-level info --access-logfile - --access-logformat '%(h)s %(t)s %(m)s %(U)s %(s)s %(b)s %(L)s' --error-logfile -"
 
   daphne:
     build:
@@ -77,11 +77,18 @@ services:
     volumes:
       - ./backend:/app
       - media_files:/app/media
+      - logs:/app/logs
     depends_on:
       - backend
     expose:
       - "8001"
     command: daphne -b 0.0.0.0 -p 8001 config.asgi:application
+    healthcheck:
+      test: ["CMD", "curl", "-s", "http://localhost:8001/"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
 
   celery_worker:
     build:
@@ -103,6 +110,12 @@ services:
       redis:
         condition: service_healthy
     command: celery -A config worker --loglevel=info --concurrency=4 -Q default,appointments,payments,notifications
+    healthcheck:
+      test: ["CMD", "celery", "-A", "config", "inspect", "ping", "-d", "celery@$$HOSTNAME"]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
 
   celery_beat:
     build:
@@ -121,6 +134,8 @@ services:
     depends_on:
       - celery_worker
     command: celery -A config beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    healthcheck:
+      disable: true
 
   frontend:
     build:
@@ -129,9 +144,15 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.nepaldental.com}
         NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-wss://api.nepaldental.com}
-        NEXT_PUBLIC_GOOGLE_MAPS_KEY: ${NEXT_PUBLIC_GOOGLE_MAPS_KEY:-}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://nepaldental.com}
+        NEXT_PUBLIC_MAP_TILE_URL: ${NEXT_PUBLIC_MAP_TILE_URL:-}
     container_name: nepaldental_frontend
     restart: unless-stopped
+    environment:
+      # Page rendering reads from Django over the Docker network, not through nginx.
+      INTERNAL_API_URL: http://backend:8000
+      # The same value as INTERNAL_API_KEY in backend/.env.
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-}
     expose:
       - "3000"
     depends_on:

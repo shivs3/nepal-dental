@@ -2,6 +2,7 @@ import uuid
 from django.db import models
 from django.utils import timezone
 from utils.models import TimestampedModel
+from utils.private_files import private_storage
 
 
 def generate_invoice_number():
@@ -166,7 +167,7 @@ class Invoice(TimestampedModel):
     tax_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     discount_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_amount = models.DecimalField(max_digits=10, decimal_places=2)
-    pdf_file = models.FileField(upload_to='invoices/pdfs/', null=True, blank=True)
+    pdf_file = models.FileField(upload_to='invoices/pdfs/', storage=private_storage, null=True, blank=True)
     items = models.JSONField(
         default=list,
         blank=True,

@@ -2,6 +2,9 @@ import os
 from pathlib import Path
 from datetime import timedelta
 from decouple import config, Csv
+from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
+from utils.admin_helpers import may_edit_seo_or_view, may_view
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -12,6 +15,10 @@ DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
 
 DJANGO_APPS = [
+    'unfold',
+    'unfold.contrib.filters',
+    'unfold.contrib.forms',
+    'unfold.contrib.inlines',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -56,6 +63,7 @@ LOCAL_APPS = [
     'apps.chat',
     'apps.uploads',
     'apps.admin_panel',
+    'apps.directory',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -151,7 +159,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+}
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -159,6 +170,399 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'accounts.User'
+LOGIN_REDIRECT_URL = '/admin/'  # The only sign-in page Django serves is the admin's.
+
+UNFOLD = {
+    "SITE_TITLE": "NepalDental Admin",
+    "SITE_HEADER": "NepalDental",
+    "SITE_URL": "/",
+    "SITE_ICON": None,
+    "SITE_SYMBOL": "medical_services",
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": False,
+    "ENVIRONMENT": "utils.admin_helpers.environment_callback",
+    "DASHBOARD_CALLBACK": "utils.admin_helpers.dashboard_callback",
+    "COLORS": {
+        "primary": {
+            "50":  "240 249 255",
+            "100": "224 242 254",
+            "200": "186 230 253",
+            "300": "125 211 252",
+            "400": "56 189 248",
+            "500": "14 165 233",
+            "600": "2 132 199",
+            "700": "3 105 161",
+            "800": "7 89 133",
+            "900": "12 74 110",
+            "950": "8 47 73",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": _("Overview"),
+                "separator": False,
+                "items": [
+                    {
+                        "title": _("Dashboard"),
+                        "icon": "dashboard",
+                        "link": reverse_lazy("admin:index"),
+                    },
+                ],
+            },
+            {
+                "title": _("Waiting for review"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Clinic submissions"),
+                        "icon": "inbox",
+                        "link": reverse_lazy("admin:directory_clinicsubmission_changelist"),
+                        "permission": may_view("directory.clinicsubmission"),
+                    },
+                    {
+                        "title": _("Appointment requests"),
+                        "icon": "event_note",
+                        "link": reverse_lazy("admin:directory_appointmentrequest_changelist"),
+                        "permission": may_view("directory.appointmentrequest"),
+                    },
+                    {
+                        "title": _("Possible duplicates"),
+                        "icon": "content_copy",
+                        "link": reverse_lazy("admin:directory_duplicatecandidate_changelist"),
+                        "permission": may_view("directory.duplicatecandidate"),
+                    },
+                ],
+            },
+            {
+                "title": _("Directory"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Treatments"),
+                        "icon": "dentistry",
+                        "link": reverse_lazy("admin:directory_treatment_changelist"),
+                        "permission": may_edit_seo_or_view("directory.treatment"),
+                    },
+                    {
+                        "title": _("Prices"),
+                        "icon": "sell",
+                        "link": reverse_lazy("admin:directory_treatmentprice_changelist"),
+                        "permission": may_view("directory.treatmentprice"),
+                    },
+                    {
+                        "title": _("Locations"),
+                        "icon": "location_on",
+                        "link": reverse_lazy("admin:directory_location_changelist"),
+                        "permission": may_edit_seo_or_view("directory.location"),
+                    },
+                    {
+                        "title": _("Sources"),
+                        "icon": "source",
+                        "link": reverse_lazy("admin:directory_datasource_changelist"),
+                        "permission": may_view("directory.datasource"),
+                    },
+                    {
+                        "title": _("Verification history"),
+                        "icon": "fact_check",
+                        "link": reverse_lazy("admin:directory_verificationhistory_changelist"),
+                        "permission": may_view("directory.verificationhistory"),
+                    },
+                ],
+            },
+            {
+                "title": _("Website"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Pages"),
+                        "icon": "web",
+                        "link": reverse_lazy("admin:directory_staticpage_changelist"),
+                        "permission": may_edit_seo_or_view("directory.staticpage"),
+                    },
+                    {
+                        "title": _("Homepage"),
+                        "icon": "home",
+                        "link": reverse_lazy("admin:directory_homepagesection_changelist"),
+                        "permission": may_view("directory.homepagesection"),
+                    },
+                    {
+                        "title": _("Questions and answers"),
+                        "icon": "help",
+                        "link": reverse_lazy("admin:directory_faq_changelist"),
+                        "permission": may_view("directory.faq"),
+                    },
+                    {
+                        "title": _("Banners"),
+                        "icon": "campaign",
+                        "link": reverse_lazy("admin:directory_banner_changelist"),
+                        "permission": may_view("directory.banner"),
+                    },
+                    {
+                        "title": _("Testimonials"),
+                        "icon": "format_quote",
+                        "link": reverse_lazy("admin:directory_testimonial_changelist"),
+                        "permission": may_view("directory.testimonial"),
+                    },
+                    {
+                        "title": _("Redirects"),
+                        "icon": "shortcut",
+                        "link": reverse_lazy("admin:directory_redirect_changelist"),
+                        "permission": may_view("directory.redirect"),
+                    },
+                    {
+                        "title": _("Site configuration"),
+                        "icon": "tune",
+                        "link": reverse_lazy("admin:directory_siteconfiguration_changelist"),
+                        "permission": may_view("directory.siteconfiguration"),
+                    },
+                ],
+            },
+            {
+                "title": _("People"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Users"),
+                        "icon": "person",
+                        "link": reverse_lazy("admin:accounts_user_changelist"),
+                        "permission": may_view("accounts.user"),
+                    },
+                    {
+                        "title": _("User Profiles"),
+                        "icon": "account_circle",
+                        "link": reverse_lazy("admin:users_userprofile_changelist"),
+                        "permission": may_view("users.userprofile"),
+                    },
+                    {
+                        "title": _("Medical Histories"),
+                        "icon": "history",
+                        "link": reverse_lazy("admin:users_medicalhistory_changelist"),
+                        "permission": may_view("users.medicalhistory"),
+                    },
+                    {
+                        "title": _("Patient Documents"),
+                        "icon": "folder_open",
+                        "link": reverse_lazy("admin:users_patientdocument_changelist"),
+                        "permission": may_view("users.patientdocument"),
+                    },
+                ],
+            },
+            {
+                "title": _("Clinics & Dentists"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Clinics"),
+                        "icon": "local_hospital",
+                        "link": reverse_lazy("admin:clinics_clinic_changelist"),
+                        "permission": may_edit_seo_or_view("clinics.clinic"),
+                    },
+                    {
+                        "title": _("Clinic Services"),
+                        "icon": "medical_services",
+                        "link": reverse_lazy("admin:clinics_clinicservice_changelist"),
+                        "permission": may_view("clinics.clinicservice"),
+                    },
+                    {
+                        "title": _("Verification Docs"),
+                        "icon": "verified",
+                        "link": reverse_lazy("admin:clinics_clinicverificationdocument_changelist"),
+                        "permission": may_view("clinics.clinicverificationdocument"),
+                    },
+                    {
+                        "title": _("Dentists"),
+                        "icon": "badge",
+                        "link": reverse_lazy("admin:dentists_dentist_changelist"),
+                        "permission": may_view("dentists.dentist"),
+                    },
+                    {
+                        "title": _("Dentist Availability"),
+                        "icon": "event_available",
+                        "link": reverse_lazy("admin:dentists_dentistavailability_changelist"),
+                        "permission": may_view("dentists.dentistavailability"),
+                    },
+                    {
+                        "title": _("Dentist Leaves"),
+                        "icon": "event_busy",
+                        "link": reverse_lazy("admin:dentists_dentistleave_changelist"),
+                        "permission": may_view("dentists.dentistleave"),
+                    },
+                ],
+            },
+            {
+                "title": _("Appointments"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Appointments"),
+                        "icon": "calendar_month",
+                        "link": reverse_lazy("admin:appointments_appointment_changelist"),
+                        "permission": may_view("appointments.appointment"),
+                    },
+                    {
+                        "title": _("Slots"),
+                        "icon": "schedule",
+                        "link": reverse_lazy("admin:appointments_appointmentslot_changelist"),
+                        "permission": may_view("appointments.appointmentslot"),
+                    },
+                    {
+                        "title": _("Waitlist"),
+                        "icon": "queue",
+                        "link": reverse_lazy("admin:appointments_waitlistentry_changelist"),
+                        "permission": may_view("appointments.waitlistentry"),
+                    },
+                ],
+            },
+            {
+                "title": _("Payments"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Payments"),
+                        "icon": "payments",
+                        "link": reverse_lazy("admin:payments_payment_changelist"),
+                        "permission": may_view("payments.payment"),
+                    },
+                    {
+                        "title": _("Refunds"),
+                        "icon": "currency_exchange",
+                        "link": reverse_lazy("admin:payments_paymentrefund_changelist"),
+                        "permission": may_view("payments.paymentrefund"),
+                    },
+                    {
+                        "title": _("Invoices"),
+                        "icon": "receipt_long",
+                        "link": reverse_lazy("admin:payments_invoice_changelist"),
+                        "permission": may_view("payments.invoice"),
+                    },
+                ],
+            },
+            {
+                "title": _("Reviews & Blog"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Reviews"),
+                        "icon": "star",
+                        "link": reverse_lazy("admin:reviews_review_changelist"),
+                        "permission": may_view("reviews.review"),
+                    },
+                    {
+                        "title": _("Blog Posts"),
+                        "icon": "article",
+                        "link": reverse_lazy("admin:blog_blogpost_changelist"),
+                        "permission": may_edit_seo_or_view("blog.blogpost"),
+                    },
+                    {
+                        "title": _("Blog Categories"),
+                        "icon": "category",
+                        "link": reverse_lazy("admin:blog_blogcategory_changelist"),
+                        "permission": may_view("blog.blogcategory"),
+                    },
+                    {
+                        "title": _("Blog Comments"),
+                        "icon": "comment",
+                        "link": reverse_lazy("admin:blog_blogcomment_changelist"),
+                        "permission": may_view("blog.blogcomment"),
+                    },
+                ],
+            },
+            {
+                "title": _("Communication"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Notifications"),
+                        "icon": "notifications",
+                        "link": reverse_lazy("admin:notifications_notification_changelist"),
+                        "permission": may_view("notifications.notification"),
+                    },
+                    {
+                        "title": _("Chat Rooms"),
+                        "icon": "chat",
+                        "link": reverse_lazy("admin:chat_chatroom_changelist"),
+                        "permission": may_view("chat.chatroom"),
+                    },
+                    {
+                        "title": _("Push Tokens"),
+                        "icon": "devices",
+                        "link": reverse_lazy("admin:notifications_pushtoken_changelist"),
+                        "permission": may_view("notifications.pushtoken"),
+                    },
+                ],
+            },
+            {
+                "title": _("Emergency"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Emergency Requests"),
+                        "icon": "emergency",
+                        "link": reverse_lazy("admin:emergency_emergencyrequest_changelist"),
+                        "permission": may_view("emergency.emergencyrequest"),
+                    },
+                    {
+                        "title": _("Emergency Clinics"),
+                        "icon": "local_emergency",
+                        "link": reverse_lazy("admin:emergency_emergencyclinic_changelist"),
+                        "permission": may_view("emergency.emergencyclinic"),
+                    },
+                ],
+            },
+            {
+                "title": _("AI Assistant"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Conversations"),
+                        "icon": "smart_toy",
+                        "link": reverse_lazy("admin:ai_assistant_aiconversation_changelist"),
+                        "permission": may_view("ai_assistant.aiconversation"),
+                    },
+                    {
+                        "title": _("Knowledge Base"),
+                        "icon": "psychology",
+                        "link": reverse_lazy("admin:ai_assistant_dentalknowledgebase_changelist"),
+                        "permission": may_view("ai_assistant.dentalknowledgebase"),
+                    },
+                    {
+                        "title": _("Symptom Assessments"),
+                        "icon": "symptoms",
+                        "link": reverse_lazy("admin:ai_assistant_symptomassessment_changelist"),
+                        "permission": may_view("ai_assistant.symptomassessment"),
+                    },
+                ],
+            },
+            {
+                "title": _("System"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("System Settings"),
+                        "icon": "settings",
+                        "link": reverse_lazy("admin:admin_panel_systemsetting_changelist"),
+                        "permission": may_view("admin_panel.systemsetting"),
+                    },
+                    {
+                        "title": _("Audit Logs"),
+                        "icon": "manage_search",
+                        "link": reverse_lazy("admin:accounts_auditlog_changelist"),
+                        "permission": may_view("accounts.auditlog"),
+                    },
+                    {
+                        "title": _("Periodic Tasks"),
+                        "icon": "event_repeat",
+                        "link": reverse_lazy("admin:django_celery_beat_periodictask_changelist"),
+                        "permission": may_view("django_celery_beat.periodictask"),
+                    },
+                ],
+            },
+        ],
+    },
+}
 
 SITE_ID = 1
 
@@ -178,15 +582,19 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 20,
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.AnonRateThrottle',
+        'utils.throttling.VisitorRateThrottle',
         'rest_framework.throttling.UserRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES': {
         'anon': '100/hour',
+        'public_read': '3000/hour',
+        'submission': '10/hour',
         'user': '1000/hour',
         'auth': '20/hour',
         'ai_assistant': '30/hour',
     },
+    # Proxies in front of Django (nginx). Without this the client could choose its own IP.
+    'NUM_PROXIES': config('NUM_PROXIES', default=1, cast=int),
     'EXCEPTION_HANDLER': 'utils.exceptions.custom_exception_handler',
 }
 
@@ -226,6 +634,8 @@ CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
+# One of the queues the worker listens to (docker-compose.yml, scripts/supervisor).
+CELERY_TASK_DEFAULT_QUEUE = 'default'
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 
 # Email
@@ -272,7 +682,7 @@ if USE_S3:
     AWS_STORAGE_BUCKET_NAME = config('AWS_STORAGE_BUCKET_NAME')
     AWS_S3_REGION_NAME = config('AWS_S3_REGION_NAME', default='ap-south-1')
     AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
-    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+    STORAGES['default'] = {'BACKEND': 'storages.backends.s3boto3.S3Boto3Storage'}
 
 # Sentry
 SENTRY_DSN = config('SENTRY_DSN', default='')
@@ -281,15 +691,20 @@ SENTRY_DSN = config('SENTRY_DSN', default='')
 OTP_EXPIRY_MINUTES = 10
 OTP_MAX_ATTEMPTS = 5
 
+# Shared with the Next.js server so its page rendering is not rate limited as one visitor.
+INTERNAL_API_KEY = config('INTERNAL_API_KEY', default='')
+
 # Frontend URL
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
 
 # Allauth
-ACCOUNT_AUTHENTICATION_METHOD = 'email'
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_USERNAME_REQUIRED = False
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'optional'
 SOCIALACCOUNT_AUTO_SIGNUP = True
+
+# The file handler fails at start-up if this folder is missing (it is not in git).
+(BASE_DIR / 'logs').mkdir(exist_ok=True)
 
 LOGGING = {
     'version': 1,

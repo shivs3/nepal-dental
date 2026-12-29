@@ -40,7 +40,7 @@ class AdminUserManagementViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='ban')
     def ban_user(self, request, pk=None):
         user = self.get_object()
-        if user.is_staff:
+        if user.is_staff or user.is_platform_admin:
             return Response({'success': False, 'message': 'Cannot ban staff users.'}, status=400)
         user.is_active = False
         user.save(update_fields=['is_active'])
@@ -68,6 +68,7 @@ class AdminClinicManagementViewSet(viewsets.ModelViewSet):
     def verify_clinic(self, request, pk=None):
         clinic = self.get_object()
         clinic.verification_status = 'verified'
+        clinic._changed_by = request.user
         clinic.is_verified = True
         clinic.save(update_fields=['verification_status', 'is_verified'])
         send_clinic_verification_email.delay(str(clinic.id), 'verified')
@@ -78,6 +79,7 @@ class AdminClinicManagementViewSet(viewsets.ModelViewSet):
         clinic = self.get_object()
         reason = request.data.get('reason', '')
         clinic.verification_status = 'rejected'
+        clinic._changed_by, clinic._verification_note = request.user, reason
         clinic.is_verified = False
         clinic.save(update_fields=['verification_status', 'is_verified'])
         send_clinic_verification_email.delay(str(clinic.id), 'rejected')
@@ -86,8 +88,10 @@ class AdminClinicManagementViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='feature')
     def feature_clinic(self, request, pk=None):
         clinic = self.get_object()
-        # Store in clinic metadata / JSONField if available
-        return Response({'success': True, 'message': f'{clinic.name} featured.'})
+        clinic.is_featured = not clinic.is_featured
+        clinic.save(update_fields=['is_featured', 'updated_at'])
+        state = 'featured' if clinic.is_featured else 'no longer featured'
+        return Response({'success': True, 'message': f'{clinic.name} is {state}.'})
 
 
 class AdminAnalyticsView(viewsets.ViewSet):

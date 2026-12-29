@@ -18,14 +18,12 @@ class IsDentist(BasePermission):
 
 class IsAdminUser(BasePermission):
     def has_permission(self, request, view):
-        return request.user.is_authenticated and (
-            request.user.is_staff or request.user.role == 'admin'
-        )
+        return request.user.is_authenticated and request.user.is_platform_admin
 
 
 class IsOwnerOrAdmin(BasePermission):
     def has_object_permission(self, request, view, obj):
-        if request.user.is_staff or getattr(request.user, 'role', '') == 'admin':
+        if getattr(request.user, 'is_platform_admin', False):
             return True
         if hasattr(obj, 'user'):
             return obj.user == request.user
@@ -36,7 +34,7 @@ class IsOwnerOrAdmin(BasePermission):
 
 class IsClinicOwnerOrAdmin(BasePermission):
     def has_object_permission(self, request, view, obj):
-        if request.user.is_staff or getattr(request.user, 'role', '') == 'admin':
+        if getattr(request.user, 'is_platform_admin', False):
             return True
         clinic = getattr(obj, 'clinic', obj)
         return clinic.owner == request.user

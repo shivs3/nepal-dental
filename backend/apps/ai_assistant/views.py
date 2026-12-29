@@ -7,14 +7,9 @@ from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.throttling import ScopedRateThrottle
 from .models import AIConversation
 from .serializers import ChatMessageSerializer, ConversationSerializer, SymptomAssessmentSerializer
-from .services import DentalAIService
+from .services import DISCLAIMER, DentalAIService
 
 logger = logging.getLogger(__name__)
-
-AI_DISCLAIMER = (
-    "This AI assistant provides informational guidance only and is not a medical diagnosis. "
-    "Always consult a licensed dentist for proper diagnosis and treatment."
-)
 
 
 class ChatView(viewsets.ViewSet):
@@ -41,29 +36,16 @@ class ChatView(viewsets.ViewSet):
                 'data': {
                     'session_id': session_id,
                     'response': result['response'],
-                    'urgency_level': result.get('urgency_level', 'low'),
-                    'recommended_specializations': result.get('recommended_specializations', []),
-                    'recommended_clinics': result.get('recommended_clinics', []),
-                    'disclaimer': AI_DISCLAIMER,
+                    'is_ai': result['is_ai'],
+                    'urgency_level': result['urgency_level'],
+                    'recommended_specializations': result['recommended_specializations'],
+                    'recommended_clinics': result['recommended_clinics'],
+                    'disclaimer': DISCLAIMER,
                 },
             })
-        except Exception as e:
+        except Exception:
             logger.exception('AI chat error for session %s', session_id)
-            return Response({
-                'success': True,
-                'data': {
-                    'session_id': session_id,
-                    'response': (
-                        "I'm having trouble processing your request right now. "
-                        "Please try again shortly, or call your nearest dental clinic directly. "
-                        f"{AI_DISCLAIMER}"
-                    ),
-                    'urgency_level': 'low',
-                    'recommended_specializations': [],
-                    'recommended_clinics': [],
-                    'disclaimer': AI_DISCLAIMER,
-                },
-            })
+            return Response({'success': False, 'message': 'The assistant is not available right now.'}, status=503)
 
     @action(detail=False, methods=['post'], url_path='symptom-check')
     def symptom_check(self, request):
@@ -80,10 +62,10 @@ class ChatView(viewsets.ViewSet):
                 'success': True,
                 'data': {
                     **assessment,
-                    'disclaimer': AI_DISCLAIMER,
+                    'disclaimer': DISCLAIMER,
                 },
             })
-        except Exception as e:
+        except Exception:
             logger.exception('Symptom check error')
             return Response({'success': False, 'message': 'Assessment failed. Please try again.'}, status=500)
 

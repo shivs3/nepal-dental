@@ -44,7 +44,7 @@ class Review(TimestampedModel):
         default=False,
         help_text='True if linked to a completed appointment.',
     )
-    is_approved = models.BooleanField(default=True)
+    is_approved = models.BooleanField(default=False, help_text='Shown publicly and counted in ratings only once approved.')
     helpful_count = models.PositiveIntegerField(default=0)
     deleted_at = models.DateTimeField(null=True, blank=True)
 

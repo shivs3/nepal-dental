@@ -1,10 +1,11 @@
 import logging
-import random
+import secrets
 import string
 from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import authenticate
+from django.db import transaction
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -23,6 +24,7 @@ from .serializers import (
     PasswordResetConfirmSerializer,
     ChangePasswordSerializer,
     UserProfileSerializer,
+    signed_in_user,
 )
 from .tasks import send_verification_email, send_password_reset_email
 
@@ -32,12 +34,13 @@ logger = logging.getLogger(__name__)
 def _get_client_ip(request):
     x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
     if x_forwarded_for:
-        return x_forwarded_for.split(',')[0].strip()
+        # The last entry is the one our own proxy added; earlier ones can be sent by the visitor.
+        return x_forwarded_for.split(',')[-1].strip()
     return request.META.get('REMOTE_ADDR')
 
 
 def _generate_otp(length=6):
-    return ''.join(random.choices(string.digits, k=length))
+    return ''.join(secrets.choice(string.digits) for _ in range(length))
 
 
 def _create_otp(user, otp_type):
@@ -51,6 +54,29 @@ def _create_otp(user, otp_type):
         expires_at=expires_at,
     )
     return code
+
+
+def _use_otp(email, otp_type, code):
+    """
+    Return the user if the code is right, otherwise None. The code is checked against the newest
+    one we sent, and every wrong guess counts towards its limit.
+    """
+    with transaction.atomic():
+        otp = (
+            OTPVerification.objects.select_for_update()
+            .filter(user__email=email.lower(), user__is_active=True, otp_type=otp_type, is_used=False)
+            .order_by('-created_at')
+            .first()
+        )
+        if otp is None or not otp.is_valid:
+            return None
+        if not secrets.compare_digest(otp.otp_code.encode(), str(code).encode()):
+            otp.attempts += 1
+            otp.save(update_fields=['attempts'])
+            return None
+        otp.is_used = True
+        otp.save(update_fields=['is_used'])
+        return otp.user
 
 
 def _log_action(user, action, request, resource_type='', resource_id='', extra=None):
@@ -184,38 +210,12 @@ class OTPVerifyView(APIView):
             )
 
         data = serializer.validated_data
-        try:
-            user = User.objects.get(email=data['email'])
-        except User.DoesNotExist:
+        user = _use_otp(data['email'], data['otp_type'], data['otp_code'])
+        if user is None:
             return Response(
-                {'success': False, 'message': 'User not found.'},
-                status=status.HTTP_404_NOT_FOUND,
-            )
-
-        otp = (
-            OTPVerification.objects
-            .filter(user=user, otp_type=data['otp_type'], otp_code=data['otp_code'], is_used=False)
-            .order_by('-created_at')
-            .first()
-        )
-
-        if otp is None:
-            return Response(
-                {'success': False, 'message': 'Invalid OTP.'},
+                {'success': False, 'message': 'That code is wrong or has expired. Please ask for a new one.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-
-        otp.attempts += 1
-        otp.save(update_fields=['attempts'])
-
-        if not otp.is_valid:
-            return Response(
-                {'success': False, 'message': 'OTP expired or too many attempts.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        otp.is_used = True
-        otp.save(update_fields=['is_used'])
 
         if data['otp_type'] == 'email':
             user.is_verified = True
@@ -313,29 +313,12 @@ class PasswordResetConfirmView(APIView):
             )
 
         data = serializer.validated_data
-        try:
-            user = User.objects.get(email=data['email'].lower())
-        except User.DoesNotExist:
+        user = _use_otp(data['email'], 'password_reset', data['otp_code'])
+        if user is None:
             return Response(
-                {'success': False, 'message': 'User not found.'},
-                status=status.HTTP_404_NOT_FOUND,
-            )
-
-        otp = (
-            OTPVerification.objects
-            .filter(user=user, otp_type='password_reset', otp_code=data['otp_code'], is_used=False)
-            .order_by('-created_at')
-            .first()
-        )
-
-        if otp is None or not otp.is_valid:
-            return Response(
-                {'success': False, 'message': 'Invalid or expired OTP.'},
+                {'success': False, 'message': 'That code is wrong or has expired. Please ask for a new one.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-
-        otp.is_used = True
-        otp.save(update_fields=['is_used'])
 
         user.set_password(data['new_password'])
         user.save(update_fields=['password', 'updated_at'])
@@ -376,6 +359,10 @@ class GoogleOAuthView(APIView):
 
     def post(self, request):
         google_token = request.data.get('token')
+        # The visitor picks the role, so only the roles open to normal registration are accepted.
+        role = request.data.get('role')
+        if role not in ('patient', 'clinic_owner', 'dentist'):
+            role = 'patient'
         if not google_token:
             return Response(
                 {'success': False, 'message': 'Google token is required.'},
@@ -397,9 +384,9 @@ class GoogleOAuthView(APIView):
             last_name = idinfo.get('family_name', '')
             avatar_url = idinfo.get('picture', '')
 
-            if not email:
+            if not email or not idinfo.get('email_verified'):
                 return Response(
-                    {'success': False, 'message': 'Email not provided by Google.'},
+                    {'success': False, 'message': 'Google did not confirm an email address.'},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
@@ -409,7 +396,7 @@ class GoogleOAuthView(APIView):
                     'first_name': first_name,
                     'last_name': last_name,
                     'is_verified': True,
-                    'role': request.data.get('role', 'patient'),
+                    'role': role,
                 },
             )
 
@@ -430,14 +417,7 @@ class GoogleOAuthView(APIView):
                 'data': {
                     'access': str(refresh.access_token),
                     'refresh': str(refresh),
-                    'user': {
-                        'id': str(user.id),
-                        'email': user.email,
-                        'full_name': user.full_name,
-                        'role': user.role,
-                        'is_verified': user.is_verified,
-                        'avatar': user.avatar.url if user.avatar else avatar_url,
-                    },
+                    'user': {**signed_in_user(user), 'avatar': user.avatar.url if user.avatar else avatar_url},
                     'is_new_user': created,
                 },
             })

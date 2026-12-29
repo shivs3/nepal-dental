@@ -31,7 +31,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
               color: '#1F2937',
               border: '1px solid #D1FAE5',
               borderRadius: '12px',
-              fontFamily: 'Inter, sans-serif',
+              fontFamily: 'inherit',
               fontSize: '14px',
               boxShadow: '0 4px 24px rgba(16,185,129,0.12)',
             },

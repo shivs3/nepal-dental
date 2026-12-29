@@ -35,9 +35,9 @@ def send_verification_email(self, user_id: str, otp_code: str):
             recipient_list=[user.email],
             fail_silently=False,
         )
-        logger.info('Verification email sent to %s', user.email)
+        logger.info('Verification email sent to %s', user_id)
     except Exception as exc:
-        logger.exception('Failed to send verification email to %s', user.email)
+        logger.exception('Failed to send verification email to %s', user_id)
         raise self.retry(exc=exc)
 
 
@@ -68,9 +68,9 @@ def send_password_reset_email(self, user_id: str, otp_code: str):
             recipient_list=[user.email],
             fail_silently=False,
         )
-        logger.info('Password reset email sent to %s', user.email)
+        logger.info('Password reset email sent to %s', user_id)
     except Exception as exc:
-        logger.exception('Failed to send password reset email to %s', user.email)
+        logger.exception('Failed to send password reset email to %s', user_id)
         raise self.retry(exc=exc)
 
 

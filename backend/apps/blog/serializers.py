@@ -11,7 +11,8 @@ class BlogCategorySerializer(serializers.ModelSerializer):
         read_only_fields = ['id']
 
     def get_post_count(self, obj):
-        return obj.posts.filter(status='published').count()
+        n_posts = getattr(obj, 'n_posts', None)
+        return obj.posts.public().count() if n_posts is None else n_posts
 
 
 class BlogPostListSerializer(serializers.ModelSerializer):
@@ -42,6 +43,11 @@ class BlogPostDetailSerializer(serializers.ModelSerializer):
     category_slug = serializers.CharField(source='category.slug', read_only=True)
     featured_image_url = serializers.SerializerMethodField()
     approved_comment_count = serializers.SerializerMethodField()
+    medical_review = serializers.SerializerMethodField()
+    faqs = serializers.SerializerMethodField()
+    seo = serializers.SerializerMethodField()
+    treatment_slug = serializers.CharField(source='treatment.slug', read_only=True, default=None)
+    treatment_name = serializers.CharField(source='treatment.name', read_only=True, default=None)
 
     class Meta:
         model = BlogPost
@@ -52,6 +58,7 @@ class BlogPostDetailSerializer(serializers.ModelSerializer):
             'meta_title', 'meta_description', 'keywords', 'schema_markup',
             'reading_time_minutes', 'views_count', 'tags',
             'approved_comment_count', 'created_at', 'updated_at',
+            'references', 'noindex', 'seo', 'medical_review', 'faqs', 'treatment_slug', 'treatment_name',
         ]
         read_only_fields = ['id', 'views_count', 'reading_time_minutes', 'created_at', 'updated_at']
 
@@ -60,6 +67,17 @@ class BlogPostDetailSerializer(serializers.ModelSerializer):
         if obj.featured_image and request:
             return request.build_absolute_uri(obj.featured_image.url)
         return None
+
+    def get_medical_review(self, obj):
+        from apps.directory.serializers import reviewer
+        return reviewer(obj)
+
+    def get_seo(self, obj):
+        from apps.directory.serializers import seo
+        return seo(obj, self.context)
+
+    def get_faqs(self, obj):
+        return list(obj.faqs.filter(is_published=True).values('id', 'question', 'answer'))
 
     def get_approved_comment_count(self, obj):
         return obj.comments.filter(is_approved=True).count()
@@ -77,6 +95,7 @@ class BlogCommentSerializer(serializers.ModelSerializer):
             'replies', 'created_at',
         ]
         read_only_fields = ['id', 'user', 'is_approved', 'created_at']
+        extra_kwargs = {'author_email': {'write_only': True}}
 
     def get_author_display(self, obj):
         if obj.user:

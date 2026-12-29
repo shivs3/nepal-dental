@@ -1,4 +1,5 @@
 from django.db.models import Avg, Count, Q
+from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, status, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -8,6 +9,7 @@ from utils.permissions import IsPatient, IsClinicOwner, IsAdminUser
 from .models import Review, ReviewReply, ReviewHelpful
 from .serializers import (
     ReviewCreateSerializer,
+    ReviewUpdateSerializer,
     ReviewListSerializer,
     ReviewDetailSerializer,
     ReviewReplySerializer,
@@ -43,7 +45,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
 
         # Admin/staff sees unapproved reviews too
         user = self.request.user
-        if not (user.is_staff or user.role == 'admin'):
+        if not user.is_platform_admin:
             qs = qs.filter(is_approved=True)
 
         allowed_orderings = ['-created_at', 'created_at', '-rating', 'rating', '-helpful_count']
@@ -84,7 +86,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
 
         detail = ReviewDetailSerializer(review, context={'request': request})
         return Response(
-            {'success': True, 'data': detail.data, 'message': 'Review submitted successfully.'},
+            {'success': True, 'data': detail.data, 'message': 'Thank you. Your review will be shown once we have checked it.'},
             status=status.HTTP_201_CREATED,
         )
 
@@ -102,10 +104,21 @@ class ReviewViewSet(viewsets.ModelViewSet):
         serializer = ReviewDetailSerializer(instance, context={'request': request})
         return Response({'success': True, 'data': serializer.data})
 
+    def partial_update(self, request, *args, **kwargs):
+        # An author must be able to reach a review that is still waiting for approval.
+        review = get_object_or_404(Review, pk=kwargs['pk'], patient=request.user, deleted_at__isnull=True)
+        serializer = ReviewUpdateSerializer(review, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(is_approved=False)
+        return Response({
+            'success': True, 'data': ReviewDetailSerializer(review, context={'request': request}).data,
+            'message': 'Review updated. It will be shown again once we have checked it.',
+        })
+
     def destroy(self, request, *args, **kwargs):
         review = self.get_object()
         # Only patient who wrote it or admin can delete
-        if review.patient != request.user and not (request.user.is_staff or request.user.role == 'admin'):
+        if review.patient != request.user and not request.user.is_platform_admin:
             return Response(
                 {'success': False, 'message': 'You do not have permission to delete this review.'},
                 status=status.HTTP_403_FORBIDDEN,

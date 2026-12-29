@@ -1,44 +1,95 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+import { API_URL } from './config';
+import type { ClinicSummary, Paginated, Suggestion } from '@/types/directory';
 
 const api: AxiosInstance = axios.create({
-  baseURL: BASE_URL,
+  baseURL: API_URL,
   timeout: 15000,
-  headers: {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-  },
+  headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 });
 
-// Request interceptor — attach Bearer token
-api.interceptors.request.use(
-  (config: InternalAxiosRequestConfig) => {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('nepaldental_token');
-      if (token && config.headers) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    }
-    return config;
-  },
-  (error: AxiosError) => Promise.reject(error)
-);
+const TOKEN = 'nepaldental_token';
+const REFRESH = 'nepaldental_refresh';
 
-// Response interceptor — handle 401
+api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  if (typeof window !== 'undefined') {
+    const token = localStorage.getItem(TOKEN);
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+let refreshing: Promise<string | null> | null = null;
+
+function refreshToken(): Promise<string | null> {
+  const refresh = localStorage.getItem(REFRESH);
+  if (!refresh) return Promise.resolve(null);
+  refreshing ??= axios
+    .post(`${API_URL}/auth/token/refresh/`, { refresh })
+    .then(({ data }) => {
+      const tokens = data.data ?? data;
+      localStorage.setItem(TOKEN, tokens.access);
+      if (tokens.refresh) localStorage.setItem(REFRESH, tokens.refresh);
+      return tokens.access as string;
+    })
+    .catch(() => null)
+    .finally(() => { refreshing = null; });
+  return refreshing;
+}
+
+// An expired session is renewed once. If that fails the visitor is signed out, and only
+// pages that need an account send them to the sign-in page.
 api.interceptors.response.use(
   (response: AxiosResponse) => response,
-  (error: AxiosError) => {
-    if (error.response?.status === 401) {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('nepaldental_token');
-        localStorage.removeItem('nepaldental_user');
-        window.location.href = '/login';
+  async (error: AxiosError) => {
+    const config = error.config as (InternalAxiosRequestConfig & { retried?: boolean }) | undefined;
+    const signingIn = config?.url?.startsWith('/auth/') && !config.url.startsWith('/auth/me');
+    if (typeof window === 'undefined' || error.response?.status !== 401 || !config || config.retried || signingIn) {
+      return Promise.reject(error);
+    }
+    config.retried = true;
+    if (await refreshToken()) return api(config);
+    if (localStorage.getItem(TOKEN)) {
+      ['nepaldental_token', 'nepaldental_refresh', 'nepaldental-auth'].forEach((key) => localStorage.removeItem(key));
+      delete config.headers.Authorization;
+      if (/^\/(dashboard|book)/.test(window.location.pathname)) {
+        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+      } else {
+        return api(config);
       }
     }
     return Promise.reject(error);
-  }
+  },
 );
+
+/** The first readable message in an API error. */
+export function errorMessage(error: unknown, fallback = 'Something went wrong. Please try again.'): string {
+  const response = (error as AxiosError<Record<string, unknown>>)?.response;
+  if (!response) return 'We could not reach the server. Check your connection and try again.';
+  if (response.status === 429) return 'Too many attempts. Please wait a while and try again.';
+  const first = (value: unknown): string | null => {
+    if (typeof value === 'string') return value;
+    if (Array.isArray(value)) return value.map(first).find(Boolean) ?? null;
+    if (value && typeof value === 'object') return Object.values(value).map(first).find(Boolean) ?? null;
+    return null;
+  };
+  const body = response.data;
+  if (response.status >= 500 || !body || typeof body !== 'object') return fallback;
+  return first(body.errors) ?? first(body.message) ?? first(body.detail)
+    ?? first(Object.fromEntries(Object.entries(body).filter(([key]) => key !== 'success'))) ?? fallback;
+}
+
+/** Messages by field name, for showing beside the inputs. */
+export function fieldErrors(error: unknown): Record<string, string> {
+  const body = (error as AxiosError<Record<string, unknown>>)?.response?.data;
+  const source = (body?.errors ?? body) as Record<string, unknown> | undefined;
+  if (!source || typeof source !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(source)
+      .filter(([, value]) => Array.isArray(value) && typeof value[0] === 'string')
+      .map(([key, value]) => [key, (value as string[])[0]]),
+  );
+}
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -47,27 +98,9 @@ export interface RegisterPayload {
   email: string; password: string; confirm_password?: string;
   first_name: string; last_name: string; phone: string; role?: string;
 }
-export interface SearchParams {
-  city?: string; district?: string; specialty?: string;
-  service?: string; lat?: number; lng?: number;
-  min_price?: number; max_price?: number; rating?: number;
-  emergency?: boolean; open_now?: boolean; sort?: string;
-  page?: number; page_size?: number;
-}
 export interface BookingPayload {
-  clinic: number; dentist: number; service: number;
-  appointment_date: string; appointment_time: string;
-  notes?: string;
-}
-export interface PaymentPayload {
-  appointment: number; payment_method: string; amount: number;
-}
-export interface ReviewPayload {
-  clinic: number; dentist?: number; appointment?: number;
-  rating: number; comment: string;
-}
-export interface AIMessagePayload {
-  message: string; conversation_id?: string;
+  clinic: string; dentist: string; service?: string | null;
+  appointment_date: string; appointment_time: string; notes?: string;
 }
 
 // ─── Auth API ───────────────────────────────────────────────────────────────
@@ -80,10 +113,7 @@ export const authAPI = {
     api.post('/auth/register/', data),
 
   logout: () =>
-    api.post('/auth/logout/'),
-
-  refreshToken: (refresh: string) =>
-    api.post('/auth/token/refresh/', { refresh }),
+    api.post('/auth/logout/', { refresh_token: localStorage.getItem(REFRESH) }),
 
   getProfile: () =>
     api.get('/auth/me/'),
@@ -91,7 +121,7 @@ export const authAPI = {
   updateProfile: (data: Partial<RegisterPayload>) =>
     api.patch('/auth/me/', data),
 
-  changePassword: (data: { old_password: string; new_password: string }) =>
+  changePassword: (data: { old_password: string; new_password: string; confirm_password: string }) =>
     api.post('/auth/change-password/', data),
 
   verifyOTP: (data: { email: string; otp_code: string; otp_type: 'email' | 'phone' | 'password_reset' | 'login' }) =>
@@ -107,259 +137,55 @@ export const authAPI = {
     api.post('/auth/password-reset/confirm/', data),
 };
 
-// ─── Clinics API ────────────────────────────────────────────────────────────
+// ─── Directory ──────────────────────────────────────────────────────────────
+
+export const directoryAPI = {
+  autocomplete: (q: string, signal?: AbortSignal) =>
+    api.get<{ data: Suggestion[] }>('/directory/autocomplete/', { params: { q }, signal }),
+  requestAppointment: (data: Record<string, unknown>) => api.post('/directory/appointment-requests/', data),
+  submit: (data: Record<string, unknown>) => api.post('/directory/submissions/', data),
+  ownerRequests: (params?: Record<string, unknown>) => api.get('/directory/owner/requests/', { params }),
+  updateOwnerRequest: (id: string, data: { status: string }) => api.patch(`/directory/owner/requests/${id}/`, data),
+};
 
 export const clinicsAPI = {
-  list: (params?: SearchParams) =>
-    api.get('/clinics/', { params }),
-
-  getBySlug: (slug: string) =>
-    api.get(`/clinics/${slug}/`),
-
-  getById: (id: number) =>
-    api.get(`/clinics/${id}/`),
-
-  getFeatured: () =>
-    api.get('/clinics/featured/'),
-
-  getTopRated: (limit = 6) =>
-    api.get('/clinics/top-rated/', { params: { limit } }),
-
-  getNearby: (lat: number, lng: number, radius = 10) =>
-    api.get('/clinics/nearby/', { params: { lat, lng, radius } }),
-
-  getEmergency: (lat?: number, lng?: number) =>
-    api.get('/clinics/emergency/', { params: { lat, lng } }),
-
-  getAvailability: (clinicId: number, date: string) =>
-    api.get(`/clinics/${clinicId}/availability/`, { params: { date } }),
-
-  getServices: (clinicId: number) =>
-    api.get(`/clinics/${clinicId}/services/`),
-
-  getGallery: (clinicId: number) =>
-    api.get(`/clinics/${clinicId}/gallery/`),
-
-  create: (data: FormData) =>
-    api.post('/clinics/', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
-
-  update: (id: number, data: FormData) =>
-    api.patch(`/clinics/${id}/`, data, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  list: (params: Record<string, unknown>) => api.get<Paginated<ClinicSummary>>('/clinics/', { params }),
+  get: (slug: string) => api.get(`/clinics/${slug}/`),
+  saved: () => api.get('/users/saved-clinics/'),
+  save: (id: string) => api.post('/users/saved-clinics/', { clinic_id: id }),
+  unsave: (id: string) => api.delete('/users/saved-clinics/', { data: { clinic_id: id } }),
 };
 
-// ─── Dentists API ───────────────────────────────────────────────────────────
-
-export const dentistsAPI = {
-  list: (params?: { clinic?: number; specialty?: string; page?: number }) =>
-    api.get('/dentists/', { params }),
-
-  getById: (id: number) =>
-    api.get(`/dentists/${id}/`),
-
-  getBySlug: (slug: string) =>
-    api.get(`/dentists/${slug}/`),
-
-  getAvailability: (dentistId: number, date: string) =>
-    api.get(`/dentists/${dentistId}/availability/`, { params: { date } }),
-
-  getByClinic: (clinicId: number) =>
-    api.get(`/dentists/`, { params: { clinic: clinicId } }),
-};
-
-// ─── Appointments API ───────────────────────────────────────────────────────
+// ─── Appointments with clinics that take bookings here ──────────────────────
 
 export const appointmentsAPI = {
-  create: (data: BookingPayload) =>
-    api.post('/appointments/', data),
-
-  list: (params?: { status?: string; page?: number }) =>
-    api.get('/appointments/', { params }),
-
-  getById: (id: number) =>
-    api.get(`/appointments/${id}/`),
-
-  cancel: (id: number, reason?: string) =>
-    api.post(`/appointments/${id}/cancel/`, { reason }),
-
-  reschedule: (id: number, data: { appointment_date: string; appointment_time: string }) =>
-    api.patch(`/appointments/${id}/reschedule/`, data),
-
-  confirm: (id: number) =>
-    api.post(`/appointments/${id}/confirm/`),
-
-  getUpcoming: () =>
-    api.get('/appointments/upcoming/'),
-
-  getPast: (page = 1) =>
-    api.get('/appointments/past/', { params: { page } }),
+  create: (data: BookingPayload) => api.post('/appointments/appointments/', data),
+  mine: (page = 1) => api.get<Paginated<Record<string, string>>>('/appointments/appointments/my-appointments/', { params: { page } }),
+  slots: (dentistId: string, date: string) =>
+    api.get('/appointments/appointments/available-slots/', { params: { dentist_id: dentistId, date } }),
+  cancel: (id: string, reason?: string) => api.post(`/appointments/appointments/${id}/cancel/`, { reason }),
 };
-
-// ─── Search API ─────────────────────────────────────────────────────────────
-
-export const searchAPI = {
-  search: (params: SearchParams) =>
-    api.get('/search/', { params }),
-
-  autocomplete: (query: string) =>
-    api.get('/search/autocomplete/', { params: { q: query } }),
-
-  suggestions: (lat?: number, lng?: number) =>
-    api.get('/search/suggestions/', { params: { lat, lng } }),
-};
-
-// ─── AI API ─────────────────────────────────────────────────────────────────
-
-export const aiAPI = {
-  sendMessage: (data: AIMessagePayload) =>
-    api.post('/ai/chat/', data),
-
-  getConversation: (conversationId: string) =>
-    api.get(`/ai/conversations/${conversationId}/`),
-
-  listConversations: () =>
-    api.get('/ai/conversations/'),
-
-  deleteConversation: (conversationId: string) =>
-    api.delete(`/ai/conversations/${conversationId}/`),
-
-  getSymptomAnalysis: (symptoms: string[]) =>
-    api.post('/ai/symptom-analysis/', { symptoms }),
-
-  getClinicRecommendations: (params: { symptoms?: string[]; location?: string; budget?: number }) =>
-    api.post('/ai/recommendations/', params),
-};
-
-// ─── Payments API ───────────────────────────────────────────────────────────
-
-export const paymentsAPI = {
-  initiate: (data: PaymentPayload) =>
-    api.post('/payments/initiate/', data),
-
-  verify: (data: { payment_id: string; token?: string; pidx?: string }) =>
-    api.post('/payments/verify/', data),
-
-  getHistory: (page = 1) =>
-    api.get('/payments/history/', { params: { page } }),
-
-  getById: (id: number) =>
-    api.get(`/payments/${id}/`),
-
-  initiateKhalti: (data: { amount: number; appointment: number }) =>
-    api.post('/payments/khalti/initiate/', data),
-
-  verifyKhalti: (pidx: string) =>
-    api.post('/payments/khalti/verify/', { pidx }),
-
-  initiateEsewa: (data: { amount: number; appointment: number }) =>
-    api.post('/payments/esewa/initiate/', data),
-
-  verifyEsewa: (data: { oid: string; amt: string; refId: string }) =>
-    api.post('/payments/esewa/verify/', data),
-};
-
-// ─── Reviews API ────────────────────────────────────────────────────────────
-
-export const reviewsAPI = {
-  create: (data: ReviewPayload) =>
-    api.post('/reviews/', data),
-
-  getByClinic: (clinicId: number, page = 1) =>
-    api.get(`/reviews/`, { params: { clinic: clinicId, page } }),
-
-  getByDentist: (dentistId: number, page = 1) =>
-    api.get(`/reviews/`, { params: { dentist: dentistId, page } }),
-
-  update: (id: number, data: Partial<ReviewPayload>) =>
-    api.patch(`/reviews/${id}/`, data),
-
-  delete: (id: number) =>
-    api.delete(`/reviews/${id}/`),
-
-  markHelpful: (id: number) =>
-    api.post(`/reviews/${id}/helpful/`),
-};
-
-// ─── Blog API ───────────────────────────────────────────────────────────────
-
-export const blogAPI = {
-  list: (params?: { category?: string; page?: number }) =>
-    api.get('/blog/posts/', { params }),
-
-  getBySlug: (slug: string) =>
-    api.get(`/blog/posts/${slug}/`),
-
-  getFeatured: () =>
-    api.get('/blog/posts/featured/'),
-
-  getCategories: () =>
-    api.get('/blog/categories/'),
-};
-
-// ─── Notifications API ──────────────────────────────────────────────────────
 
 export const notificationsAPI = {
-  list: (page = 1) =>
-    api.get('/notifications/', { params: { page } }),
-
-  markRead: (id: number) =>
-    api.patch(`/notifications/${id}/`, { is_read: true }),
-
-  markAllRead: () =>
-    api.post('/notifications/mark-all-read/'),
-
-  getUnreadCount: () =>
-    api.get('/notifications/unread-count/'),
+  list: (page = 1) => api.get('/notifications/', { params: { page } }),
+  markRead: (id: string) => api.post(`/notifications/${id}/mark-read/`),
+  markAllRead: () => api.post('/notifications/mark-all-read/'),
 };
 
-// ─── Dashboard API ──────────────────────────────────────────────────────────
+export const aiAPI = {
+  chat: (data: { message: string; session_id?: string }) => api.post('/ai/chat/', data, { timeout: 60000 }),
+  symptomCheck: (data: { symptoms: string[]; severity?: string }) =>
+    api.post('/ai/symptom-check/', data, { timeout: 60000 }),
+};
 
 export const dashboardAPI = {
   patient: () => api.get('/dashboard/patient/'),
-  clinic: () => api.get('/dashboard/clinic/'),
-  admin: () => api.get('/dashboard/admin/'),
+  clinic: (clinic?: string) => api.get('/dashboard/clinic/', { params: { clinic } }),
 };
-
-// ─── Emergency API ───────────────────────────────────────────────────────────
 
 export const emergencyAPI = {
-  create: (data: any) => api.post('/emergency/', data),
-  clinics: (params?: any) => api.get('/emergency/clinics/', { params }),
-  getStatus: (id: string) => api.get(`/emergency/${id}/`),
+  create: (data: Record<string, unknown>) => api.post('/emergency/request/', data),
+  clinics: (params?: Record<string, unknown>) => api.get('/emergency/clinics/', { params }),
 };
-
-// ─── Unified api object (used in components as api.clinics, api.ai, etc.) ───
-
-export const apiClient = {
-  auth: authAPI,
-  clinics: {
-    ...clinicsAPI,
-    list: (params?: any) => api.get('/clinics/', { params }),
-    get: (id: string) => api.get(`/clinics/${id}/`),
-    getBySlug: (slug: string) => api.get(`/clinics/${slug}/`),
-  },
-  dentists: dentistsAPI,
-  appointments: {
-    ...appointmentsAPI,
-    create: (data: any) => api.post('/appointments/', data),
-    getSlots: (dentistId: string, date: string) =>
-      api.get('/appointments/available-slots/', { params: { dentist_id: dentistId, date } }),
-  },
-  payments: paymentsAPI,
-  reviews: reviewsAPI,
-  ai: {
-    chat: (data: { message: string; session_id?: string }) =>
-      api.post('/ai/chat/', data),
-    symptomCheck: (data: { symptoms: string[]; severity?: string }) =>
-      api.post('/ai/symptom-check/', data),
-    conversations: () => api.get('/ai/conversations/'),
-  },
-  search: searchAPI,
-  blog: blogAPI,
-  notifications: notificationsAPI,
-  dashboard: dashboardAPI,
-  emergency: emergencyAPI,
-};
-
-export { apiClient as api };
 
 export default api;

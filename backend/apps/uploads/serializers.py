@@ -7,6 +7,7 @@ ALLOWED_DOC_TYPES = [
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ]
+ALLOWED_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.pdf', '.doc', '.docx')
 MAX_IMAGE_SIZE = 10 * 1024 * 1024   # 10 MB
 MAX_DOC_SIZE = 25 * 1024 * 1024     # 25 MB
 
@@ -21,6 +22,9 @@ class FileUploadSerializer(serializers.Serializer):
     def validate_file(self, value):
         mime = getattr(value, 'content_type', '')
         size = value.size
+        # The declared type is only the browser's word, so the file name has to agree.
+        if not value.name.lower().endswith(ALLOWED_EXTENSIONS):
+            raise serializers.ValidationError('Unsupported file type. Allowed: JPEG, PNG, WebP, GIF, PDF, DOC, DOCX.')
         if mime in ALLOWED_IMAGE_TYPES and size > MAX_IMAGE_SIZE:
             raise serializers.ValidationError('Image must be under 10 MB.')
         if mime in ALLOWED_DOC_TYPES and size > MAX_DOC_SIZE:

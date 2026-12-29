@@ -38,3 +38,17 @@ class BaseModel(UUIDModel, TimestampedModel):
     @property
     def is_deleted(self):
         return self.deleted_at is not None
+
+
+class SEOExtraFields(models.Model):
+    """Optional overrides. Blank means the page generates its own."""
+    focus_keyword = models.CharField(max_length=120, blank=True, help_text='The phrase this page is written for. Not shown publicly.')
+    canonical_url = models.CharField(
+        max_length=300, blank=True, help_text='Only if another page is the main version, e.g. /treatments/braces',
+    )
+    og_title = models.CharField('social title', max_length=200, blank=True)
+    og_description = models.CharField('social description', max_length=300, blank=True)
+    social_image = models.ImageField(upload_to='seo/', null=True, blank=True)
+
+    class Meta:
+        abstract = True

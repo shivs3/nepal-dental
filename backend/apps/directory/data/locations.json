@@ -1,0 +1,1080 @@
+[
+ {
+  "name": "Bagmati Province",
+  "name_ne": "बागमती प्रदेश",
+  "slug": "bagmati-province",
+  "kind": "province"
+ },
+ {
+  "name": "Gandaki Province",
+  "name_ne": "गण्डकी प्रदेश",
+  "slug": "gandaki-province",
+  "kind": "province"
+ },
+ {
+  "name": "Sudurpashchim Province",
+  "name_ne": "सुदूरपश्चिम प्रदेश",
+  "slug": "sudurpashchim-province",
+  "kind": "province"
+ },
+ {
+  "name": "Lumbini Province",
+  "name_ne": "लुम्बिनी प्रदेश",
+  "slug": "lumbini-province",
+  "kind": "province"
+ },
+ {
+  "name": "Koshi Province",
+  "name_ne": "कोशी प्रदेश",
+  "slug": "koshi-province",
+  "kind": "province"
+ },
+ {
+  "name": "Karnali Province",
+  "name_ne": "कर्णाली प्रदेश",
+  "slug": "karnali-province",
+  "kind": "province"
+ },
+ {
+  "name": "Madhesh Province",
+  "name_ne": "मधेश प्रदेश",
+  "slug": "madhesh-province",
+  "kind": "province"
+ },
+ {
+  "name": "Baglung District",
+  "name_ne": "बागलुङ",
+  "slug": "baglung-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Baitadi District",
+  "name_ne": "बैतडी",
+  "slug": "baitadi-district",
+  "kind": "district",
+  "parent": "sudurpashchim-province"
+ },
+ {
+  "name": "Banke District",
+  "name_ne": "बाँके",
+  "slug": "banke-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Bara District",
+  "name_ne": "बारा जिल्ला",
+  "slug": "bara-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Bhaktapur District",
+  "name_ne": "भक्तपुर जिल्ला",
+  "slug": "bhaktapur-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Chitwan District",
+  "name_ne": "चितवन जिल्ला",
+  "slug": "chitwan-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Dang District",
+  "name_ne": "दाङ देउखुरी",
+  "slug": "dang-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Dhankuta District",
+  "name_ne": "धनकुटा",
+  "slug": "dhankuta-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Dhanusha District",
+  "name_ne": "धनुषा जिल्ला",
+  "slug": "dhanusha-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Ilam District",
+  "name_ne": "इलाम जिल्ला",
+  "slug": "ilam-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Jhapa District",
+  "name_ne": "झापा जिल्ला",
+  "slug": "jhapa-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Kailali District",
+  "name_ne": "कैलाली",
+  "slug": "kailali-district",
+  "kind": "district",
+  "parent": "sudurpashchim-province"
+ },
+ {
+  "name": "Kanchanpur District",
+  "name_ne": "कञ्चनपुर जिल्ला",
+  "slug": "kanchanpur-district",
+  "kind": "district",
+  "parent": "sudurpashchim-province"
+ },
+ {
+  "name": "Kapilvastu District",
+  "name_ne": "कपिलवस्तु",
+  "slug": "kapilvastu-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Kaski District",
+  "name_ne": "कास्की",
+  "slug": "kaski-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Kathmandu District",
+  "name_ne": "काठमाडौं जिल्ला",
+  "slug": "kathmandu-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Kavrepalanchok District",
+  "name_ne": "काभ्रेपलाञ्चोक जिल्ला",
+  "slug": "kavrepalanchok-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Lalitpur District",
+  "name_ne": "ललितपुर जिल्ला",
+  "slug": "lalitpur-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Lamjung District",
+  "name_ne": "लमजुङ",
+  "slug": "lamjung-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Mahottari District",
+  "name_ne": "महोत्तरी जिल्ला",
+  "slug": "mahottari-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Makwanpur District",
+  "name_ne": "मकवानपुर जिल्ला",
+  "slug": "makwanpur-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Morang District",
+  "name_ne": "मोरङ जिल्ला",
+  "slug": "morang-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Myagdi District",
+  "name_ne": "म्याग्दी",
+  "slug": "myagdi-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Nawalpur District",
+  "name_ne": "नवलपुर जिल्ला",
+  "slug": "nawalpur-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Nuwakot District",
+  "name_ne": "नुवाकोट जिल्ला",
+  "slug": "nuwakot-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Parbat District",
+  "name_ne": "पर्वत",
+  "slug": "parbat-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Parsa District",
+  "name_ne": "पर्सा जिल्ला",
+  "slug": "parsa-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Pyuthan District",
+  "name_ne": "प्युठान",
+  "slug": "pyuthan-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Rautahat District",
+  "name_ne": "रौतहट जिल्ला",
+  "slug": "rautahat-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Rolpa District",
+  "name_ne": "रोल्पा",
+  "slug": "rolpa-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Rupandehi District",
+  "name_ne": "रुपन्देही",
+  "slug": "rupandehi-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Sarlahi District",
+  "name_ne": "सर्लाही जिल्ला",
+  "slug": "sarlahi-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Sindhuli District",
+  "name_ne": "सिन्धुली जिल्ला",
+  "slug": "sindhuli-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Sindhupalchowk District",
+  "name_ne": "सिन्धुपाल्चोक जिल्ला",
+  "slug": "sindhupalchowk-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Siraha District",
+  "name_ne": "सिराहा जिल्ला",
+  "slug": "siraha-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Solukhumbu District",
+  "name_ne": "सोलुखुम्बु जिल्ला",
+  "slug": "solukhumbu-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Sunsari District",
+  "name_ne": "सुनसरी जिल्ला",
+  "slug": "sunsari-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Surkhet District",
+  "name_ne": "सुर्खेत",
+  "slug": "surkhet-district",
+  "kind": "district",
+  "parent": "karnali-province"
+ },
+ {
+  "name": "Syangja District",
+  "name_ne": "स्याङ्जा",
+  "slug": "syangja-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Tanahun District",
+  "name_ne": "तनहुँ जिल्ला",
+  "slug": "tanahun-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Western Rukum District",
+  "name_ne": "पश्चिमी रुकुम",
+  "slug": "western-rukum-district",
+  "kind": "district",
+  "parent": "karnali-province"
+ },
+ {
+  "name": "Kathmandu",
+  "name_ne": "काठमाडौं",
+  "slug": "kathmandu",
+  "kind": "city",
+  "parent": "kathmandu-district",
+  "latitude": 27.70832,
+  "longitude": 85.32058,
+  "radius_km": 8,
+  "order": 1,
+  "aliases": [
+   "ktm",
+   "kathmandu valley"
+  ]
+ },
+ {
+  "name": "Lalitpur",
+  "name_ne": "ललितपुर",
+  "slug": "lalitpur",
+  "kind": "city",
+  "parent": "lalitpur-district",
+  "latitude": 27.67656,
+  "longitude": 85.31661,
+  "radius_km": 6,
+  "order": 2,
+  "aliases": [
+   "patan",
+   "lalitpur city"
+  ]
+ },
+ {
+  "name": "Bhaktapur",
+  "name_ne": "भक्तपुर",
+  "slug": "bhaktapur",
+  "kind": "city",
+  "parent": "bhaktapur-district",
+  "latitude": 27.67111,
+  "longitude": 85.42617,
+  "radius_km": 4,
+  "order": 3,
+  "aliases": [
+   "bhadgaon"
+  ]
+ },
+ {
+  "name": "Pokhara",
+  "name_ne": "पोखरा",
+  "slug": "pokhara",
+  "kind": "city",
+  "parent": "kaski-district",
+  "latitude": 28.20954,
+  "longitude": 83.9914,
+  "radius_km": 12,
+  "order": 4,
+  "aliases": []
+ },
+ {
+  "name": "Bharatpur",
+  "name_ne": "भरतपुर",
+  "slug": "bharatpur",
+  "kind": "city",
+  "parent": "chitwan-district",
+  "latitude": 27.68119,
+  "longitude": 84.43017,
+  "radius_km": 10,
+  "order": 5,
+  "aliases": [
+   "chitwan",
+   "narayangarh",
+   "narayanghat",
+   "narayangadh"
+  ]
+ },
+ {
+  "name": "Butwal",
+  "name_ne": "बुटवल",
+  "slug": "butwal",
+  "kind": "city",
+  "parent": "rupandehi-district",
+  "latitude": 27.7004,
+  "longitude": 83.46577,
+  "radius_km": 7,
+  "order": 6,
+  "aliases": []
+ },
+ {
+  "name": "Biratnagar",
+  "name_ne": "विराटनगर",
+  "slug": "biratnagar",
+  "kind": "city",
+  "parent": "morang-district",
+  "latitude": 26.4623,
+  "longitude": 87.28162,
+  "radius_km": 8,
+  "order": 7,
+  "aliases": []
+ },
+ {
+  "name": "Dharan",
+  "name_ne": "धरान",
+  "slug": "dharan",
+  "kind": "city",
+  "parent": "sunsari-district",
+  "latitude": 26.8129,
+  "longitude": 87.284,
+  "radius_km": 6,
+  "order": 8,
+  "aliases": []
+ },
+ {
+  "name": "Nepalgunj",
+  "name_ne": "नेपालगञ्ज",
+  "slug": "nepalgunj",
+  "kind": "city",
+  "parent": "banke-district",
+  "latitude": 28.0589,
+  "longitude": 81.62585,
+  "radius_km": 7,
+  "order": 9,
+  "aliases": [
+   "nepalganj"
+  ]
+ },
+ {
+  "name": "Dhangadhi",
+  "name_ne": "धनगढी",
+  "slug": "dhangadhi",
+  "kind": "city",
+  "parent": "kailali-district",
+  "latitude": 28.7033,
+  "longitude": 80.56702,
+  "radius_km": 8,
+  "order": 10,
+  "aliases": []
+ },
+ {
+  "name": "Hetauda",
+  "name_ne": "हेटौँडा",
+  "slug": "hetauda",
+  "kind": "city",
+  "parent": "makwanpur-district",
+  "latitude": 27.42959,
+  "longitude": 85.03266,
+  "radius_km": 8,
+  "order": 11,
+  "aliases": [
+   "makwanpur"
+  ]
+ },
+ {
+  "name": "Janakpur",
+  "name_ne": "जनकपुर",
+  "slug": "janakpur",
+  "kind": "city",
+  "parent": "dhanusha-district",
+  "latitude": 26.72845,
+  "longitude": 85.9249,
+  "radius_km": 7,
+  "order": 12,
+  "aliases": [
+   "janakpurdham"
+  ]
+ },
+ {
+  "name": "Birgunj",
+  "name_ne": "वीरगञ्ज",
+  "slug": "birgunj",
+  "kind": "city",
+  "parent": "parsa-district",
+  "latitude": 27.01352,
+  "longitude": 84.87638,
+  "radius_km": 7,
+  "order": 13,
+  "aliases": [
+   "birganj"
+  ]
+ },
+ {
+  "name": "Itahari",
+  "name_ne": "इटहरी",
+  "slug": "itahari",
+  "kind": "city",
+  "parent": "sunsari-district",
+  "latitude": 26.66225,
+  "longitude": 87.2749,
+  "radius_km": 7,
+  "order": 14,
+  "aliases": []
+ },
+ {
+  "name": "Siddharthanagar",
+  "name_ne": "सिद्धार्थनगर",
+  "slug": "siddharthanagar",
+  "kind": "city",
+  "parent": "rupandehi-district",
+  "latitude": 27.51164,
+  "longitude": 83.45288,
+  "radius_km": 6,
+  "order": 15,
+  "aliases": [
+   "bhairahawa"
+  ]
+ },
+ {
+  "name": "Banepa",
+  "name_ne": "बनेपा",
+  "slug": "banepa",
+  "kind": "city",
+  "parent": "kavrepalanchok-district",
+  "latitude": 27.62988,
+  "longitude": 85.52404,
+  "radius_km": 4,
+  "order": 16,
+  "aliases": []
+ },
+ {
+  "name": "Dhulikhel",
+  "name_ne": "धुलिखेल",
+  "slug": "dhulikhel",
+  "kind": "city",
+  "parent": "kavrepalanchok-district",
+  "latitude": 27.61892,
+  "longitude": 85.55292,
+  "radius_km": 4,
+  "order": 17,
+  "aliases": []
+ },
+ {
+  "name": "Damak",
+  "name_ne": "दमक",
+  "slug": "damak",
+  "kind": "city",
+  "parent": "jhapa-district",
+  "latitude": 26.66501,
+  "longitude": 87.70115,
+  "radius_km": 7,
+  "order": 18,
+  "aliases": []
+ },
+ {
+  "name": "Birtamod",
+  "name_ne": "बिर्तामोड",
+  "slug": "birtamod",
+  "kind": "city",
+  "parent": "jhapa-district",
+  "latitude": 26.64339,
+  "longitude": 87.99147,
+  "radius_km": 6,
+  "order": 19,
+  "aliases": [
+   "birtamode"
+  ]
+ },
+ {
+  "name": "Ghorahi",
+  "name_ne": "घोराही",
+  "slug": "ghorahi",
+  "kind": "city",
+  "parent": "dang-district",
+  "latitude": 28.03936,
+  "longitude": 82.48669,
+  "radius_km": 8,
+  "order": 20,
+  "aliases": []
+ },
+ {
+  "name": "Tulsipur",
+  "name_ne": "तुलसीपुर",
+  "slug": "tulsipur",
+  "kind": "city",
+  "parent": "dang-district",
+  "latitude": 28.13121,
+  "longitude": 82.29831,
+  "radius_km": 8,
+  "order": 21,
+  "aliases": []
+ },
+ {
+  "name": "Birendranagar",
+  "name_ne": "वीरेन्द्रनगर",
+  "slug": "birendranagar",
+  "kind": "city",
+  "parent": "surkhet-district",
+  "latitude": 28.59539,
+  "longitude": 81.62849,
+  "radius_km": 7,
+  "order": 22,
+  "aliases": [
+   "surkhet"
+  ]
+ },
+ {
+  "name": "Bhimdatta",
+  "name_ne": "भिमदत्त",
+  "slug": "bhimdatta",
+  "kind": "city",
+  "parent": "kanchanpur-district",
+  "latitude": 28.96657,
+  "longitude": 80.17855,
+  "radius_km": 8,
+  "order": 23,
+  "aliases": [
+   "mahendranagar"
+  ]
+ },
+ {
+  "name": "Madhyapur Thimi",
+  "name_ne": "मध्यपुर थिमि",
+  "slug": "madhyapur-thimi",
+  "kind": "city",
+  "parent": "bhaktapur-district",
+  "latitude": 27.68001,
+  "longitude": 85.38573,
+  "radius_km": 3,
+  "order": 24,
+  "aliases": [
+   "thimi"
+  ]
+ },
+ {
+  "name": "Kirtipur",
+  "name_ne": "कीर्तिपुर",
+  "slug": "kirtipur",
+  "kind": "city",
+  "parent": "kathmandu-district",
+  "latitude": 27.67666,
+  "longitude": 85.27824,
+  "radius_km": 3,
+  "order": 25,
+  "aliases": []
+ },
+ {
+  "name": "Tokha",
+  "name_ne": "टोखा",
+  "slug": "tokha",
+  "kind": "city",
+  "parent": "kathmandu-district",
+  "latitude": 27.74557,
+  "longitude": 85.32643,
+  "radius_km": 3,
+  "order": 26,
+  "aliases": []
+ },
+ {
+  "name": "Budhanilkantha",
+  "name_ne": "बूढानीलकण्ठ",
+  "slug": "budhanilkantha",
+  "kind": "city",
+  "parent": "kathmandu-district",
+  "latitude": 27.76036,
+  "longitude": 85.35063,
+  "radius_km": 4,
+  "order": 27,
+  "aliases": []
+ },
+ {
+  "name": "Suryabinayak",
+  "name_ne": "सूर्यविनायक",
+  "slug": "suryabinayak",
+  "kind": "city",
+  "parent": "bhaktapur-district",
+  "latitude": 27.66755,
+  "longitude": 85.40341,
+  "radius_km": 3.5,
+  "order": 28,
+  "aliases": []
+ },
+ {
+  "name": "Thamel",
+  "name_ne": "ठमेल",
+  "slug": "thamel-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.71666,
+  "longitude": 85.3127,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Chabahil",
+  "name_ne": "चाबहिल",
+  "slug": "chabahil-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.71718,
+  "longitude": 85.34666,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "chabahil chowk"
+  ]
+ },
+ {
+  "name": "Sinamangal",
+  "name_ne": "सिनामंगल",
+  "slug": "sinamangal-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.69918,
+  "longitude": 85.35042,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Battisputali",
+  "name_ne": "बत्तीसपुतली",
+  "slug": "battisputali-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.70568,
+  "longitude": 85.34151,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Lazimpat",
+  "name_ne": "लाजिम्पाट",
+  "slug": "lazimpat-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.72151,
+  "longitude": 85.32076,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Baluwatar",
+  "name_ne": "बालुवाटार",
+  "slug": "baluwatar-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.7246,
+  "longitude": 85.33102,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Maitidevi",
+  "name_ne": "मैतीदेवी",
+  "slug": "maitidevi-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.70512,
+  "longitude": 85.33356,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Dillibazar",
+  "name_ne": "डिल्लीबजार",
+  "slug": "dillibazar-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.70717,
+  "longitude": 85.32819,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "dilli bazar"
+  ]
+ },
+ {
+  "name": "Gongabu",
+  "name_ne": "गोङ्गबु",
+  "slug": "gongabu-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.7429,
+  "longitude": 85.32018,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Balaju",
+  "name_ne": "बालाजु",
+  "slug": "balaju-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.73095,
+  "longitude": 85.29808,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Basundhara",
+  "name_ne": "बसुन्धरा",
+  "slug": "basundhara-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.74224,
+  "longitude": 85.33262,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Kalanki",
+  "name_ne": "कलंकी",
+  "slug": "kalanki-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.69561,
+  "longitude": 85.27961,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Swayambhu",
+  "name_ne": "स्वयम्भू",
+  "slug": "swayambhu-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.71581,
+  "longitude": 85.29096,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Kalimati",
+  "name_ne": "कालिमाटी",
+  "slug": "kalimati-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.69849,
+  "longitude": 85.29962,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Naxal",
+  "name_ne": "नक्साल",
+  "slug": "naxal-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.71268,
+  "longitude": 85.3287,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "naksal"
+  ]
+ },
+ {
+  "name": "Koteshwor",
+  "name_ne": "कोटेश्वर",
+  "slug": "koteshwor-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.67681,
+  "longitude": 85.34591,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "koteshwar"
+  ]
+ },
+ {
+  "name": "New Baneshwor",
+  "name_ne": "नयाँ बानेश्वर",
+  "slug": "new-baneshwor-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.69262,
+  "longitude": 85.33807,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "naya baneshwar",
+   "naya baneshwor",
+   "new baneshwar"
+  ]
+ },
+ {
+  "name": "Old Baneshwor",
+  "name_ne": "बानेश्वर",
+  "slug": "old-baneshwor-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.69796,
+  "longitude": 85.33851,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "baneshwar",
+   "baneshwor",
+   "purano baneshwor"
+  ]
+ },
+ {
+  "name": "Boudha",
+  "name_ne": "बौद्ध",
+  "slug": "boudha-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.72056,
+  "longitude": 85.36172,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "bauddha",
+   "baudha",
+   "boudhanath"
+  ]
+ },
+ {
+  "name": "Bagbazar",
+  "name_ne": "बागबजार",
+  "slug": "bagbazar-kathmandu",
+  "kind": "area",
+  "parent": "kathmandu",
+  "latitude": 27.70577,
+  "longitude": 85.31925,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "bag bazar",
+   "baghbazar"
+  ]
+ },
+ {
+  "name": "Satdobato",
+  "name_ne": "सातदोवाटो",
+  "slug": "satdobato-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.65752,
+  "longitude": 85.32506,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Jawalakhel",
+  "name_ne": "जावालाखेल",
+  "slug": "jawalakhel-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.67244,
+  "longitude": 85.31338,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Imadol",
+  "name_ne": "इमाडोल",
+  "slug": "imadol-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.66682,
+  "longitude": 85.3443,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Jhamsikhel",
+  "name_ne": "झम्सीखेल",
+  "slug": "jhamsikhel-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.68235,
+  "longitude": 85.30291,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "jhamel"
+  ]
+ },
+ {
+  "name": "Kupondole",
+  "name_ne": "कुपन्डोल",
+  "slug": "kupondole-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.68536,
+  "longitude": 85.31843,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "kupandol",
+   "kupondol"
+  ]
+ },
+ {
+  "name": "Sanepa",
+  "name_ne": "सानेपा",
+  "slug": "sanepa-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.68454,
+  "longitude": 85.30659,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Kumaripati",
+  "name_ne": "कुमारीपाटी",
+  "slug": "kumaripati-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.67052,
+  "longitude": 85.32072,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": []
+ },
+ {
+  "name": "Pulchowk",
+  "name_ne": "",
+  "slug": "pulchowk-lalitpur",
+  "kind": "area",
+  "parent": "lalitpur",
+  "latitude": 27.67608,
+  "longitude": 85.31571,
+  "radius_km": 0.8,
+  "order": 100,
+  "aliases": [
+   "pulchok"
+  ]
+ },
+ {
+  "name": "Lakeside (Baidam)",
+  "name_ne": "बैदाम",
+  "slug": "lakeside-baidam-pokhara",
+  "kind": "area",
+  "parent": "pokhara",
+  "latitude": 28.20693,
+  "longitude": 83.96654,
+  "radius_km": 1.5,
+  "order": 100,
+  "aliases": [
+   "baidam",
+   "lakeside",
+   "lakeside pokhara"
+  ]
+ }
+]

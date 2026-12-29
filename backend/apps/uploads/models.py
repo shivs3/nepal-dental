@@ -2,6 +2,7 @@ import uuid
 from django.db import models
 from utils.models import TimestampedModel
 from apps.accounts.models import User
+from utils.private_files import private_storage
 
 
 class UploadedFile(TimestampedModel):
@@ -16,7 +17,7 @@ class UploadedFile(TimestampedModel):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='uploaded_files')
-    file = models.FileField(upload_to='uploads/%Y/%m/')
+    file = models.FileField(upload_to='uploads/%Y/%m/', storage=private_storage)
     original_filename = models.CharField(max_length=255)
     file_type = models.CharField(max_length=20, choices=FILE_TYPE_CHOICES, default='other')
     file_size = models.PositiveBigIntegerField(help_text='Size in bytes')

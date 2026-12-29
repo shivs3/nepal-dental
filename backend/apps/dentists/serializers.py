@@ -2,6 +2,12 @@ from rest_framework import serializers
 from .models import Dentist, DentistAvailability, DentistLeave
 
 
+def public_clinic(dentist):
+    """The dentist's clinic, unless its listing is hidden."""
+    clinic = dentist.clinic
+    return clinic if clinic and clinic.is_public else None
+
+
 class DentistAvailabilitySerializer(serializers.ModelSerializer):
     day_name = serializers.SerializerMethodField()
     slots = serializers.SerializerMethodField()
@@ -45,6 +51,8 @@ class DentistListSerializer(serializers.ModelSerializer):
     """Lightweight serializer for search/listing pages."""
     profile_photo_url = serializers.SerializerMethodField()
     clinic_name = serializers.SerializerMethodField()
+    clinic_city = serializers.SerializerMethodField()
+    clinic_slug = serializers.SerializerMethodField()
 
     class Meta:
         model = Dentist
@@ -54,7 +62,7 @@ class DentistListSerializer(serializers.ModelSerializer):
             'average_rating', 'total_reviews',
             'is_available', 'is_verified',
             'languages_spoken', 'profile_photo_url',
-            'clinic_name',
+            'clinic_name', 'clinic_slug', 'clinic_city', 'slug', 'qualifications',
         ]
 
     def get_profile_photo_url(self, obj):
@@ -64,7 +72,16 @@ class DentistListSerializer(serializers.ModelSerializer):
         return obj.profile_photo.url if obj.profile_photo else None
 
     def get_clinic_name(self, obj):
-        return obj.clinic.name if obj.clinic else None
+        clinic = public_clinic(obj)
+        return clinic.name if clinic else None
+
+    def get_clinic_city(self, obj):
+        clinic = public_clinic(obj)
+        return clinic.city if clinic else None
+
+    def get_clinic_slug(self, obj):
+        clinic = public_clinic(obj)
+        return clinic.slug if clinic else None
 
 
 class DentistDetailSerializer(serializers.ModelSerializer):
@@ -72,6 +89,7 @@ class DentistDetailSerializer(serializers.ModelSerializer):
     profile_photo_url = serializers.SerializerMethodField()
     availabilities = DentistAvailabilitySerializer(many=True, read_only=True)
     clinic_name = serializers.SerializerMethodField()
+    clinic_city = serializers.SerializerMethodField()
     clinic_slug = serializers.SerializerMethodField()
 
     class Meta:
@@ -84,7 +102,7 @@ class DentistDetailSerializer(serializers.ModelSerializer):
             'languages_spoken', 'consultation_fee',
             'is_available', 'is_verified',
             'average_rating', 'total_reviews',
-            'clinic_name', 'clinic_slug',
+            'clinic_name', 'clinic_slug', 'clinic_city', 'slug', 'is_published', 'source_url',
             'availabilities',
             'created_at', 'updated_at',
         ]
@@ -100,10 +118,16 @@ class DentistDetailSerializer(serializers.ModelSerializer):
         return obj.profile_photo.url if obj.profile_photo else None
 
     def get_clinic_name(self, obj):
-        return obj.clinic.name if obj.clinic else None
+        clinic = public_clinic(obj)
+        return clinic.name if clinic else None
 
     def get_clinic_slug(self, obj):
-        return obj.clinic.slug if obj.clinic else None
+        clinic = public_clinic(obj)
+        return clinic.slug if clinic else None
+
+    def get_clinic_city(self, obj):
+        clinic = public_clinic(obj)
+        return clinic.city if clinic else None
 
 
 class DentistCreateUpdateSerializer(serializers.ModelSerializer):

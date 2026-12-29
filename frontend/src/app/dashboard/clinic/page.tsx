@@ -1,182 +1,78 @@
 'use client';
-import { useQuery } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
+
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {
-  Calendar, DollarSign, Users, Star, TrendingUp, Clock,
-  ChevronRight, CheckCircle2, XCircle, AlertCircle,
-} from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { api } from '@/lib/api';
-import { formatCurrency } from '@/lib/utils';
+import { useQuery } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
+import { Stat, State, Status, when } from '@/components/dashboard/parts';
+import { dashboardAPI, directoryAPI } from '@/lib/api';
+import { money } from '@/lib/format';
+import type { Named } from '@/types/directory';
 
-const STATUS_DOT: Record<string, string> = {
-  pending:   'bg-yellow-400',
-  confirmed: 'bg-blue-500',
-  completed: 'bg-green-500',
-  cancelled: 'bg-red-400',
-};
+const RevenueChart = dynamic(() => import('@/components/dashboard/RevenueChart'), { ssr: false });
 
-function StatCard({ label, value, icon: Icon, color, sub }: { label: string; value: any; icon: any; color: string; sub?: string }) {
-  return (
-    <div className="bg-white rounded-2xl shadow-card border border-gray-100 p-5">
-      <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center mb-4`}>
-        <Icon className="w-5 h-5" />
-      </div>
-      <div className="text-2xl font-bold text-gray-900 mb-0.5">{value}</div>
-      <div className="text-xs text-gray-500">{label}</div>
-      {sub && <div className="text-xs text-green-600 font-medium mt-1">{sub}</div>}
-    </div>
-  );
+interface Data {
+  clinic: Named; today_appointments: number; pending_appointments: number; this_month_revenue: string | null;
+  total_patients: number; average_rating: number | null; pending_reviews: number;
+  recent_appointments: { id: string; patient_name: string | null; dentist_name: string | null; scheduled_at: string; status: string; service_name: string | null }[];
+  revenue_chart_data: { date: string; revenue: string }[]; appointment_stats_by_status: { status: string; count: number }[];
 }
 
-export default function ClinicDashboardPage() {
-  const { data, isLoading } = useQuery({
-    queryKey: ['clinic-dashboard'],
-    queryFn: () => api.dashboard.clinic().then(r => r.data.data),
-    staleTime: 60000,
-  });
+export default function ClinicDashboard() {
+  const query = useQuery<Data, AxiosError>({ queryKey: ['clinic-dashboard'], queryFn: () => dashboardAPI.clinic().then((r) => r.data.data), retry: false });
+  const requests = useQuery<number>({ queryKey: ['owner-requests-new'], queryFn: () => directoryAPI.ownerRequests({ status: 'new', page_size: 1 }).then((r) => r.data.count), retry: false });
+  const data = query.data;
 
+  if (query.error?.response?.status === 403) {
+    return (
+      <>
+        <h1 className="section-heading">Clinic dashboard</h1>
+        <div className="card max-w-2xl p-6 text-gray-700">
+          <p>No clinic is linked to this account yet. Add your clinic or claim its page while you are signed in. If you already did, we are still checking it.</p>
+          <div className="mt-5 flex flex-wrap gap-3"><Link className="btn-primary !px-5 !py-2.5 text-sm" href="/for-clinics/register?kind=claim">Claim a page</Link><Link className="btn-secondary !px-5 !py-2 text-sm" href="/for-clinics/register?kind=new">Add a clinic</Link></div>
+        </div>
+      </>
+    );
+  }
   return (
-    <div className="min-h-screen bg-background pt-8 pb-16">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Clinic Dashboard</h1>
-            <p className="text-gray-600 text-sm mt-1">Manage your appointments and track performance</p>
-          </div>
-          <Link
-            href="/dashboard/clinic/appointments"
-            className="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-primary/90 transition-colors shadow-md shadow-primary/20"
-          >
-            <Calendar className="w-4 h-4" /> Today's Schedule
-          </Link>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <StatCard
-            label="This Month Revenue"
-            value={isLoading ? '—' : formatCurrency(data?.this_month_revenue ?? 0)}
-            icon={DollarSign}
-            color="text-primary bg-primary/10"
-            sub={data?.revenue_growth ? `+${data.revenue_growth}% vs last month` : undefined}
-          />
-          <StatCard
-            label="Total Patients"
-            value={isLoading ? '—' : data?.total_patients ?? 0}
-            icon={Users}
-            color="text-blue-600 bg-blue-100"
-          />
-          <StatCard
-            label="Average Rating"
-            value={isLoading ? '—' : `${(data?.average_rating ?? 0).toFixed(1)}★`}
-            icon={Star}
-            color="text-yellow-600 bg-yellow-100"
-          />
-          <StatCard
-            label="Today's Appointments"
-            value={isLoading ? '—' : data?.today_appointments ?? 0}
-            icon={Calendar}
-            color="text-accent bg-accent/10"
-          />
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6">
-          {/* Revenue Chart */}
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow-card border border-gray-100 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-bold text-gray-900">Revenue (Last 30 Days)</h2>
-              <TrendingUp className="w-5 h-5 text-primary" />
+    <>
+      <h1 className="section-heading">{data?.clinic.name ?? 'Clinic dashboard'}</h1>
+      <State query={query}>
+        {data && (
+          <div className="space-y-10">
+            <div className="flex flex-wrap gap-3">
+              <Link className="btn-primary !px-5 !py-2.5 text-sm" href="/dashboard/clinic/requests">Appointment requests{requests.data ? ` (${requests.data} new)` : ''}</Link>
+              <Link className="btn-secondary !px-5 !py-2 text-sm" href={`/clinics/${data.clinic.slug}`}>See the public page</Link>
+              <Link className="btn-secondary !px-5 !py-2 text-sm" href={`/for-clinics/register?kind=update&clinic=${data.clinic.slug}`}>Correct the details</Link>
             </div>
-            {isLoading ? (
-              <div className="h-48 bg-gray-50 rounded-xl animate-pulse" />
-            ) : (
-              <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={data?.revenue_chart ?? []} margin={{ left: -20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={d => new Date(d).getDate().toString()} />
-                  <YAxis tick={{ fontSize: 10 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
-                  <Tooltip
-                    formatter={(v: any) => [formatCurrency(v), 'Revenue']}
-                    labelFormatter={l => new Date(l).toLocaleDateString()}
-                    contentStyle={{ borderRadius: '12px', border: '1px solid #e5e7eb', fontSize: '12px' }}
-                  />
-                  <Bar dataKey="revenue" fill="#10B981" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+            <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <Stat name="Appointments today" value={data.today_appointments} />
+              <Stat name="Waiting for your answer" value={data.pending_appointments} />
+              <Stat name="Patients booked here" value={data.total_patients} />
+              <Stat name="Patient rating" value={data.average_rating?.toFixed(1) ?? 'None yet'} />
+            </dl>
+            {data.revenue_chart_data.length > 0 && (
+              <section className="card p-6">
+                <h2 className="text-xl font-semibold">Payments received here, last 30 days</h2>
+                {data.this_month_revenue && <p className="mb-4 text-gray-600">{money(data.this_month_revenue)} this month</p>}
+                <RevenueChart rows={data.revenue_chart_data} />
+              </section>
             )}
+            <section>
+              <h2 className="mb-1 text-xl font-semibold">Booked times</h2>
+              {data.appointment_stats_by_status.length > 0 && <p className="mb-4 flex flex-wrap gap-3 text-sm text-gray-700">{data.appointment_stats_by_status.map((item) => <span key={item.status}><Status value={item.status} /> {item.count}</span>)}</p>}
+              {data.recent_appointments.length === 0 ? <p className="card p-6 text-gray-700">No patient has booked a time through NepalDental yet.</p> : (
+                <div className="card overflow-x-auto">
+                  <table className="w-full min-w-[36rem] text-sm">
+                    <thead><tr className="border-b border-gray-100 text-left text-gray-600">{['Patient', 'Treatment', 'Dentist', 'Time', 'Status'].map((name) => <th key={name} className="px-5 py-3 font-medium">{name}</th>)}</tr></thead>
+                    <tbody>{data.recent_appointments.map((item) => <tr key={item.id} className="border-b border-gray-100 last:border-0"><td className="px-5 py-3">{item.patient_name ?? 'Not given'}</td><td className="px-5 py-3">{item.service_name ?? 'Not given'}</td><td className="px-5 py-3">{item.dentist_name ?? 'Not given'}</td><td className="px-5 py-3">{when(item.scheduled_at)}</td><td className="px-5 py-3"><Status value={item.status} /></td></tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+            </section>
           </div>
-
-          {/* Appointment Status Breakdown */}
-          <div className="bg-white rounded-2xl shadow-card border border-gray-100 p-6">
-            <h2 className="font-bold text-gray-900 mb-5">Appointment Status</h2>
-            {isLoading ? (
-              <div className="space-y-3">{[1,2,3,4].map(i => <div key={i} className="h-10 bg-gray-100 rounded-lg animate-pulse" />)}</div>
-            ) : (
-              <div className="space-y-3">
-                {Object.entries(data?.appointment_by_status ?? {}).map(([status, count]) => (
-                  <div key={status} className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className={`w-2.5 h-2.5 rounded-full ${STATUS_DOT[status] ?? 'bg-gray-400'}`} />
-                      <span className="text-sm text-gray-700 capitalize">{status.replace('_', ' ')}</span>
-                    </div>
-                    <span className="font-bold text-gray-900 text-sm">{count as number}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Recent Appointments */}
-        <div className="mt-6 bg-white rounded-2xl shadow-card border border-gray-100 p-6">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-bold text-gray-900">Recent Appointments</h2>
-            <Link href="/dashboard/clinic/appointments" className="text-sm text-primary hover:underline flex items-center gap-1">
-              View all <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-100">
-                  <th className="text-left py-2.5 pr-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Patient</th>
-                  <th className="text-left py-2.5 pr-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Dentist</th>
-                  <th className="text-left py-2.5 pr-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Date & Time</th>
-                  <th className="text-left py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-50">
-                {isLoading ? (
-                  [1,2,3,4,5].map(i => (
-                    <tr key={i}><td colSpan={4}><div className="h-10 bg-gray-50 animate-pulse rounded my-1" /></td></tr>
-                  ))
-                ) : data?.recent_appointments?.map((a: any) => (
-                  <tr key={a.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="py-3 pr-4 font-medium text-gray-900">{a.patient?.full_name ?? '—'}</td>
-                    <td className="py-3 pr-4 text-gray-600">{a.dentist?.full_name ?? '—'}</td>
-                    <td className="py-3 pr-4 text-gray-600">{a.appointment_date} · {a.appointment_time}</td>
-                    <td className="py-3">
-                      <span className={`inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full ${
-                        a.status === 'completed' ? 'bg-green-100 text-green-700' :
-                        a.status === 'confirmed' ? 'bg-blue-100 text-blue-700' :
-                        a.status === 'cancelled' ? 'bg-red-100 text-red-700' :
-                        'bg-yellow-100 text-yellow-700'
-                      }`}>
-                        {a.status.replace('_', ' ')}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!isLoading && !data?.recent_appointments?.length && (
-              <div className="text-center py-10 text-gray-500 text-sm">No appointments yet</div>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
+        )}
+      </State>
+    </>
   );
 }

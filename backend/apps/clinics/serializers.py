@@ -1,16 +1,28 @@
 from rest_framework import serializers
-from .models import Clinic, ClinicService, ClinicGallery, ClinicAmenity, ClinicVerificationDocument
+from apps.directory.models import Treatment
+from .models import Clinic, ClinicService, ClinicGallery, ClinicAmenity, ClinicVerificationDocument, SERVICE_CATEGORIES
 
 
 class ClinicServiceSerializer(serializers.ModelSerializer):
+    treatment = serializers.SlugRelatedField(
+        slug_field='slug', queryset=Treatment.objects.all(), required=False, allow_null=True,
+    )
+
     class Meta:
         model = ClinicService
         fields = [
             'id', 'name', 'description', 'category',
             'price_min', 'price_max', 'duration_minutes', 'is_active',
-            'created_at',
+            'treatment', 'is_approved', 'created_at',
         ]
-        read_only_fields = ['id', 'created_at']
+        read_only_fields = ['id', 'is_approved', 'created_at']
+
+    def validate(self, attrs):
+        low = attrs.get('price_min', getattr(self.instance, 'price_min', None))
+        high = attrs.get('price_max', getattr(self.instance, 'price_max', None))
+        if low is not None and high is not None and high < low:
+            raise serializers.ValidationError({'price_max': 'The maximum is lower than the minimum.'})
+        return attrs
 
 
 class ClinicGallerySerializer(serializers.ModelSerializer):
@@ -18,8 +30,8 @@ class ClinicGallerySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ClinicGallery
-        fields = ['id', 'image', 'image_url', 'caption', 'is_primary', 'order', 'created_at']
-        read_only_fields = ['id', 'image_url', 'created_at']
+        fields = ['id', 'image', 'image_url', 'caption', 'is_primary', 'order', 'is_approved', 'created_at']
+        read_only_fields = ['id', 'image_url', 'is_approved', 'created_at']
         extra_kwargs = {'image': {'write_only': True}}
 
     def get_image_url(self, obj):
@@ -92,7 +104,7 @@ class ClinicDetailSerializer(serializers.ModelSerializer):
             'accepts_insurance', 'parking_available',
             'is_emergency_available', 'emergency_hours_start', 'emergency_hours_end',
             'owner_name', 'is_open_now',
-            'services', 'gallery', 'amenities',
+            'services', 'gallery', 'amenities', 'publication_status',
             'created_at', 'updated_at',
         ]
         read_only_fields = [
@@ -123,9 +135,9 @@ class ClinicCreateUpdateSerializer(serializers.ModelSerializer):
         model = Clinic
         fields = [
             'name', 'description',
-            'address', 'city', 'district', 'latitude', 'longitude',
-            'phone', 'email', 'website',
-            'logo', 'cover_image',
+            'name_ne', 'address', 'city', 'area', 'municipality', 'ward', 'district', 'province', 'latitude', 'longitude',
+            'phone', 'phone_alt', 'whatsapp', 'email', 'website', 'facebook_url', 'instagram_url', 'booking_url',
+            'accepts_online_requests', 'logo', 'cover_image',
             'established_year', 'registration_number',
             'opening_hours', 'services_offered', 'specializations',
             'accepts_insurance', 'parking_available',
@@ -133,14 +145,14 @@ class ClinicCreateUpdateSerializer(serializers.ModelSerializer):
             'khalti_merchant_id', 'esewa_merchant_code', 'bank_details',
         ]
 
+    def validate_opening_hours(self, value):
+        from apps.directory.serializers import ClinicPayloadSerializer
+        return ClinicPayloadSerializer().validate_opening_hours(value)
+
     def validate_services_offered(self, value):
         if not isinstance(value, list):
             raise serializers.ValidationError('services_offered must be a list.')
-        valid_keys = [c[0] for c in Clinic._meta.get_field('services_offered').model.services_offered.field.choices
-                      ] if False else [
-            'cleaning', 'filling', 'extraction', 'rootcanal',
-            'braces', 'implant', 'whitening', 'xray', 'other',
-        ]
+        valid_keys = [key for key, _ in SERVICE_CATEGORIES]
         for item in value:
             if item not in valid_keys:
                 raise serializers.ValidationError(f'Invalid service key: {item}. Valid: {valid_keys}')

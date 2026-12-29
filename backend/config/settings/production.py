@@ -33,7 +33,7 @@ CACHES['default']['OPTIONS']['SOCKET_TIMEOUT'] = 5
 
 LOGGING['handlers']['file'] = {
     'class': 'logging.handlers.RotatingFileHandler',
-    'filename': '/var/log/nepaldental/django.log',
+    'filename': '/app/logs/django.log',
     'maxBytes': 1024 * 1024 * 50,
     'backupCount': 10,
     'formatter': 'verbose',

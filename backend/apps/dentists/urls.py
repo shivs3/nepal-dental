@@ -5,8 +5,9 @@ from .views import DentistViewSet, DentistAvailabilityViewSet
 app_name = 'dentists'
 
 router = DefaultRouter()
-router.register(r'', DentistViewSet, basename='dentist')
+# The empty prefix matches anything, so it goes last.
 router.register(r'availability', DentistAvailabilityViewSet, basename='dentist-availability')
+router.register(r'', DentistViewSet, basename='dentist')
 
 urlpatterns = [
     path('', include(router.urls)),

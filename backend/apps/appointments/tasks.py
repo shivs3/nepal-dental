@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, date as date_type
+from datetime import datetime, timedelta
 from celery import shared_task
 from django.utils import timezone
 from django.core.mail import send_mail
@@ -16,41 +16,34 @@ def send_appointment_reminders(self, minutes_before: int = 60):
     """
     from apps.appointments.models import Appointment
 
-    now = timezone.now()
-    target_time = now + timedelta(minutes=minutes_before)
-    target_date = target_time.date()
-    target_hour = target_time.time().replace(second=0, microsecond=0)
+    # Appointment dates and times are stored as clinic wall-clock time. The job runs every half
+    # hour and looks back an hour, so one missed run loses nothing; the flag stops repeats.
+    latest = timezone.localtime() + timedelta(minutes=minutes_before)
+    earliest = latest - timedelta(hours=1)
 
     is_24h = minutes_before == 1440
     reminder_field = 'reminder_sent_24h' if is_24h else 'reminder_sent_1h'
-    filter_kwargs = {
-        'appointment_date': target_date,
-        'status__in': ['confirmed', 'pending'],
-        reminder_field: False,
-    }
-    appointments = Appointment.objects.filter(**filter_kwargs).select_related(
-        'patient', 'dentist', 'dentist__user', 'clinic'
-    )
+    appointments = Appointment.objects.filter(
+        appointment_date__range=(earliest.date(), latest.date()),
+        status__in=['confirmed', 'pending'],
+        **{reminder_field: False},
+    ).select_related('patient', 'dentist', 'clinic')
 
     sent_count = 0
     for appointment in appointments:
         try:
-            appt_time = appointment.appointment_time
-            appt_target_dt = datetime.combine(target_date, appt_time)
-            now_dt = datetime.combine(target_date, target_hour)
-
-            # Check within 5-minute window
-            diff = abs((appt_target_dt - now_dt).total_seconds())
-            if diff > 300:
+            starts = timezone.make_aware(datetime.combine(appointment.appointment_date, appointment.appointment_time))
+            if not earliest < starts <= latest:
                 continue
 
-            dentist_name = appointment.dentist.user.full_name if hasattr(appointment.dentist, 'user') else str(appointment.dentist)
+            dentist_name = appointment.dentist.full_name
             label = '24 hours' if is_24h else '1 hour'
 
             subject = f'NepalDental Reminder: Appointment in {label}'
             message = (
                 f'Dear {appointment.patient.first_name},\n\n'
-                f'This is a reminder that you have a dental appointment in {label}.\n\n'
+                f'This is a reminder that you have a dental appointment in about {label}.\n'
+                f'{"" if appointment.status == "confirmed" else "The clinic has not confirmed it yet: please call before you travel."}\n'
                 f'Details:\n'
                 f'  Booking Ref: {appointment.booking_reference}\n'
                 f'  Dentist: Dr. {dentist_name}\n'
@@ -66,7 +59,7 @@ def send_appointment_reminders(self, minutes_before: int = 60):
                 message,
                 settings.DEFAULT_FROM_EMAIL,
                 [appointment.patient.email],
-                fail_silently=True,
+                fail_silently=False,
             )
 
             # Update reminder flag
@@ -99,13 +92,18 @@ def send_appointment_confirmation(self, appointment_id: str):
         return
 
     try:
-        dentist_name = appointment.dentist.user.full_name if hasattr(appointment.dentist, 'user') else str(appointment.dentist)
+        dentist_name = appointment.dentist.full_name
         service_name = appointment.service.name if appointment.service else 'General Consultation'
 
-        subject = f'NepalDental: Appointment Confirmed — Ref #{appointment.booking_reference}'
+        confirmed = appointment.status == 'confirmed'
+        subject = f'NepalDental: Appointment {"confirmed" if confirmed else "booking received"} — Ref #{appointment.booking_reference}'
+        opening = (
+            'Your dental appointment is confirmed.' if confirmed else
+            'We have received your booking. It is not confirmed until the clinic confirms it.'
+        )
         message = (
             f'Dear {appointment.patient.first_name},\n\n'
-            f'Your dental appointment has been booked successfully!\n\n'
+            f'{opening}\n\n'
             f'Appointment Details:\n'
             f'  Booking Reference: {appointment.booking_reference}\n'
             f'  Dentist: Dr. {dentist_name}\n'
@@ -124,7 +122,7 @@ def send_appointment_confirmation(self, appointment_id: str):
             message,
             settings.DEFAULT_FROM_EMAIL,
             [appointment.patient.email],
-            fail_silently=True,
+            fail_silently=False,
         )
         logger.info(f'Confirmation sent for {appointment.booking_reference}')
     except Exception as exc:
@@ -163,7 +161,7 @@ def send_cancellation_notification(self, appointment_id: str):
             message,
             settings.DEFAULT_FROM_EMAIL,
             [appointment.patient.email],
-            fail_silently=True,
+            fail_silently=False,
         )
         logger.info(f'Cancellation notification sent for {appointment.booking_reference}')
     except Exception as exc:

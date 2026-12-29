@@ -1,10 +1,8 @@
 """
-NepalDental AI Service
-
-Powered by OpenAI GPT-4o-mini via LangChain.
-Falls back gracefully when dependencies are not installed.
+Answers general dental questions with OpenAI, or with a few fixed replies when OpenAI is not set up.
 """
 import logging
+import re
 import uuid
 from django.conf import settings
 
@@ -18,9 +16,9 @@ DISCLAIMER = (
 SYSTEM_PROMPT = """You are NepalDental AI, a helpful dental health assistant for Nepal.
 You help patients understand symptoms, treatments, and find appropriate dental care.
 
-IMPORTANT: Always add this disclaimer at the end of every response:
-"This AI assistant provides informational guidance only and is not a medical diagnosis.
-Always recommend consulting a licensed dentist for proper diagnosis and treatment."
+Give general information only. Never diagnose, never name a medicine dose, and never promise a result.
+Do not quote prices and do not name clinics or dentists: the website shows those from checked records.
+Do not write a disclaimer, the website adds one.
 
 For emergencies, direct patients to call 102 (Nepal Ambulance) or visit the nearest dental emergency clinic.
 
@@ -28,7 +26,6 @@ You are knowledgeable about:
 - Common dental symptoms: toothache, sensitivity, swelling, bleeding gums, broken teeth
 - Dental procedures common in Nepal: scaling, fillings, root canal, extractions, braces, implants
 - Dental specialists: general dentist, orthodontist, oral surgeon, periodontist, endodontist, pediatric dentist
-- Nepal-specific context: Nepalese Rupee (NPR) pricing, local clinics, available treatments
 - Emergency situations: severe swelling, trauma, knocked-out tooth, abscess
 
 URGENCY CLASSIFICATION (include in your response when symptoms are described):
@@ -38,16 +35,22 @@ URGENCY CLASSIFICATION (include in your response when symptoms are described):
 - EMERGENCY: Facial swelling spreading to neck/eye, difficulty breathing/swallowing,
   knocked-out tooth (within 1 hour window), uncontrolled bleeding — call 102 or go to ER immediately
 
-When assessing urgency, include a line like: "URGENCY: [LOW|MEDIUM|HIGH|EMERGENCY]"
+When symptoms are described, end with one line on its own: "URGENCY: [LOW|MEDIUM|HIGH|EMERGENCY]"
 """
 
-# Urgency keyword mappings for simple extraction
-URGENCY_KEYWORDS = {
-    'emergency': ['emergency', 'severe swelling', 'difficulty breathing', 'knocked out', 'uncontrolled bleeding'],
-    'high': ['high', 'severe pain', 'significant swelling', 'abscess', 'within 24 hours'],
-    'medium': ['medium', 'persistent pain', 'within a week', 'sensitivity to hot'],
-    'low': ['low', 'minor', 'mild discomfort', 'routine'],
-}
+LEVELS = ['low', 'medium', 'high', 'emergency']
+
+# Words in a visitor's own message that always lead to emergency advice, whatever the AI says.
+DANGER_WORDS = [
+    "can't breathe", 'cannot breathe', 'hard to breathe', 'difficulty breathing', 'trouble breathing',
+    "can't swallow", 'cannot swallow', 'difficulty swallowing', 'trouble swallowing',
+    'knocked out', 'bleeding heavily', 'heavy bleeding', 'uncontrolled bleeding', "won't stop bleeding",
+    'severe swelling', 'swelling spreading', 'सास फेर्न', 'धेरै रगत',
+]
+EMERGENCY_REPLY = (
+    'This can be an emergency. Call 102 (ambulance) or go to the nearest hospital emergency department now.'
+)
+URGENCY_LINE = re.compile(r'^[\W_]*urgency[\W_]*(low|medium|high|emergency)\b.*$', re.IGNORECASE | re.MULTILINE)
 
 # Specialization keywords for recommendation extraction
 SPECIALIZATION_MAP = {
@@ -62,21 +65,15 @@ SPECIALIZATION_MAP = {
 }
 
 
-def _extract_urgency(response_text: str) -> str:
-    """Parse urgency level from AI response text."""
-    text_lower = response_text.lower()
-    if 'urgency: emergency' in text_lower:
-        return 'emergency'
-    if 'urgency: high' in text_lower:
-        return 'high'
-    if 'urgency: medium' in text_lower:
-        return 'medium'
-    # Fallback: check keywords
-    for level, keywords in URGENCY_KEYWORDS.items():
-        for kw in keywords:
-            if kw in text_lower:
-                return level
-    return 'low'
+def _is_danger(text: str) -> bool:
+    text = text.lower().replace('\u2019', "'")
+    return any(word in text for word in DANGER_WORDS)
+
+
+def _split_urgency(answer: str) -> tuple:
+    """The answer without its "URGENCY: ..." line, and the level that line gave."""
+    found = URGENCY_LINE.search(answer)
+    return URGENCY_LINE.sub('', answer).strip(), found.group(1).lower() if found else 'low'
 
 
 def _extract_specializations(response_text: str) -> list:
@@ -92,35 +89,27 @@ def _extract_specializations(response_text: str) -> list:
 
 
 class DentalAIService:
-    """
-    Main AI service class that orchestrates conversation management
-    and GPT-4o-mini inference via LangChain.
-    """
+    """Keeps the conversation and asks OpenAI for answers."""
 
     def __init__(self):
-        self._openai_available = False
-        self._langchain_available = False
         self._client = None
-        self._setup()
-
-    def _setup(self):
-        """Try to initialize OpenAI and LangChain clients."""
-        try:
+        if settings.OPENAI_API_KEY:
             import openai
-            openai.api_key = getattr(settings, 'OPENAI_API_KEY', '')
-            self._openai_client = openai.OpenAI(api_key=openai.api_key)
-            self._openai_available = bool(openai.api_key)
-        except ImportError:
-            logger.warning('openai package not installed. Run: pip install openai')
+            self._client = openai.OpenAI(api_key=settings.OPENAI_API_KEY, timeout=45, max_retries=1)
 
+    def _ask(self, messages, max_tokens, temperature):
+        """The AI's answer, or None when OpenAI is not set up or fails."""
+        if not self._client:
+            return None
         try:
-            from langchain_openai import ChatOpenAI
-            from langchain.memory import ConversationBufferWindowMemory
-            self._ChatOpenAI = ChatOpenAI
-            self._Memory = ConversationBufferWindowMemory
-            self._langchain_available = True
-        except ImportError:
-            logger.warning('langchain-openai not installed. Run: pip install langchain-openai')
+            response = self._client.chat.completions.create(
+                model=settings.OPENAI_MODEL, messages=messages, max_tokens=max_tokens, temperature=temperature,
+            )
+            return response.choices[0].message.content
+        except Exception as exc:
+            # The type only: the message can repeat what the visitor wrote.
+            logger.error('OpenAI request failed: %s', type(exc).__name__)
+            return None
 
     def get_or_create_session(self, session_id: str = None, user=None):
         """
@@ -150,18 +139,7 @@ class DentalAIService:
         return conversation, session_id
 
     def chat(self, session_id: str, user_message: str, user=None) -> dict:
-        """
-        Process a user message and return an AI response.
-
-        Returns:
-            {
-                response: str,
-                urgency_level: str,
-                recommendations: {specializations: list, clinics: list},
-                disclaimer: str,
-                session_id: str,
-            }
-        """
+        """Answers one message. `is_ai` is False when the reply is one of the fixed ones."""
         conversation, session_id = self.get_or_create_session(session_id, user)
 
         # Save user message
@@ -175,27 +153,15 @@ class DentalAIService:
             messages.append({'role': msg['role'], 'content': msg['content']})
         messages.append({'role': 'user', 'content': user_message})
 
-        ai_response = ''
-        if self._openai_available:
-            try:
-                response = self._openai_client.chat.completions.create(
-                    model='gpt-4o-mini',
-                    messages=messages,
-                    max_tokens=1024,
-                    temperature=0.7,
-                )
-                ai_response = response.choices[0].message.content
-            except Exception as exc:
-                logger.error(f'OpenAI API error: {exc}')
-                ai_response = self._fallback_response(user_message)
-        else:
-            ai_response = self._fallback_response(user_message)
+        answer = self._ask(messages, max_tokens=1024, temperature=0.4)
+        is_ai = answer is not None
+        ai_response, urgency = _split_urgency(answer if is_ai else self._fallback_response(user_message))
+        if _is_danger(user_message):
+            urgency = 'emergency'
+            if EMERGENCY_REPLY not in ai_response:
+                ai_response = f'{EMERGENCY_REPLY}\n\n{ai_response}'
 
-        # Save assistant message
         conversation.add_message('assistant', ai_response)
-
-        # Extract urgency and specializations
-        urgency = _extract_urgency(ai_response)
         specializations = _extract_specializations(ai_response)
 
         # Get clinic recommendations
@@ -213,15 +179,14 @@ class DentalAIService:
         return {
             'response': ai_response,
             'urgency_level': urgency,
-            'recommendations': {
-                'specializations': specializations,
-                'clinics': clinic_ids,
-            },
+            'is_ai': is_ai,
+            'recommended_specializations': specializations,
+            'recommended_clinics': clinic_ids,
             'disclaimer': DISCLAIMER,
             'session_id': session_id,
         }
 
-    def assess_symptoms(self, symptoms_list: list) -> dict:
+    def assess_symptoms(self, symptoms_list: list, severity: str = 'moderate') -> dict:
         """
         Run a structured symptom assessment and classify urgency.
 
@@ -238,7 +203,7 @@ class DentalAIService:
 
         symptoms_text = ', '.join(symptoms_list)
         prompt = (
-            f'A patient in Nepal reports the following dental symptoms: {symptoms_text}.\n\n'
+            f'A patient in Nepal reports the following dental symptoms: {symptoms_text}. They call it {severity}.\n\n'
             'Please provide:\n'
             '1. A brief assessment of the symptoms\n'
             '2. Urgency level: LOW, MEDIUM, HIGH, or EMERGENCY\n'
@@ -252,27 +217,18 @@ class DentalAIService:
             {'role': 'user', 'content': prompt},
         ]
 
-        assessment_text = ''
-        if self._openai_available:
-            try:
-                response = self._openai_client.chat.completions.create(
-                    model='gpt-4o-mini',
-                    messages=messages,
-                    max_tokens=512,
-                    temperature=0.3,
-                )
-                assessment_text = response.choices[0].message.content
-            except Exception as exc:
-                logger.error(f'OpenAI symptom assessment error: {exc}')
-                assessment_text = self._basic_symptom_assessment(symptoms_list)
-        else:
-            assessment_text = self._basic_symptom_assessment(symptoms_list)
-
-        urgency = _extract_urgency(assessment_text)
+        answer = self._ask(messages, max_tokens=512, temperature=0.3)
+        is_ai = answer is not None
+        assessment_text, urgency = _split_urgency(answer if is_ai else self._basic_symptom_assessment(symptoms_list))
+        if severity == 'severe' and LEVELS.index(urgency) < LEVELS.index('high'):
+            urgency = 'high'
+        if _is_danger(symptoms_text):
+            urgency = 'emergency'
         specialist = _extract_specializations(assessment_text)
 
         return {
             'urgency_level': urgency,
+            'is_ai': is_ai,
             'assessment_text': assessment_text,
             'recommended_action': self._get_recommended_action(urgency),
             'specialist_type': specialist[0] if specialist else 'General Dentistry',
@@ -291,7 +247,7 @@ class DentalAIService:
             from apps.clinics.models import Clinic
             from django.db.models import Q
 
-            qs = Clinic.objects.filter(is_active=True, is_verified=True)
+            qs = Clinic.objects.public().filter(is_verified=True)
 
             if specializations:
                 # Filter clinics that have at least one matching specialization
@@ -312,35 +268,27 @@ class DentalAIService:
             return []
 
     def _fallback_response(self, user_message: str) -> str:
-        """Simple rule-based fallback when OpenAI is unavailable."""
-        msg_lower = user_message.lower()
-
-        if any(w in msg_lower for w in ['emergency', 'severe', 'swelling', 'bleeding heavily', 'can\'t breathe']):
+        """Fixed replies for when OpenAI is unavailable."""
+        text = user_message.lower()
+        if _is_danger(text):
+            return f'{EMERGENCY_REPLY}\n\nURGENCY: EMERGENCY'
+        pain = (
+            'Pain or swelling can have several causes, such as decay, a cracked tooth or an infection. '
+            'See a dentist within 24 hours if it is strong or you have swelling. If swelling spreads, or it is hard '
+            'to breathe or swallow, call 102 (ambulance).\n\nURGENCY: HIGH'
+        )
+        if any(w in text for w in ['severe', 'swelling', 'swollen', 'abscess']):
+            return pain
+        if any(re.search(rf'\b{w}\b', text) for w in ['sensitivity', 'sensitive', 'cold', 'hot']):
             return (
-                'Based on your description, this sounds like a dental emergency. '
-                'Please call 102 (Nepal Ambulance) immediately or go to the nearest hospital emergency department.\n\n'
-                'URGENCY: EMERGENCY\n\n'
-                f'{DISCLAIMER}'
+                'Sensitive teeth can come from worn enamel, gums that have pulled back, or decay. '
+                'A dentist can find the cause. Book a visit within a week if it goes on.\n\nURGENCY: MEDIUM'
             )
-        if any(w in msg_lower for w in ['toothache', 'tooth pain', 'severe pain']):
-            return (
-                'Tooth pain can have several causes including cavities, cracked teeth, or abscesses. '
-                'If the pain is severe and persistent, please see a dentist as soon as possible.\n\n'
-                'URGENCY: HIGH\n\n'
-                f'{DISCLAIMER}'
-            )
-        if any(w in msg_lower for w in ['sensitivity', 'sensitive', 'cold', 'hot']):
-            return (
-                'Tooth sensitivity is often caused by enamel erosion, exposed dentin, or gum recession. '
-                'A dentist can evaluate the cause and recommend treatment such as desensitizing toothpaste or fluoride treatment.\n\n'
-                'URGENCY: MEDIUM\n\n'
-                f'{DISCLAIMER}'
-            )
+        if any(w in text for w in ['toothache', 'pain', 'hurts']):
+            return pain
         return (
-            'Thank you for reaching out to NepalDental AI. For proper dental advice, '
-            'please describe your symptoms in detail. I can help you understand your condition '
-            'and find appropriate dental care in Nepal.\n\n'
-            f'{DISCLAIMER}'
+            'I can only give a few fixed replies right now, and none fits your question. '
+            'The treatment guides and articles on this website may help, or ask a dentist.'
         )
 
     def _basic_symptom_assessment(self, symptoms: list) -> str:
@@ -369,8 +317,7 @@ class DentalAIService:
         return (
             f'Symptoms reported: {symptoms_text}.\n\n'
             f'URGENCY: {urgency}\n\n'
-            f'Recommended action: {self._get_recommended_action(urgency.lower())}\n\n'
-            f'{DISCLAIMER}'
+            f'Recommended action: {self._get_recommended_action(urgency.lower())}'
         )
 
     def _get_recommended_action(self, urgency_level: str) -> str:

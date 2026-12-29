@@ -22,9 +22,7 @@ class DentistBriefSerializer(serializers.Serializer):
     specialization = serializers.CharField(source='specialization', default='')
 
     def get_full_name(self, obj):
-        if hasattr(obj, 'user'):
-            return obj.user.full_name
-        return str(obj)
+        return obj.full_name
 
 
 class ClinicBriefSerializer(serializers.Serializer):
@@ -45,16 +43,27 @@ class AppointmentCreateSerializer(serializers.ModelSerializer):
         fields = [
             'dentist', 'clinic', 'service',
             'appointment_date', 'appointment_time', 'duration_minutes',
-            'notes', 'chief_complaint', 'is_emergency', 'amount',
+            'notes', 'chief_complaint', 'is_emergency',
         ]
 
     def validate(self, data):
         dentist = data.get('dentist')
+        clinic, service = data.get('clinic'), data.get('service')
+        if not (clinic.is_public and clinic.owner_id and clinic.accepts_online_requests):
+            raise serializers.ValidationError(
+                'This clinic does not take online bookings here. Send it an appointment request instead.'
+            )
+        if dentist.clinic_id != clinic.pk:
+            raise serializers.ValidationError('This dentist does not work at the chosen clinic.')
+        if service and service.clinic_id != clinic.pk:
+            raise serializers.ValidationError('This service is not offered by the chosen clinic.')
+        # The price comes from the clinic's own service, never from the visitor.
+        data['amount'] = (service.price_min if service else None) or 0
         appointment_date = data.get('appointment_date')
         appointment_time = data.get('appointment_time')
         duration = data.get('duration_minutes', 30)
 
-        if appointment_date < timezone.now().date():
+        if appointment_date < timezone.localdate():
             raise serializers.ValidationError('Appointment date cannot be in the past.')
 
         # Calculate end time
@@ -129,7 +138,7 @@ class AppointmentListSerializer(serializers.ModelSerializer):
 
     def get_dentist_name(self, obj):
         if obj.dentist and hasattr(obj.dentist, 'user'):
-            return obj.dentist.user.full_name
+            return obj.dentist.full_name
         return str(obj.dentist)
 
     def get_clinic_name(self, obj):
@@ -167,12 +176,12 @@ class AppointmentDetailSerializer(serializers.ModelSerializer):
 
     def get_dentist_name(self, obj):
         if obj.dentist and hasattr(obj.dentist, 'user'):
-            return obj.dentist.user.full_name
+            return obj.dentist.full_name
         return str(obj.dentist)
 
     def get_clinic_address(self, obj):
         if obj.clinic:
-            return getattr(obj.clinic, 'address', '') or getattr(obj.clinic, 'location', '')
+            return obj.clinic.address or obj.clinic.city or ''
         return ''
 
     def get_service_name(self, obj):
@@ -188,6 +197,12 @@ class AppointmentUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Appointment
         fields = ['status', 'dentist_notes', 'payment_status', 'amount']
+
+    def validate(self, data):
+        request = self.context.get('request')
+        if request and request.user.role == 'patient' and not request.user.is_platform_admin and set(data) - {'status'}:
+            raise serializers.ValidationError('Patients can only cancel appointments.')
+        return data
 
     def validate_status(self, value):
         allowed = ['confirmed', 'in_progress', 'completed', 'no_show']
@@ -234,7 +249,7 @@ class WaitlistSerializer(serializers.ModelSerializer):
 
     def get_dentist_name(self, obj):
         if obj.dentist and hasattr(obj.dentist, 'user'):
-            return obj.dentist.user.full_name
+            return obj.dentist.full_name
         return ''
 
     def create(self, validated_data):

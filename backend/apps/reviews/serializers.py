@@ -78,6 +78,12 @@ class ReviewCreateSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
 
 
+class ReviewUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Review
+        fields = ['rating', 'title', 'body', 'pros', 'cons']
+
+
 class ReviewListSerializer(serializers.ModelSerializer):
     patient = PatientBriefSerializer(read_only=True)
     clinic_name = serializers.CharField(source='clinic.name', read_only=True)

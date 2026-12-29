@@ -182,7 +182,7 @@ function VerifyOTPContent() {
 
           {/* Resend */}
           <div className="mt-5 text-center">
-            <p className="text-sm text-gray-500 mb-2">Didn't receive the code?</p>
+            <p className="text-sm text-gray-500 mb-2">Didn’t receive the code?</p>
             <button
               onClick={handleResend}
               disabled={cooldown > 0 || isResending}

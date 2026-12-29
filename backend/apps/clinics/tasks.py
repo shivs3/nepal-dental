@@ -2,33 +2,31 @@ import logging
 from celery import shared_task
 from django.core.mail import send_mail
 from django.conf import settings
-from django.db.models import Avg
+from django.db.models import Avg, Count
 
 logger = logging.getLogger(__name__)
 
 
+def refresh_clinic_rating(clinic_id):
+    """Recalculate one clinic's rating from its approved reviews."""
+    from apps.reviews.models import Review
+    from .models import Clinic
+    totals = Review.objects.filter(
+        clinic_id=clinic_id, is_approved=True, deleted_at__isnull=True,
+    ).aggregate(count=Count('id'), avg=Avg('rating'))
+    Clinic.objects.filter(pk=clinic_id).update(
+        total_reviews=totals['count'], average_rating=round(totals['avg'] or 0, 2),
+    )
+
+
 @shared_task
 def update_clinic_ratings():
-    """Recalculate average_rating and total_reviews for all clinics from their review records."""
     from .models import Clinic
-    try:
-        from apps.reviews.models import Review
-    except ImportError:
-        logger.warning('update_clinic_ratings: reviews app not found, skipping.')
-        return
-
-    updated = 0
-    for clinic in Clinic.objects.filter(is_active=True):
-        reviews = Review.objects.filter(clinic=clinic, is_active=True)
-        count = reviews.count()
-        avg = reviews.aggregate(avg=Avg('rating'))['avg'] or 0.0
-        clinic.total_reviews = count
-        clinic.average_rating = round(avg, 2)
-        clinic.save(update_fields=['total_reviews', 'average_rating', 'updated_at'])
-        updated += 1
-
-    logger.info('update_clinic_ratings: updated %d clinics.', updated)
-    return updated
+    ids = list(Clinic.objects.filter(is_active=True).values_list('pk', flat=True))
+    for clinic_id in ids:
+        refresh_clinic_rating(clinic_id)
+    logger.info('update_clinic_ratings: updated %d clinics.', len(ids))
+    return len(ids)
 
 
 @shared_task(bind=True, max_retries=3, default_retry_delay=60)
@@ -39,6 +37,8 @@ def send_clinic_verification_email(self, clinic_id: str, verification_status: st
         clinic = Clinic.objects.select_related('owner').get(id=clinic_id)
     except Clinic.DoesNotExist:
         logger.error('send_clinic_verification_email: clinic %s not found', clinic_id)
+        return
+    if clinic.owner is None:
         return
 
     status_display = {
@@ -52,7 +52,7 @@ def send_clinic_verification_email(self, clinic_id: str, verification_status: st
         body = (
             f'Dear {clinic.owner.first_name},\n\n'
             f'Great news! Your clinic "{clinic.name}" has been verified on NepalDental.com.\n\n'
-            f'Patients can now discover and book appointments with your clinic.\n\n'
+            f'Your listing now shows the verified badge. You can keep its details, hours and prices up to date from your account.\n\n'
             f'— The NepalDental Team'
         )
     elif verification_status == 'rejected':

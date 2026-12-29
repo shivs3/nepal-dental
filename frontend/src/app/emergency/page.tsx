@@ -1,188 +1,70 @@
-'use client';
-import { useState } from 'react';
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Zap, MapPin, Phone, Clock, AlertTriangle, Loader2, CheckCircle2 } from 'lucide-react';
-import toast from 'react-hot-toast';
-import { api } from '@/lib/api';
+import { Phone } from 'lucide-react';
+import ClinicCard from '@/components/clinic/ClinicCard';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
+import { getPage, optional, searchClinics } from '@/lib/server';
 
-const schema = z.object({
-  patient_name: z.string().min(2, 'Name required'),
-  patient_phone: z.string().min(10, 'Valid phone required'),
-  description: z.string().min(10, 'Please describe your emergency (10+ characters)'),
-  location_text: z.string().min(3, 'Location required'),
-  urgency_level: z.enum(['critical', 'high', 'medium']),
+interface EmergencyClinic {
+  id: number; clinic_slug: string; clinic_name: string; clinic_city: string; clinic_address: string;
+  clinic_phone: string; emergency_phone: string; is_24_hours: boolean;
+}
+
+export const generateMetadata = async (): Promise<Metadata> => pageMeta({
+  title: 'Dental Emergency in Nepal: What to Do and Who to Call', path: '/emergency',
+  description: 'When a dental problem needs hospital care, what to do first, and clinics in Nepal that say they see dental emergencies.',
 });
-type FormData = z.infer<typeof schema>;
 
-const URGENCY_OPTIONS = [
-  { value: 'critical', label: '🚨 Critical — Severe pain / knocked-out tooth', color: 'border-red-400 bg-red-50 text-red-700' },
-  { value: 'high', label: '🔶 High — Broken tooth / severe swelling', color: 'border-orange-400 bg-orange-50 text-orange-700' },
-  { value: 'medium', label: '⚠ Moderate — Toothache / bleeding gums', color: 'border-yellow-400 bg-yellow-50 text-yellow-700' },
-];
-
-export default function EmergencyPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [nearestClinics, setNearestClinics] = useState<any[]>([]);
-
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: { urgency_level: 'high' },
-  });
-  const urgency = watch('urgency_level');
-
-  const mutation = useMutation({
-    mutationFn: (data: FormData) => api.emergency.create(data),
-    onSuccess: (res) => {
-      setNearestClinics(res.data.data?.nearest_clinics ?? []);
-      setSubmitted(true);
-    },
-    onError: () => toast.error('Failed to submit. Please call 102 directly.'),
-  });
-
-  const { data: emergencyClinics } = useQuery({
-    queryKey: ['emergency-clinics'],
-    queryFn: () => api.emergency.clinics().then(r => r.data.data?.results ?? r.data.data ?? []),
-    staleTime: 300000,
-  });
-
+export default async function EmergencyPage() {
+  const [lines, listed] = await Promise.all([
+    optional(getPage<EmergencyClinic>('/emergency/clinics/'), null),
+    optional(searchClinics({ emergency: 1, page_size: 6 }, 300), null),
+  ]);
+  const clinics = listed?.results ?? [];
+  const direct = lines?.results ?? [];
   return (
-    <div className="min-h-screen bg-red-50/30 pt-8 pb-20">
-      <div className="max-w-4xl mx-auto px-4">
-        {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-red-100 text-red-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
-            </span>
-            Dental Emergency Line
-          </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-3">Emergency Dental Care</h1>
-          <p className="text-gray-600 text-lg">
-            Get immediate help from verified emergency dental clinics across Nepal
-          </p>
-          <a href="tel:102" className="mt-4 inline-flex items-center gap-2 bg-red-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg hover:bg-red-700 transition-colors shadow-lg">
-            <Phone className="w-5 h-5" /> Call 102 Now
-          </a>
-        </motion.div>
-
-        {!submitted ? (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <div className="bg-white rounded-2xl shadow-card border border-gray-100 p-8">
-              <h2 className="text-xl font-bold text-gray-900 mb-6">Request Emergency Clinic</h2>
-              <form onSubmit={handleSubmit(d => mutation.mutate(d))} className="space-y-5">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Urgency Level *</label>
-                  <div className="space-y-3">
-                    {URGENCY_OPTIONS.map(opt => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setValue('urgency_level', opt.value as any)}
-                        className={`w-full text-left px-4 py-3.5 rounded-xl border-2 transition-all font-medium text-sm ${
-                          urgency === opt.value ? opt.color + ' border-2' : 'border-gray-200 text-gray-700 hover:border-gray-300'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Name *</label>
-                    <input {...register('patient_name')} placeholder="Ramesh Shrestha"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-400 text-sm" />
-                    {errors.patient_name && <p className="mt-1 text-xs text-red-500">{errors.patient_name.message}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number *</label>
-                    <input {...register('patient_phone')} type="tel" placeholder="+977 98XXXXXXXX"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-400 text-sm" />
-                    {errors.patient_phone && <p className="mt-1 text-xs text-red-500">{errors.patient_phone.message}</p>}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Location *</label>
-                  <input {...register('location_text')} placeholder="e.g. Thamel, Kathmandu / near Boudha"
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-400 text-sm" />
-                  {errors.location_text && <p className="mt-1 text-xs text-red-500">{errors.location_text.message}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Describe your emergency *</label>
-                  <textarea {...register('description')} rows={3}
-                    placeholder="e.g. Severe toothache since last night, pain spreading to jaw..."
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-400 text-sm resize-none" />
-                  {errors.description && <p className="mt-1 text-xs text-red-500">{errors.description.message}</p>}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={mutation.isPending}
-                  className="w-full flex items-center justify-center gap-2 bg-red-600 text-white font-bold py-4 rounded-xl hover:bg-red-700 disabled:opacity-60 transition-colors text-lg shadow-lg"
-                >
-                  {mutation.isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5" />}
-                  Find Emergency Clinic Now
-                </button>
-              </form>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-2xl shadow-card border border-gray-100 p-8 text-center">
-            <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Emergency Request Submitted!</h2>
-            <p className="text-gray-600 mb-8">Nearby emergency clinics have been notified. Here are the closest ones:</p>
-            <div className="space-y-4 text-left">
-              {nearestClinics.map((clinic: any) => (
-                <Link key={clinic.id} href={`/clinics/${clinic.slug}`}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-gray-200 hover:border-red-300 hover:bg-red-50 transition-all">
-                  <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏥</div>
-                  <div className="flex-1">
-                    <p className="font-bold text-gray-900">{clinic.name}</p>
-                    <p className="text-sm text-gray-600">{clinic.address}</p>
-                    {clinic.phone && <p className="text-sm text-red-600 font-medium mt-1">📞 {clinic.phone}</p>}
-                  </div>
-                </Link>
-              ))}
-            </div>
-            {!nearestClinics.length && (
-              <p className="text-gray-500">We're finding the nearest clinic. Please call 102 if you need immediate help.</p>
-            )}
-          </motion.div>
+    <div className="container-page">
+      <Breadcrumbs items={[{ name: 'Dental emergency', href: '/emergency' }]} />
+      <h1 className="section-heading">Dental emergency</h1>
+      <section className="rounded-2xl border border-red-200 bg-red-50 p-6">
+        <h2 className="text-xl font-bold text-red-800">Go to a hospital now if there is</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-gray-800">
+          <li>trouble breathing or swallowing</li>
+          <li>swelling that is spreading to the eye, neck or floor of the mouth</li>
+          <li>bleeding that does not stop with firm pressure</li>
+          <li>a head injury, or a jaw that may be broken</li>
+          <li>fever with swelling in the face, and feeling very unwell</li>
+        </ul>
+        <a href="tel:102" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-700 px-6 py-3 font-semibold text-white hover:bg-red-800"><Phone className="h-5 w-5" aria-hidden /> Call 102 for an ambulance</a>
+      </section>
+      <section className="mt-10 max-w-3xl">
+        <h2 className="section-heading">A knocked-out adult tooth</h2>
+        <p className="text-gray-700">Hold it by the white part, not the root. If it is dirty, rinse it briefly in milk or clean water. Put it back in its place if you can, or keep it in milk, and see a dentist at once. Do not put a baby tooth back.</p>
+        <p className="mt-4"><Link className="text-link" href="/blog/dental-emergency-what-to-do">Read the full guide, with its sources</Link></p>
+      </section>
+      <section className="mt-10">
+        <h2 className="section-heading">Clinics that say they see emergencies</h2>
+        <p className="mb-5 text-gray-700">Call before you travel. We cannot promise that a clinic is open or can see you now.</p>
+        {direct.length > 0 && (
+          <ul className="mb-6 grid gap-4 md:grid-cols-2">
+            {direct.map((item) => {
+              const phone = item.emergency_phone || item.clinic_phone;
+              return (
+                <li key={item.id} className="card p-5">
+                  <Link className="text-link font-semibold" href={`/clinics/${item.clinic_slug}`}>{item.clinic_name}</Link>
+                  <p className="text-sm text-gray-600">{[item.clinic_address, item.clinic_city].filter(Boolean).join(', ')}{item.is_24_hours && '. States it is open 24 hours.'}</p>
+                  {phone && <a className="btn-primary mt-3 !px-4 !py-2 text-sm" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>Call {phone}</a>}
+                </li>
+              );
+            })}
+          </ul>
         )}
-
-        {/* Emergency Clinics List */}
-        {!submitted && (
-          <div className="mt-10">
-            <h2 className="text-xl font-bold text-gray-900 mb-5">Emergency Clinics Near You</h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {(emergencyClinics ?? []).slice(0, 6).map((clinic: any) => (
-                <Link key={clinic.id} href={`/clinics/${clinic.slug}`}
-                  className="bg-white rounded-2xl border border-gray-200 hover:border-red-300 shadow-card p-5 flex items-start gap-4 transition-all hover:shadow-hover-card">
-                  <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏥</div>
-                  <div className="min-w-0">
-                    <p className="font-bold text-gray-900 truncate">{clinic.name}</p>
-                    <p className="text-sm text-gray-500 flex items-center gap-1 mt-1"><MapPin className="w-3.5 h-3.5" />{clinic.city}</p>
-                    <div className="flex items-center gap-3 mt-2">
-                      <span className="flex items-center gap-1 text-xs text-red-600 font-medium bg-red-50 px-2.5 py-1 rounded-full"><Zap className="w-3 h-3" /> Emergency</span>
-                      {clinic.phone && <span className="text-xs text-gray-600">{clinic.phone}</span>}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+        {clinics.length > 0
+          ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{clinics.map((clinic) => <ClinicCard key={clinic.id} clinic={clinic} />)}</div>
+          : direct.length === 0 && <p className="card p-6 text-gray-700">No clinic has told us that it sees emergencies yet. Try a clinic that is open now, or a hospital.</p>}
+        <div className="mt-6"><Link className="btn-secondary !px-5 !py-2 text-sm" href="/clinics?open_now=1">Clinics open now</Link></div>
+      </section>
     </div>
   );
 }

@@ -2,26 +2,52 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from 'next-themes';
 import {
   Search, Menu, X, Sun, Moon, AlertCircle, ChevronDown,
-  User, Calendar, LogOut, Settings, Bell, Stethoscope,
+  User, Calendar, LogOut, Settings, Bell, Stethoscope, Heart, Building2,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/auth';
 import { cn, getInitials } from '@/lib/utils';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/clinics', label: 'Clinics' },
-  { href: '/dentists', label: 'Dentists' },
-  { href: '/ai-assistant', label: 'AI Assistant', badge: 'AI' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/clinics', label: 'Find Clinics' },
+  { href: '/treatments', label: 'Treatments' },
+  { href: '/dentists', label: 'Find Dentists' },
+  { href: '/dental-cost-guide', label: 'Cost Guide' },
+  { href: '/blog', label: 'Dental Health Blog' },
+  { href: '/for-clinics', label: 'For Clinics' },
 ];
+
+// Shown in the mobile menu; the footer carries them on wide screens.
+const MORE_LINKS = [
+  { href: '/ai-assistant', label: 'AI Assistant' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const ACCOUNT_LINKS = {
+  patient: [
+    { href: '/dashboard/patient', label: 'My account', icon: User },
+    { href: '/dashboard/patient/appointments', label: 'Appointments', icon: Calendar },
+    { href: '/dashboard/patient/saved', label: 'Saved clinics', icon: Heart },
+    { href: '/dashboard/patient/notifications', label: 'Notifications', icon: Bell },
+    { href: '/dashboard/patient/settings', label: 'Settings', icon: Settings },
+  ],
+  clinic: [
+    { href: '/dashboard/clinic', label: 'Clinic dashboard', icon: Building2 },
+    { href: '/dashboard/clinic/requests', label: 'Appointment requests', icon: Calendar },
+    { href: '/dashboard/patient/notifications', label: 'Notifications', icon: Bell },
+    { href: '/dashboard/patient/settings', label: 'Settings', icon: Settings },
+  ],
+};
 
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const { user, isAuthenticated, logout } = useAuthStore();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -35,11 +61,20 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // The saved sign-in is only known in the browser, so the first paint shows none.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const signedIn = ready && isAuthenticated && user;
+  const accountLinks = user?.role === 'clinic_owner' ? ACCOUNT_LINKS.clinic : ACCOUNT_LINKS.patient;
+  const isDark = ready && theme === 'dark';
+  const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(`/clinics?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
+      setIsMobileOpen(false);
     }
   };
 
@@ -71,41 +106,32 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden xl:flex items-center">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-3 py-2 text-sm font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-primary-50 transition-all duration-200 flex items-center gap-1.5"
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+                className={cn(
+                  'px-2 2xl:px-2.5 py-2 text-sm font-medium rounded-lg whitespace-nowrap hover:bg-primary-50 hover:text-primary-700',
+                  isCurrent(link.href) ? 'text-primary-700' : 'text-gray-700',
+                )}
               >
                 {link.label}
-                {link.badge && (
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-700">
-                    {link.badge}
-                  </span>
-                )}
               </Link>
             ))}
           </nav>
 
           {/* Desktop Right */}
-          <div className="hidden lg:flex items-center gap-3">
-            {/* Quick Search */}
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search clinics, dentists..."
-                className="w-52 pl-9 pr-4 py-2 text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400 bg-gray-50 text-gray-800 placeholder-gray-400 transition-all duration-200 focus:w-64 focus:bg-white"
-              />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
-            </form>
+          <div className="hidden xl:flex items-center gap-2">
+            <Link href="/clinics" className="p-2 rounded-xl text-gray-600 hover:text-primary-700 hover:bg-primary-50" aria-label="Search clinics">
+              <Search className="w-4 h-4" />
+            </Link>
 
             {/* Emergency */}
             <Link
               href="/emergency"
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white bg-red-500 hover:bg-red-600 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
             >
               <AlertCircle className="w-3.5 h-3.5" />
               Emergency
@@ -113,18 +139,20 @@ export default function Navbar() {
 
             {/* Theme Toggle */}
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
               className="p-2 rounded-xl text-gray-500 hover:text-primary-600 hover:bg-primary-50 transition-all duration-200"
-              aria-label="Toggle theme"
+              aria-label={isDark ? 'Use light colours' : 'Use dark colours'}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {/* Auth */}
-            {isAuthenticated && user ? (
+            {signedIn ? (
               <div className="relative">
                 <button
                   onClick={() => setIsUserDropOpen(!isUserDropOpen)}
+                  aria-expanded={isUserDropOpen}
+                  aria-label="Your account"
                   className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-primary-100 hover:border-primary-300 hover:bg-primary-50 transition-all duration-200"
                 >
                   <div className="w-7 h-7 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold">
@@ -147,40 +175,22 @@ export default function Navbar() {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: -8 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-soft-lg border border-gray-100 py-2 z-50"
+                      className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-soft-lg border border-gray-100 py-2 z-50"
                     >
                       <div className="px-4 py-2 border-b border-gray-50 mb-1">
                         <p className="text-sm font-semibold text-gray-800 truncate">{user.full_name}</p>
                         <p className="text-xs text-gray-400 truncate">{user.email}</p>
                       </div>
-                      <Link
-                        href="/dashboard/patient"
-                        onClick={() => setIsUserDropOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                      >
-                        <User className="w-4 h-4" /> My Profile
-                      </Link>
-                      <Link
-                        href="/dashboard/patient/appointments"
-                        onClick={() => setIsUserDropOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                      >
-                        <Calendar className="w-4 h-4" /> Appointments
-                      </Link>
-                      <Link
-                        href="/dashboard/patient/notifications"
-                        onClick={() => setIsUserDropOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                      >
-                        <Bell className="w-4 h-4" /> Notifications
-                      </Link>
-                      <Link
-                        href="/dashboard/patient/settings"
-                        onClick={() => setIsUserDropOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                      >
-                        <Settings className="w-4 h-4" /> Settings
-                      </Link>
+                      {accountLinks.map(({ href, label, icon: Icon }) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          onClick={() => setIsUserDropOpen(false)}
+                          className="flex items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700"
+                        >
+                          <Icon className="w-4 h-4" /> {label}
+                        </Link>
+                      ))}
                       <div className="border-t border-gray-50 mt-1 pt-1">
                         <button
                           onClick={handleLogout}
@@ -203,7 +213,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   href="/register"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                  className="px-4 py-2 text-sm font-semibold text-white bg-primary-700 hover:bg-primary-800 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                 >
                   Register
                 </Link>
@@ -212,17 +222,18 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <Link
               href="/emergency"
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors"
             >
-              <AlertCircle className="w-3.5 h-3.5" /> SOS
+              <AlertCircle className="w-3.5 h-3.5" /> Emergency
             </Link>
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               className="p-2 rounded-xl text-gray-600 hover:bg-primary-50 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileOpen}
             >
               {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -238,7 +249,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden bg-white border-t border-primary-50 shadow-soft-lg"
+            className="xl:hidden overflow-y-auto max-h-[calc(100vh-4rem)] bg-white border-t border-primary-50 shadow-soft-lg"
           >
             <div className="px-4 py-4 space-y-1">
               {/* Mobile Search */}
@@ -247,36 +258,27 @@ export default function Navbar() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search clinics, dentists..."
+                  placeholder="Clinic, treatment or place"
+                  aria-label="Search clinics"
                   className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-300 bg-gray-50"
                 />
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               </form>
 
-              {NAV_LINKS.map((link, i) => (
-                <motion.div
+              {[...NAV_LINKS, ...MORE_LINKS].map((link) => (
+                <Link
                   key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  href={link.href}
+                  onClick={() => setIsMobileOpen(false)}
+                  aria-current={isCurrent(link.href) ? 'page' : undefined}
+                  className="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-primary-700 hover:bg-primary-50 rounded-xl"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsMobileOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition-colors"
-                  >
-                    <span>{link.label}</span>
-                    {link.badge && (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-700">
-                        {link.badge}
-                      </span>
-                    )}
-                  </Link>
-                </motion.div>
+                  {link.label}
+                </Link>
               ))}
 
               <div className="pt-3 border-t border-gray-100 mt-3 space-y-2">
-                {isAuthenticated && user ? (
+                {signedIn ? (
                   <>
                     <div className="flex items-center gap-3 px-4 py-3 bg-primary-50 rounded-xl">
                       <div className="w-9 h-9 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-bold">
@@ -284,11 +286,12 @@ export default function Navbar() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-gray-800">{user.full_name}</p>
-                        <p className="text-xs text-gray-400">{user.role}</p>
+                        <p className="text-xs text-gray-400">{user.email}</p>
                       </div>
                     </div>
-                    <Link href="/dashboard/patient" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-sm text-gray-600 hover:bg-primary-50 rounded-xl">My Profile</Link>
-                    <Link href="/dashboard/patient/appointments" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-sm text-gray-600 hover:bg-primary-50 rounded-xl">Appointments</Link>
+                    {accountLinks.map(({ href, label }) => (
+                      <Link key={href} href={href} onClick={() => setIsMobileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-primary-50 rounded-xl">{label}</Link>
+                    ))}
                     <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 rounded-xl">Logout</button>
                   </>
                 ) : (
@@ -303,18 +306,18 @@ export default function Navbar() {
                     <Link
                       href="/register"
                       onClick={() => setIsMobileOpen(false)}
-                      className="flex-1 text-center px-4 py-2.5 text-sm font-semibold bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors"
+                      className="flex-1 text-center px-4 py-2.5 text-sm font-semibold bg-primary-700 text-white rounded-xl hover:bg-primary-800 transition-colors"
                     >
                       Register
                     </Link>
                   </div>
                 )}
                 <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  onClick={() => setTheme(isDark ? 'light' : 'dark')}
                   className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-600 hover:bg-primary-50 rounded-xl transition-colors"
                 >
-                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                  {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                  {isDark ? 'Light Mode' : 'Dark Mode'}
                 </button>
               </div>
             </div>

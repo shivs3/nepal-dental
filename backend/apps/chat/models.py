@@ -3,6 +3,7 @@ from django.db import models
 from django.utils import timezone
 from utils.models import TimestampedModel
 from apps.accounts.models import User
+from utils.private_files import private_storage
 
 
 class ChatRoom(TimestampedModel):
@@ -52,7 +53,7 @@ class ChatMessage(TimestampedModel):
     sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_messages')
     message_type = models.CharField(max_length=10, choices=MESSAGE_TYPE_CHOICES, default='text')
     content = models.TextField(blank=True)
-    file = models.FileField(upload_to='chat/files/', null=True, blank=True)
+    file = models.FileField(upload_to='chat/files/', storage=private_storage, null=True, blank=True)
     is_read = models.BooleanField(default=False)
     read_at = models.DateTimeField(null=True, blank=True)
 

@@ -1,4 +1,6 @@
-from django.db.models import Q, F
+import uuid
+
+from django.db.models import Count, F, Q
 from django.utils import timezone
 from rest_framework import viewsets, generics, status
 from rest_framework.decorators import action
@@ -17,7 +19,7 @@ class IsStaffOrAdmin(IsAuthenticated):
     def has_permission(self, request, view):
         return (
             super().has_permission(request, view) and
-            (request.user.is_staff or getattr(request.user, 'role', '') == 'admin')
+            request.user.is_platform_admin
         )
 
 
@@ -31,7 +33,8 @@ class BlogCategoryViewSet(viewsets.ModelViewSet):
         return [IsStaffOrAdmin()]
 
     def list(self, request, *args, **kwargs):
-        qs = self.get_queryset().filter(is_active=True)
+        public = Q(posts__in=BlogPost.objects.public())
+        qs = self.get_queryset().filter(is_active=True).annotate(n_posts=Count('posts', filter=public))
         serializer = self.get_serializer(qs, many=True)
         return Response({'success': True, 'data': serializer.data})
 
@@ -57,8 +60,8 @@ class BlogPostViewSet(viewsets.ModelViewSet):
         user = self.request.user
 
         # Non-staff only see published posts
-        if not (user.is_authenticated and (user.is_staff or getattr(user, 'role', '') == 'admin')):
-            qs = qs.filter(status='published')
+        if not (user.is_authenticated and user.is_platform_admin):
+            qs = qs.public()
 
         # Filters
         category = self.request.query_params.get('category')
@@ -70,7 +73,7 @@ class BlogPostViewSet(viewsets.ModelViewSet):
             qs = qs.filter(category__slug=category)
         if tag:
             qs = qs.filter(tags__contains=[tag])
-        if status_filter and (user.is_authenticated and user.is_staff):
+        if status_filter and (user.is_authenticated and user.is_platform_admin):
             qs = qs.filter(status=status_filter)
         if search:
             qs = qs.filter(
@@ -80,6 +83,17 @@ class BlogPostViewSet(viewsets.ModelViewSet):
             )
 
         return qs.order_by('-published_at', '-created_at')
+
+    def get_object(self):
+        """Public links use the slug; the admin API uses the id."""
+        value = self.kwargs['pk']
+        try:
+            lookup = {'pk': uuid.UUID(value)}
+        except ValueError:
+            lookup = {'slug': value}
+        post = get_object_or_404(self.get_queryset(), **lookup)
+        self.check_object_permissions(self.request, post)
+        return post
 
     def list(self, request, *args, **kwargs):
         qs = self.get_queryset()
@@ -117,17 +131,18 @@ class BlogPostViewSet(viewsets.ModelViewSet):
         data = serializer.validated_data
         if data.get('status') == 'published' and not instance.published_at:
             data['published_at'] = timezone.now()
+        serializer.instance._changed_by = request.user
         post = serializer.save()
         return Response({'success': True, 'data': BlogPostDetailSerializer(post, context={'request': request}).data})
 
     @action(detail=True, methods=['post'], url_path='increment-views', permission_classes=[AllowAny])
     def increment_views(self, request, pk=None):
-        BlogPost.objects.filter(pk=pk).update(views_count=F('views_count') + 1)
+        BlogPost.objects.filter(pk=self.get_object().pk).update(views_count=F('views_count') + 1)
         return Response({'success': True, 'message': 'View count incremented.'})
 
     @action(detail=False, methods=['get'], url_path='by-slug/(?P<slug>[^/.]+)', permission_classes=[AllowAny])
     def by_slug(self, request, slug=None):
-        post = get_object_or_404(BlogPost, slug=slug, status='published')
+        post = get_object_or_404(BlogPost.objects.public(), slug=slug)
         serializer = BlogPostDetailSerializer(post, context={'request': request})
         return Response({'success': True, 'data': serializer.data})
 
@@ -149,7 +164,7 @@ class BlogCommentViewSet(viewsets.ModelViewSet):
             qs = qs.filter(post_id=post_id)
         # Non-admins only see approved comments
         user = self.request.user
-        if not (user.is_authenticated and (user.is_staff or getattr(user, 'role', '') == 'admin')):
+        if not (user.is_authenticated and user.is_platform_admin):
             qs = qs.filter(is_approved=True)
         return qs.order_by('created_at')
 
@@ -183,74 +198,16 @@ class BlogCommentViewSet(viewsets.ModelViewSet):
 
 
 class SEOPageView(generics.RetrieveAPIView):
+    """Kept for existing API clients. The content now comes from the editable treatment pages."""
     permission_classes = [AllowAny]
-
-    DENTAL_PAGES = {
-        'dental-implants': {
-            'title': 'Dental Implants in Nepal | NepalDental',
-            'description': 'Get affordable dental implants in Nepal. Find top-rated clinics and dentists offering permanent tooth replacement solutions.',
-            'keywords': 'dental implants Nepal, tooth implant Kathmandu, affordable implants Nepal',
-            'schema': {
-                '@context': 'https://schema.org',
-                '@type': 'MedicalProcedure',
-                'name': 'Dental Implants',
-                'description': 'Permanent artificial tooth roots placed into your jawbone.',
-                'bodyLocation': 'Mouth',
-                'procedureType': 'Surgical',
-            }
-        },
-        'teeth-whitening': {
-            'title': 'Teeth Whitening in Nepal | NepalDental',
-            'description': 'Professional teeth whitening services in Nepal. Get a brighter smile at the best dental clinics.',
-            'keywords': 'teeth whitening Nepal, dental bleaching Kathmandu, smile makeover Nepal',
-            'schema': {
-                '@context': 'https://schema.org',
-                '@type': 'MedicalProcedure',
-                'name': 'Teeth Whitening',
-                'description': 'Professional dental whitening treatment for a brighter smile.',
-                'bodyLocation': 'Teeth',
-                'procedureType': 'Non-Surgical',
-            }
-        },
-        'root-canal': {
-            'title': 'Root Canal Treatment in Nepal | NepalDental',
-            'description': 'Find experienced endodontists for root canal treatment in Nepal. Painless procedures at affordable prices.',
-            'keywords': 'root canal Nepal, endodontics Kathmandu, root canal treatment cost Nepal',
-            'schema': {
-                '@context': 'https://schema.org',
-                '@type': 'MedicalProcedure',
-                'name': 'Root Canal Treatment',
-                'description': 'Endodontic treatment to remove infected pulp and save the tooth.',
-                'bodyLocation': 'Teeth',
-                'procedureType': 'Surgical',
-            }
-        },
-        'orthodontics': {
-            'title': 'Braces & Orthodontics in Nepal | NepalDental',
-            'description': 'Find orthodontists in Nepal for braces, Invisalign, and teeth straightening. Compare prices and clinics.',
-            'keywords': 'braces Nepal, orthodontics Kathmandu, Invisalign Nepal, teeth straightening',
-            'schema': {
-                '@context': 'https://schema.org',
-                '@type': 'MedicalSpecialty',
-                'name': 'Orthodontics',
-                'description': 'Dental specialty focused on correcting teeth and jaw alignment.',
-            }
-        },
-    }
+    SLUGS = {'orthodontics': 'braces', 'root-canal': 'root-canal-treatment'}
 
     def get(self, request, page_slug=None):
-        page_data = self.DENTAL_PAGES.get(page_slug)
-        if not page_data:
-            return Response({'success': False, 'error': 'SEO page not found.'}, status=404)
-
-        return Response({
-            'success': True,
-            'data': {
-                'slug': page_slug,
-                'title': page_data['title'],
-                'description': page_data['description'],
-                'keywords': page_data['keywords'],
-                'schema_markup': page_data['schema'],
-                'canonical_url': request.build_absolute_uri(f'/dental/{page_slug}/'),
-            }
-        })
+        from apps.directory.models import Treatment
+        treatment = get_object_or_404(Treatment, slug=self.SLUGS.get(page_slug, page_slug), is_published=True)
+        return Response({'success': True, 'data': {
+            'slug': page_slug,
+            'title': treatment.meta_title or f'{treatment.name} in Nepal | NepalDental',
+            'description': treatment.meta_description or treatment.summary,
+            'canonical_url': f'https://nepaldental.com/treatments/{treatment.slug}',
+        }})

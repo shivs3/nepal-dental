@@ -62,3 +62,8 @@ logs/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Server-only files (docs/deployment-shared.md)
+/data/
+/ssl/
+/.env
