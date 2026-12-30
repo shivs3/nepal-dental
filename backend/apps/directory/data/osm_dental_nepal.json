@@ -6326,6 +6326,82 @@
 "district": "Kaski",
 "municipality": "Pokhara",
 "ward": "9"
+},
+{
+"id": "node/1907891071",
+"lat": 27.718478,
+"lon": 85.3334406,
+"tags": {
+"amenity": "doctors",
+"healthcare": "doctor",
+"name": "द परफेक्ट स्माइल ओर्थोडेन्टल क्लिनिक",
+"name:en": "The Perfect Smile Orthodental Clinic",
+"name:ne": "द परफेक्ट स्माइल ओर्थोडेन्टल क्लिनिक"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": ""
+},
+{
+"id": "node/6119458394",
+"lat": 27.6990484,
+"lon": 85.280008,
+"tags": {
+"amenity": "hospital",
+"name": "युनिभर्सल डेन्टल अस्पताल",
+"name:en": "Universal Dental Hospital",
+"name:ne": "युनिभर्सल डेन्टल अस्पताल"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Nagarjun Municipality",
+"ward": ""
+},
+{
+"id": "node/9960940221",
+"lat": 27.6306702,
+"lon": 85.5215853,
+"tags": {
+"amenity": "hospital",
+"name": "banepa dentel"
+},
+"province": "bagmati",
+"district": "Kavrepalanchok",
+"municipality": "Banepa",
+"ward": ""
+},
+{
+"id": "node/9967126985",
+"lat": 27.6778355,
+"lon": 85.347324,
+"tags": {
+"amenity": "hospital",
+"name": "एड्भान्स ओरल डेन्टल अस्पताल",
+"name:en": "Advance Oral Dental Hospital",
+"name:ne": "एड्भान्स ओरल डेन्टल अस्पताल",
+"phone": "014600202,4600723"
+},
+"province": "bagmati",
+"district": "Kathmandu",
+"municipality": "Kathmandu Metropolitan City",
+"ward": ""
+},
+{
+"id": "node/10023832445",
+"lat": 27.6741089,
+"lon": 85.3748745,
+"tags": {
+"amenity": "hospital",
+"healthcare": "hospital",
+"name": "क्रिस्टल डेन्टल अस्पताल",
+"name:en": "Crystal Dental Hospital",
+"name:ne": "क्रिस्टल दन्त अस्पताल"
+},
+"province": "bagmati",
+"district": "Bhaktapur",
+"municipality": "Madhyapur Thimi Municipality",
+"ward": ""
 }
 ]
 }

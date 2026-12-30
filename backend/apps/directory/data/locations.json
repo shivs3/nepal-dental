@@ -329,6 +329,104 @@
   "parent": "karnali-province"
  },
  {
+  "name": "Saptari District",
+  "name_ne": "सप्तरी",
+  "slug": "saptari-district",
+  "kind": "district",
+  "parent": "madhesh-province"
+ },
+ {
+  "name": "Panchthar District",
+  "name_ne": "पाँचथर",
+  "slug": "panchthar-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Taplejung District",
+  "name_ne": "ताप्लेजुङ",
+  "slug": "taplejung-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Okhaldhunga District",
+  "name_ne": "ओखलढुङ्गा",
+  "slug": "okhaldhunga-district",
+  "kind": "district",
+  "parent": "koshi-province"
+ },
+ {
+  "name": "Dhading District",
+  "name_ne": "धादिङ",
+  "slug": "dhading-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Ramechhap District",
+  "name_ne": "रामेछाप",
+  "slug": "ramechhap-district",
+  "kind": "district",
+  "parent": "bagmati-province"
+ },
+ {
+  "name": "Gorkha District",
+  "name_ne": "गोरखा",
+  "slug": "gorkha-district",
+  "kind": "district",
+  "parent": "gandaki-province"
+ },
+ {
+  "name": "Palpa District",
+  "name_ne": "पाल्पा",
+  "slug": "palpa-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Gulmi District",
+  "name_ne": "गुल्मी",
+  "slug": "gulmi-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Parasi District",
+  "name_ne": "परासी",
+  "slug": "parasi-district",
+  "kind": "district",
+  "parent": "lumbini-province"
+ },
+ {
+  "name": "Salyan District",
+  "name_ne": "सल्यान",
+  "slug": "salyan-district",
+  "kind": "district",
+  "parent": "karnali-province"
+ },
+ {
+  "name": "Dailekh District",
+  "name_ne": "दैलेख",
+  "slug": "dailekh-district",
+  "kind": "district",
+  "parent": "karnali-province"
+ },
+ {
+  "name": "Dadeldhura District",
+  "name_ne": "डडेलधुरा",
+  "slug": "dadeldhura-district",
+  "kind": "district",
+  "parent": "sudurpashchim-province"
+ },
+ {
+  "name": "Achham District",
+  "name_ne": "अछाम",
+  "slug": "achham-district",
+  "kind": "district",
+  "parent": "sudurpashchim-province"
+ },
+ {
   "name": "Kathmandu",
   "name_ne": "काठमाडौं",
   "slug": "kathmandu",

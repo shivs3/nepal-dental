@@ -127,7 +127,7 @@ See `backend/.env.example`, `frontend/.env.example` and the table in [docs/deplo
 
 ## Data
 
-Clinic listings include data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL.
+Clinic listings include data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL, and from the [Overture Maps Foundation](https://overturemaps.org), under CDLA-Permissive-2.0.
 
 ---
 

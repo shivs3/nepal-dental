@@ -15,7 +15,7 @@ For the people who research and check clinics. It covers how a clinic gets from 
 
 | Step | What happens | Who |
 |---|---|---|
-| Discover, collect | OpenStreetMap, clinics' own websites, forms from clinics, phone calls | Researcher |
+| Discover, collect | OpenStreetMap, Overture Maps, clinics' own websites, forms from clinics, phone calls | Researcher |
 | Normalise | Phone numbers become +977…, the place is matched, links are cleaned | Automatic |
 | Find duplicates | Similar name, phone, website or position | Automatic, then a person |
 | Validate | Bad numbers, links and positions outside Nepal are refused | Automatic |
@@ -83,3 +83,19 @@ Check again every six months; sort search by "Recently verified" to see the fres
 ## OpenStreetMap
 
 `python manage.py import_osm` loads the extract kept in the project. It can be run again without making copies, and accepts a newer file in the same format: `import_osm path/to/file.json`. The data is under the ODbL licence, so "© OpenStreetMap contributors" must stay visible on the site.
+
+## Overture Maps
+
+`python manage.py import_overture` loads 752 dental clinics from the Overture Maps places release of 2026-12-16. Most entries come from businesses' public Facebook pages, shared by Meta under the open CDLA-Permissive-2.0 licence. Before they were saved in the project we removed schools, suppliers, labs, dentists' personal pages, places Overture rates below 0.5 for existing, and repeats. Emails were left out because many are personal.
+
+- A clinic we already have (nearly the same name, and close by) gets its missing details filled in. No second listing is made.
+- **Map pins can be a few streets out.** Where several clinics share one pin, usually the centre of a town, we kept the district and dropped the pin.
+- New places wait for review.
+
+## Publish what passed the checks
+
+`python manage.py publish_checked` publishes collected clinics that passed every automatic check. Add `--dry-run` to only count. They stay **Unverified**. These still wait for a person:
+
+- a name that is generic or does not sound dental, or a place Overture rates below 0.6
+- the newer of two listings that may be the same clinic
+- anything a clinic sent in itself

@@ -77,7 +77,7 @@ export default function Footer({ config }: { config: SiteData['config'] }) {
             A request sent through this site is not a confirmed appointment until the clinic confirms it.
           </p>
           <p className="mt-2">
-            Some clinic locations come from <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.
+            Some clinic locations come from <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> and the <a className="underline" href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a>.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <span>© {new Date().getFullYear()} NepalDental</span>
