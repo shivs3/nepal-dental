@@ -36,7 +36,7 @@ We are not a dental clinic, and we do not give dental treatment or personal medi
 
 ## How we collect information
 
-Listings start from public sources, mainly OpenStreetMap and clinics' own websites. Clinics can also register or correct their details. New listings are marked **Unverified** until we have checked them.
+Listings start from public sources, mainly OpenStreetMap, Overture Maps and clinics' own websites. Clinics can also register or correct their details. New listings are marked **Unverified** until we have checked them.
 
 ## How we keep it honest
 
@@ -47,7 +47,7 @@ Listings start from public sources, mainly OpenStreetMap and clinics' own websit
 
 Found a mistake? [Tell us](/contact).
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence.'''),
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence. Some listings use data from the [Overture Maps Foundation](https://overturemaps.org), under the [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) licence.'''),
     'contact': ('Contact us', '''## Patients
 
 To book or change an appointment, please contact the clinic directly. We cannot see a clinic's diary.

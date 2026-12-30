@@ -69,6 +69,10 @@ def compare(a, b):
         if metres <= 150:
             score += 30
             reasons.append(f'{metres:.0f} m apart')
+        elif metres <= 2000 and reasons:
+            # Map pins from different sources are often a few streets out.
+            score += 15
+            reasons.append(f'{metres / 1000:.1f} km apart')
         elif metres > 3000 and 'same phone' not in reasons and 'same website' not in reasons:
             # Same common name in another town is a different clinic.
             score -= 30

@@ -14,17 +14,18 @@ from django.db import transaction
 
 from apps.clinics.models import Clinic, ClinicService
 
-from .dedupe import GENERIC, find_duplicates, name_tokens
+from .dedupe import GENERIC, find_duplicates, name_similarity, name_tokens
 from .models import DataSource, DuplicateCandidate, Location, Treatment
 from .phones import split_phones, to_e164
 from .places import assign_location
 
 DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
 OSM_DAYS = ('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su')
-DENTAL = re.compile(r'dent|dantan|ortho|teeth|tooth|smile|oral|दन्त|दन्त|डेन्ट|डेंट|दाँत', re.I)
+DENTAL = re.compile(r'dent|dantan|ortho|teeth|tooth|smile|oral|root canal|दन्त|डेन्ट|डेण्ट|डेंट|दाँत', re.I)
 TEXT_FIELDS = (
     'name', 'name_ne', 'description', 'address', 'city', 'municipality', 'ward', 'area', 'postal_code',
 )
+MIN_CONFIDENCE = 0.6
 URL_FIELDS = ('website', 'facebook_url', 'instagram_url', 'google_maps_url', 'booking_url')
 
 
@@ -110,6 +111,21 @@ def from_osm(record, licence):
     }
 
 
+def from_overture(record, licence):
+    """One entry of our Overture Maps extract. No email is taken: many are a person's own."""
+    return {
+        'name': record['name'], 'name_ne': '' if record['name'].isascii() else record['name'],
+        'address': record['address'], 'municipality': record['municipality'],
+        'district_name': record['district'], 'province': record['province'],
+        'latitude': record['lat'], 'longitude': record['lon'], 'phone': record['phone'],
+        'website': record['website'], 'facebook_url': record['facebook_url'], 'confidence': record['confidence'],
+        'source': {
+            'source_type': 'directory', 'external_id': f'overture:{record["id"]}', 'licence': licence,
+            'url': 'https://overturemaps.org/', 'raw': record,
+        },
+    }
+
+
 def problems(record):
     """Reasons a person should look at this record before it is published."""
     found = []
@@ -120,6 +136,8 @@ def problems(record):
         found.append('generic name')
     if not DENTAL.search(f'{name} {record.get("name_ne", "")}'):
         found.append('name does not say it is a dental clinic')
+    if record.get('confidence', 1) < MIN_CONFIDENCE:
+        found.append('the source is not sure this place exists')
     return found
 
 
@@ -145,9 +163,22 @@ def normalise(record):
     return data
 
 
+def same_clinic(clinic, matches):
+    """The listing this record certainly describes: same name, and the same spot or phone close by."""
+    for score, reasons, other in matches:
+        # Stricter than a suggestion: "Oradent" and "Orodent" are two clinics.
+        if name_similarity(clinic.name, other.name) >= 0.9 and score >= 75 and any(r.endswith(' apart') for r in reasons):
+            return other
+    return None
+
+
 @transaction.atomic
-def import_records(records, publish=False):
-    """Returns a Counter of what happened. Re-running only fills in blanks; it never overwrites edits."""
+def import_records(records, publish=False, attach=False):
+    """
+    Returns a Counter of what happened. Re-running only fills in blanks; it never overwrites edits.
+    With `attach`, a record for a clinic we clearly already have fills in that
+    listing's blanks instead of making a second one.
+    """
     stats = Counter()
     clinics = list(Clinic.objects.filter(deleted_at__isnull=True))
     by_id = {c.pk: c for c in clinics}
@@ -180,6 +211,17 @@ def import_records(records, publish=False):
             clinic = Clinic(**data)
             assign_location(clinic, locations, record.get('district_name', ''))
             matches = find_duplicates(clinic, clinics)
+            existing = same_clinic(clinic, matches) if attach and source and not issues else None
+            if existing:
+                changed = [f for f, v in data.items() if v not in ('', None, {}) and getattr(existing, f) in ('', None, {})]
+                for field in changed:
+                    setattr(existing, field, data[field])
+                if changed:
+                    existing.save()
+                DataSource.objects.create(clinic=existing, **{**source, 'raw': {**source.get('raw', {}), '_issues': issues}})
+                stats['matched to an existing listing'] += 1
+                stats['listings given missing details'] += bool(changed)
+                continue
             clinic.publication_status = 'published' if publish and not issues and not matches else 'pending_review'
             clinic.save()
             clinics.append(clinic)
